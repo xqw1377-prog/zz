@@ -15,7 +15,9 @@
 | ShutterMuse | 拍摄时构图决策 + 人物姿态推荐 | arXiv 2606.25763（复旦 + StepFun） | github.com/lijayuTnT/ShutterMuse | HF ShutterMuse/ShutterMuse | **未声明**（仓库 license 字段为 TODO） | **不可行** |
 | PhotoGuider | 构图感知裁切 + 360° 取景 | arXiv 2611.02897（联发科 + 台大 + 阳明交大） | github.com/NTUneillee/PhotoGuider | Release Assets | Apache-2.0（代码） | **实时推理不可行**；仅 CPU 基准复现路径 |
 | TOPIQ-NR | 无参考图像质量 | arXiv 2308.03060 | github.com/chaofengc/IQA-PyTorch | pyiqa 自动下载 | **PolyForm Noncommercial 1.0.0** | **可运行**（0.99 秒/候选） |
-| MUSIQ-AVA | 美学评分（AVA 训练） | arXiv 2108.05997 | google-research/musiq | pyiqa 自动下载 | google-research 仓库 Apache-2.0 | **可运行**（0.71 秒/候选） |
+| MUSIQ-AVA（经 pyiqa） | 美学评分（AVA 训练） | arXiv 2108.05997 | google-research/musiq | pyiqa 自动下载 | google-research 仓库 Apache-2.0 | **可运行**（0.71 秒/候选） |
+| MUSIQ 官方实现（google-research） | 美学评分 | arXiv 2108.05997 | google-research/musiq | GCS 官方 ava_ckpt.npz | Apache-2.0 | **不可运行**（依赖已移除的旧版 flax API） |
+| NIMA-MobileNet 美学分支（volflow） | 美学评分（AVA 训练） | arXiv 1609.03924 | github.com/volflow/image-quality-assessment | 仓库自带 hdf5 权重 | **Apache-2.0** | **可运行**（实测 224×224） |
 | LAION aesthetic predictor | 美学评分（CLIP 特征上的线性头） | LAION-AI/aesthetic-predictor | github.com/LAION-AI/aesthetic-predictor | pyiqa 自动下载 | MIT（V1 仓库） | **可运行**（2.23 秒/候选） |
 | NIMA | 美学评分 | arXiv 1609.03924 | pyiqa 实现 | pyiqa 自动下载 | 同 pyiqa | 可运行（0.72 秒） |
 | CLIP-IQA | 无参考质量（CLIP 提示） | arXiv 2207.00696 | pyiqa 实现 | pyiqa 自动下载 | 同 pyiqa | 可运行（1.63 秒） |
@@ -59,6 +61,40 @@ README 明确存在一条纯 CPU 路径：从冻结特征缓存复现 FCDB/FLMS 
 - 仍需要 Linux 环境与 \`envs/setup_envs.sh\`（依赖 apt）。
 
 因此本轮**没有**对 PhotoGuider 做任何运行验证。
+
+### 4.4 MUSIQ 官方实现为什么跑不起来（实测）
+
+官方推理入口 \`musiq/run_predict_image.py\` 依赖 JAX/Flax。实测报错：
+
+\`\`\`
+ImportError: cannot import name 'nn' from 'flax'
+\`\`\`
+
+原因：官方代码使用 flax 0.3.x 的函数式 API（\`nn.Dense(x, ...)\`、\`nn.Module.apply\`、
+三参数的 \`self.param(name, shape, init)\`、\`nn.is_stochastic()\`、\`nn.make_rng()\`），
+这些在现代 flax 中已不存在；官方 \`requirements.txt\` 固定 \`flax==0.3.3\`，而该版本不支持 Python 3.12。
+
+已下载官方 \`ava_ckpt.npz\`（163 MB）并尝试运行，结论是：**这不是配置问题，
+而需要把模型移植到 \`flax.linen\` 并保证参数树与权重文件逐节点对应**，
+属于开发工作量。在移植完成前，MUSIQ 只能通过 pyiqa（非商业许可）运行。
+
+### 4.5 找到的可商用且可运行的替代：Apache-2.0 NIMA
+
+\`volflow/image-quality-assessment\` 是 NIMA 的 Keras 实现，许可证为 Apache-2.0
+（Copyright 2018 idealo internet GmbH，已读 LICENSE 原文），仓库自带：
+- \`models/MobileNet/weights_mobilenet_aesthetic_0.07.hdf5\`（AVA 训练，美学分支）
+- \`models/MobileNet/weights_mobilenet_technical_0.11.hdf5\`（TID2013 训练，技术分支）
+- \`contrib/tf_serving/tfs_models/\` 下的 TF SavedModel
+
+本机实测：模型加载 0.36 秒，224×224 单图推理约 6 秒（见 5.1 内存说明）。
+已用它在 TensorFlow 2.22 + Keras 3 环境下跑通，并正在对主实验的同一批 608 个候选打分。
+
+### 5.1 关于本机推理速度的重要说明
+
+系统可用内存仅 1.29 GB（总 15.69 GB，占用 91.8%，Windows 内存压缩占用 3.2 GB），
+机器处于持续内存压力下。MobileNet 在 224×224 上单次推理约 6 秒，
+远高于该模型在正常内存条件下的水平，原因是内存换页而非模型本身。
+这意味着本报告中的所有耗时数字都带有"内存受限"这一环境前提。
 
 ## 5. 证据来源（本轮实际打开的页面）
 

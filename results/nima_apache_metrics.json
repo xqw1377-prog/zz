@@ -1,0 +1,623 @@
+{
+  "summary": {
+    "scorer": "nima_apache (volflow/image-quality-assessment, Apache-2.0, MobileNet+AVA aesthetic)",
+    "coverage": {
+      "candidates_scored": 608,
+      "candidates_total": 608,
+      "photos_complete": 19,
+      "photos_total": 19
+    },
+    "n_candidates_per_photo": 32.0,
+    "chance": {
+      "top1": 0.03125,
+      "top3": 0.09375,
+      "mean_rank": 16.5
+    },
+    "nima_apache": {
+      "top1_rate": 0.0526,
+      "top3_rate": 0.2105,
+      "mean_rank": 11.105,
+      "median_rank": 8.0,
+      "worst_rank": 32,
+      "degenerate_mean_pct": 0.6272,
+      "degenerate_in_top3_total": 9
+    },
+    "spearman_mean": {
+      "nima_apache~laion_aes": 0.2704,
+      "nima_apache~musiq-ava": 0.3089,
+      "nima_apache~rule": 0.1709,
+      "nima_apache~topiq_nr": 0.2576
+    }
+  },
+  "per_photo": [
+    {
+      "photo_index": 0,
+      "title": "File:Courtyard Zappeion Athens, Greece.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 3,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.75,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.5788,
+        "nima_apache~topiq_nr": 0.3178,
+        "nima_apache~musiq-ava": 0.2155,
+        "nima_apache~laion_aes": 0.3127
+      },
+      "top1_candidate": {
+        "cand_id": 1,
+        "box": [
+          0,
+          0,
+          5552,
+          3123
+        ],
+        "area_ratio": 0.805935,
+        "subj_cut": 0.017142,
+        "score": 5.870605
+      }
+    },
+    {
+      "photo_index": 1,
+      "title": "File:Marmolada, Italy.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.6484375,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.6037,
+        "nima_apache~topiq_nr": 0.4014,
+        "nima_apache~musiq-ava": 0.1239,
+        "nima_apache~laion_aes": 0.6136
+      },
+      "top1_candidate": {
+        "cand_id": 0,
+        "box": [
+          0,
+          0,
+          3904,
+          2604
+        ],
+        "area_ratio": 1.0,
+        "subj_cut": 0.0,
+        "score": 5.427317
+      }
+    },
+    {
+      "photo_index": 2,
+      "title": "File:San Juan Valley.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 6,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.84765625,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.7606,
+        "nima_apache~topiq_nr": 0.7775,
+        "nima_apache~musiq-ava": 0.8021,
+        "nima_apache~laion_aes": 0.6624
+      },
+      "top1_candidate": {
+        "cand_id": 31,
+        "box": [
+          0,
+          0,
+          3645,
+          2421
+        ],
+        "area_ratio": 0.722599,
+        "subj_cut": 0.0,
+        "score": 4.992019
+      }
+    },
+    {
+      "photo_index": 3,
+      "title": "File:Parasols, Evening, Beach, Rincon de la Victoria, Andalusia, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.64453125,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.596,
+        "nima_apache~topiq_nr": 0.5158,
+        "nima_apache~musiq-ava": 0.5473,
+        "nima_apache~laion_aes": 0.3893
+      },
+      "top1_candidate": {
+        "cand_id": 3,
+        "box": [
+          0,
+          0,
+          4075,
+          3056
+        ],
+        "area_ratio": 0.887413,
+        "subj_cut": 0.0,
+        "score": 5.20886
+      }
+    },
+    {
+      "photo_index": 4,
+      "title": "File:Watch tower of the dam, Embalse de los Bermejales, Andalusia, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 0,
+      "nima_apache": {
+        "full_rank": 6,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": null,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.1364,
+        "nima_apache~topiq_nr": 0.1901,
+        "nima_apache~musiq-ava": 0.408,
+        "nima_apache~laion_aes": 0.1162
+      },
+      "top1_candidate": {
+        "cand_id": 18,
+        "box": [
+          0,
+          1033,
+          2021,
+          3559
+        ],
+        "area_ratio": 0.363785,
+        "subj_cut": 0.164743,
+        "score": 4.929256
+      }
+    },
+    {
+      "photo_index": 5,
+      "title": "File:Panoramic of Juan Griego 45.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 13,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.69921875,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": -0.441,
+        "nima_apache~topiq_nr": -0.1496,
+        "nima_apache~musiq-ava": -0.1228,
+        "nima_apache~laion_aes": -0.5103
+      },
+      "top1_candidate": {
+        "cand_id": 5,
+        "box": [
+          0,
+          0,
+          2409,
+          1355
+        ],
+        "area_ratio": 0.330579,
+        "subj_cut": 0.046043,
+        "score": 4.586321
+      }
+    },
+    {
+      "photo_index": 6,
+      "title": "File:Backlit Margarita Island Sunset in Las Guevaras, Venezuela CaptureNX2.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 10,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.8515625,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.6026,
+        "nima_apache~topiq_nr": 0.1408,
+        "nima_apache~musiq-ava": 0.7166,
+        "nima_apache~laion_aes": 0.8361
+      },
+      "top1_candidate": {
+        "cand_id": 28,
+        "box": [
+          0,
+          126,
+          1908,
+          1557
+        ],
+        "area_ratio": 0.648924,
+        "subj_cut": 0.0,
+        "score": 5.696553
+      }
+    },
+    {
+      "photo_index": 7,
+      "title": "File:Rio Alhama canyon, Alhama de Granada, Andalusia, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 12,
+      "nima_apache": {
+        "full_rank": 30,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.484375,
+        "degenerate_in_top3": 1
+      },
+      "spearman": {
+        "nima_apache~rule": -0.2368,
+        "nima_apache~topiq_nr": -0.4102,
+        "nima_apache~musiq-ava": 0.0018,
+        "nima_apache~laion_aes": -0.062
+      },
+      "top1_candidate": {
+        "cand_id": 14,
+        "box": [
+          0,
+          534,
+          2348,
+          1839
+        ],
+        "area_ratio": 0.30267,
+        "subj_cut": 0.031428,
+        "score": 4.318808
+      }
+    },
+    {
+      "photo_index": 8,
+      "title": "File:Mount Ida chain Messara plain from Phaistos Crete Greece.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 12,
+      "nima_apache": {
+        "full_rank": 7,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.7057291666666666,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.4267,
+        "nima_apache~topiq_nr": 0.6433,
+        "nima_apache~musiq-ava": 0.0777,
+        "nima_apache~laion_aes": 0.393
+      },
+      "top1_candidate": {
+        "cand_id": 31,
+        "box": [
+          0,
+          0,
+          3806,
+          2320
+        ],
+        "area_ratio": 0.722126,
+        "subj_cut": 0.0,
+        "score": 4.96214
+      }
+    },
+    {
+      "photo_index": 9,
+      "title": "File:Komos site baie Crète.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 4,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.70703125,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.0444,
+        "nima_apache~topiq_nr": 0.3534,
+        "nima_apache~musiq-ava": 0.2218,
+        "nima_apache~laion_aes": 0.3662
+      },
+      "top1_candidate": {
+        "cand_id": 5,
+        "box": [
+          0,
+          0,
+          2876,
+          1618
+        ],
+        "area_ratio": 0.344447,
+        "subj_cut": 0.0,
+        "score": 5.122535
+      }
+    },
+    {
+      "photo_index": 10,
+      "title": "File:Mojon del Trigo observatory restored Sierra Nevada, Andalusia, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 9,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.4375,
+        "degenerate_in_top3": 2
+      },
+      "spearman": {
+        "nima_apache~rule": -0.1613,
+        "nima_apache~topiq_nr": -0.4399,
+        "nima_apache~musiq-ava": 0.055,
+        "nima_apache~laion_aes": -0.1906
+      },
+      "top1_candidate": {
+        "cand_id": 11,
+        "box": [
+          0,
+          0,
+          1254,
+          1567
+        ],
+        "area_ratio": 0.161112,
+        "subj_cut": 0.03105,
+        "score": 4.773695
+      }
+    },
+    {
+      "photo_index": 11,
+      "title": "File:Promontoire rocheux Calahonda.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 11,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.83203125,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.5652,
+        "nima_apache~topiq_nr": 0.2236,
+        "nima_apache~musiq-ava": 0.2188,
+        "nima_apache~laion_aes": 0.6199
+      },
+      "top1_candidate": {
+        "cand_id": 24,
+        "box": [
+          0,
+          301,
+          2111,
+          1706
+        ],
+        "area_ratio": 0.489988,
+        "subj_cut": 0.045597,
+        "score": 4.568207
+      }
+    },
+    {
+      "photo_index": 12,
+      "title": "File:Alcazaba Antequera.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 17,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.19921875,
+        "degenerate_in_top3": 3
+      },
+      "spearman": {
+        "nima_apache~rule": -0.7364,
+        "nima_apache~topiq_nr": 0.0861,
+        "nima_apache~musiq-ava": 0.0814,
+        "nima_apache~laion_aes": -0.5073
+      },
+      "top1_candidate": {
+        "cand_id": 11,
+        "box": [
+          0,
+          0,
+          881,
+          1101
+        ],
+        "area_ratio": 0.161072,
+        "subj_cut": 0.0,
+        "score": 4.850897
+      }
+    },
+    {
+      "photo_index": 13,
+      "title": "File:Embalse de Canales 2 Andalusia Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 4,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.796875,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.1554,
+        "nima_apache~topiq_nr": 0.6818,
+        "nima_apache~musiq-ava": 0.5172,
+        "nima_apache~laion_aes": 0.1756
+      },
+      "top1_candidate": {
+        "cand_id": 16,
+        "box": [
+          0,
+          304,
+          2521,
+          1722
+        ],
+        "area_ratio": 0.580126,
+        "subj_cut": 0.0,
+        "score": 5.188928
+      }
+    },
+    {
+      "photo_index": 14,
+      "title": "File:Rocks El Torcal de Antequera karst Andalusia Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 26,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.49609375,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": -0.1015,
+        "nima_apache~topiq_nr": 0.2379,
+        "nima_apache~musiq-ava": -0.1019,
+        "nima_apache~laion_aes": -0.1129
+      },
+      "top1_candidate": {
+        "cand_id": 16,
+        "box": [
+          0,
+          308,
+          2558,
+          1747
+        ],
+        "area_ratio": 0.579589,
+        "subj_cut": 0.020212,
+        "score": 4.565866
+      }
+    },
+    {
+      "photo_index": 15,
+      "title": "File:Alcazaba 1, Almeria, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 12,
+      "nima_apache": {
+        "full_rank": 32,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.2916666666666667,
+        "degenerate_in_top3": 3
+      },
+      "spearman": {
+        "nima_apache~rule": -0.533,
+        "nima_apache~topiq_nr": -0.4212,
+        "nima_apache~musiq-ava": 0.1939,
+        "nima_apache~laion_aes": -0.243
+      },
+      "top1_candidate": {
+        "cand_id": 11,
+        "box": [
+          0,
+          0,
+          1045,
+          1306
+        ],
+        "area_ratio": 0.126098,
+        "subj_cut": 0.001216,
+        "score": 4.808695
+      }
+    },
+    {
+      "photo_index": 16,
+      "title": "File:Trees along the Hald Sø Viborg Commune Danemark.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 20,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.54296875,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": -0.6474,
+        "nima_apache~topiq_nr": 0.1639,
+        "nima_apache~musiq-ava": 0.6672,
+        "nima_apache~laion_aes": 0.6749
+      },
+      "top1_candidate": {
+        "cand_id": 26,
+        "box": [
+          0,
+          300,
+          3400,
+          3700
+        ],
+        "area_ratio": 0.489499,
+        "subj_cut": 0.173821,
+        "score": 5.25143
+      }
+    },
+    {
+      "photo_index": 17,
+      "title": "File:Alone in the unspoilt wilderness (Unsplash).jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 8,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.671875,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.6738,
+        "nima_apache~topiq_nr": 0.6364,
+        "nima_apache~musiq-ava": 0.4993,
+        "nima_apache~laion_aes": 0.6789
+      },
+      "top1_candidate": {
+        "cand_id": 14,
+        "box": [
+          0,
+          524,
+          1928,
+          1805
+        ],
+        "area_ratio": 0.302465,
+        "subj_cut": 0.183136,
+        "score": 5.310064
+      }
+    },
+    {
+      "photo_index": 18,
+      "title": "File:Lofoten, Norway (Unsplash).jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "nima_apache": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.68359375,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "nima_apache~rule": 0.96,
+        "nima_apache~topiq_nr": 0.9457,
+        "nima_apache~musiq-ava": 0.7463,
+        "nima_apache~laion_aes": 0.9241
+      },
+      "top1_candidate": {
+        "cand_id": 3,
+        "box": [
+          0,
+          0,
+          4497,
+          3373
+        ],
+        "area_ratio": 0.888911,
+        "subj_cut": 0.0,
+        "score": 5.421131
+      }
+    }
+  ]
+}
