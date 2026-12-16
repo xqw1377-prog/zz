@@ -1,0 +1,1819 @@
+{
+  "summary": {
+    "tag": "crops_pos",
+    "n_photos": 19,
+    "n_candidates_per_photo": 32.0,
+    "chance": {
+      "top1": 0.03125,
+      "top3": 0.09375,
+      "mean_rank": 16.5
+    },
+    "scorers": {
+      "rule": {
+        "top1_rate": 0.7895,
+        "top3_rate": 0.9474,
+        "mean_rank": 1.526,
+        "median_rank": 1.0,
+        "worst_rank": 8,
+        "degenerate_mean_pct": 0.738,
+        "degenerate_in_top3_total": 0
+      },
+      "topiq_nr": {
+        "top1_rate": 0.1053,
+        "top3_rate": 0.4211,
+        "mean_rank": 7.579,
+        "median_rank": 6.0,
+        "worst_rank": 26,
+        "degenerate_mean_pct": 0.7141,
+        "degenerate_in_top3_total": 4
+      },
+      "musiq-ava": {
+        "top1_rate": 0.0,
+        "top3_rate": 0.1053,
+        "mean_rank": 11.579,
+        "median_rank": 9.0,
+        "worst_rank": 24,
+        "degenerate_mean_pct": 0.6081,
+        "degenerate_in_top3_total": 11
+      },
+      "laion_aes": {
+        "top1_rate": 0.1579,
+        "top3_rate": 0.2632,
+        "mean_rank": 9.526,
+        "median_rank": 8.0,
+        "worst_rank": 28,
+        "degenerate_mean_pct": 0.6769,
+        "degenerate_in_top3_total": 8
+      },
+      "fusion": {
+        "top1_rate": 0.2632,
+        "top3_rate": 0.5789,
+        "mean_rank": 4.263,
+        "median_rank": 3.0,
+        "worst_rank": 18,
+        "degenerate_mean_pct": 0.7598,
+        "degenerate_in_top3_total": 1
+      }
+    },
+    "spearman_mean": {
+      "musiq-ava~laion_aes": 0.3831,
+      "rule~laion_aes": 0.4218,
+      "rule~musiq-ava": 0.2066,
+      "rule~topiq_nr": 0.4143,
+      "topiq_nr~laion_aes": 0.3486,
+      "topiq_nr~musiq-ava": 0.1218
+    },
+    "spearman_n": {
+      "musiq-ava~laion_aes": 19,
+      "rule~laion_aes": 19,
+      "rule~musiq-ava": 19,
+      "rule~topiq_nr": 19,
+      "topiq_nr~laion_aes": 19,
+      "topiq_nr~musiq-ava": 19
+    },
+    "single_feature_diagnostics": {
+      "subj_keep": {
+        "full_top1_rate": 1.0,
+        "full_mean_rank": 1.0
+      },
+      "subj_cut": {
+        "full_top1_rate": 1.0,
+        "full_mean_rank": 1.0
+      },
+      "thirds_dist": {
+        "full_top1_rate": 0.0526,
+        "full_mean_rank": 7.737
+      },
+      "sharp_ratio": {
+        "full_top1_rate": 0.1053,
+        "full_mean_rank": 13.947
+      },
+      "exposure_pen": {
+        "full_top1_rate": 0.0526,
+        "full_mean_rank": 14.632
+      },
+      "area_ratio": {
+        "full_top1_rate": 1.0,
+        "full_mean_rank": 1.0
+      }
+    },
+    "single_feature_note": "subj_keep 与 area_ratio 在全画幅上取最大值，单独使用必然倾向全画幅；subj_cut 在全画幅上恒为 0。这三项是规则基线优势的来源之一，属于构造性优势，不应解读为规则基线更懂构图。",
+    "degenerate_random_expectation": {
+      "degenerate_fraction": 0.2566,
+      "expected_in_top3_per_photo": 0.77,
+      "expected_in_top3_total": 14.63
+    }
+  },
+  "per_photo": [
+    {
+      "photo_index": 0,
+      "title": "File:Courtyard Zappeion Athens, Greece.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.8046875,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 7,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.7421875,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 4,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.5625,
+        "degenerate_in_top3": 1
+      },
+      "laion_aes": {
+        "full_rank": 8,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.890625,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.8515625,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.5627,
+        "rule~musiq-ava": 0.232,
+        "rule~laion_aes": 0.5744,
+        "topiq_nr~musiq-ava": -0.0598,
+        "topiq_nr~laion_aes": 0.1752,
+        "musiq-ava~laion_aes": 0.2518
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 1,
+          "box": [
+            0,
+            0,
+            5552,
+            3123
+          ],
+          "area_ratio": 0.805935,
+          "subj_cut": 0.017142,
+          "subj_keep": 0.886551,
+          "score": 0.86072
+        },
+        "musiq-ava": {
+          "cand_id": 12,
+          "box": [
+            0,
+            1744,
+            2131,
+            3875
+          ],
+          "area_ratio": 0.211079,
+          "subj_cut": 0.003139,
+          "subj_keep": 0.060144,
+          "score": 5.757649
+        },
+        "laion_aes": {
+          "cand_id": 27,
+          "box": [
+            0,
+            290,
+            3294,
+            3584
+          ],
+          "area_ratio": 0.504343,
+          "subj_cut": 0.013784,
+          "subj_keep": 0.320644,
+          "score": 5.553821
+        }
+      }
+    },
+    {
+      "photo_index": 1,
+      "title": "File:Marmolada, Italy.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.7734375,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 3,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.83984375,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 24,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.5703125,
+        "degenerate_in_top3": 1
+      },
+      "laion_aes": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.68359375,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.7890625,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.4971,
+        "rule~musiq-ava": 0.188,
+        "rule~laion_aes": 0.8152,
+        "topiq_nr~musiq-ava": -0.2416,
+        "topiq_nr~laion_aes": 0.4567,
+        "musiq-ava~laion_aes": 0.0821
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 1,
+          "box": [
+            0,
+            0,
+            3904,
+            2196
+          ],
+          "area_ratio": 0.843318,
+          "subj_cut": 0.014946,
+          "subj_keep": 1.0,
+          "score": 0.793963
+        },
+        "musiq-ava": {
+          "cand_id": 26,
+          "box": [
+            0,
+            196,
+            2213,
+            2409
+          ],
+          "area_ratio": 0.481739,
+          "subj_cut": 0.0,
+          "subj_keep": 0.588432,
+          "score": 5.95704
+        },
+        "laion_aes": {
+          "cand_id": 0,
+          "box": [
+            0,
+            0,
+            3904,
+            2604
+          ],
+          "area_ratio": 1.0,
+          "subj_cut": 0.0,
+          "subj_keep": 1.0,
+          "score": 5.993052
+        }
+      }
+    },
+    {
+      "photo_index": 2,
+      "title": "File:San Juan Valley.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.734375,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.80859375,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 7,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.80859375,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 11,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.7578125,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 4,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.81640625,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.9219,
+        "rule~musiq-ava": 0.6913,
+        "rule~laion_aes": 0.6074,
+        "topiq_nr~musiq-ava": 0.6697,
+        "topiq_nr~laion_aes": 0.6818,
+        "musiq-ava~laion_aes": 0.5641
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 1,
+          "box": [
+            0,
+            0,
+            4288,
+            2412
+          ],
+          "area_ratio": 0.84691,
+          "subj_cut": 0.0,
+          "subj_keep": 0.989981,
+          "score": 0.744759
+        },
+        "musiq-ava": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            2848,
+            2848
+          ],
+          "area_ratio": 0.664179,
+          "subj_cut": 0.244947,
+          "subj_keep": 0.340311,
+          "score": 5.028178
+        },
+        "laion_aes": {
+          "cand_id": 1,
+          "box": [
+            0,
+            0,
+            4288,
+            2412
+          ],
+          "area_ratio": 0.84691,
+          "subj_cut": 0.0,
+          "subj_keep": 0.989981,
+          "score": 5.518355
+        }
+      }
+    },
+    {
+      "photo_index": 3,
+      "title": "File:Parasols, Evening, Beach, Rincon de la Victoria, Andalusia, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.82421875,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 10,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.60546875,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.76953125,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 13,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.5078125,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 3,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.73828125,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.3255,
+        "rule~musiq-ava": 0.7856,
+        "rule~laion_aes": 0.1012,
+        "topiq_nr~musiq-ava": 0.2852,
+        "topiq_nr~laion_aes": 0.5205,
+        "musiq-ava~laion_aes": 0.2793
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 15,
+          "box": [
+            0,
+            0,
+            3803,
+            2139
+          ],
+          "area_ratio": 0.579671,
+          "subj_cut": 0.031969,
+          "subj_keep": 0.140203,
+          "score": 0.738658
+        },
+        "musiq-ava": {
+          "cand_id": 3,
+          "box": [
+            0,
+            0,
+            4075,
+            3056
+          ],
+          "area_ratio": 0.887413,
+          "subj_cut": 0.0,
+          "subj_keep": 0.894885,
+          "score": 5.228302
+        },
+        "laion_aes": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            3056,
+            3056
+          ],
+          "area_ratio": 0.665505,
+          "subj_cut": 0.0,
+          "subj_keep": 0.857687,
+          "score": 5.337293
+        }
+      }
+    },
+    {
+      "photo_index": 4,
+      "title": "File:Watch tower of the dam, Embalse de los Bermejales, Andalusia, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 0,
+      "rule": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": null,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 8,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": null,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 6,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": null,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 5,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": null,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": null,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.7171,
+        "rule~musiq-ava": 0.6375,
+        "rule~laion_aes": 0.6213,
+        "topiq_nr~musiq-ava": 0.4302,
+        "topiq_nr~laion_aes": 0.2359,
+        "musiq-ava~laion_aes": 0.6045
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 1,
+          "box": [
+            0,
+            0,
+            3056,
+            1719
+          ],
+          "area_ratio": 0.374347,
+          "subj_cut": 0.010407,
+          "subj_keep": 0.914519,
+          "score": 0.823335
+        },
+        "musiq-ava": {
+          "cand_id": 5,
+          "box": [
+            0,
+            768,
+            3056,
+            3824
+          ],
+          "area_ratio": 0.665505,
+          "subj_cut": 0.034786,
+          "subj_keep": 0.908782,
+          "score": 6.026407
+        },
+        "laion_aes": {
+          "cand_id": 5,
+          "box": [
+            0,
+            768,
+            3056,
+            3824
+          ],
+          "area_ratio": 0.665505,
+          "subj_cut": 0.034786,
+          "subj_keep": 0.908782,
+          "score": 6.266675
+        }
+      }
+    },
+    {
+      "photo_index": 5,
+      "title": "File:Panoramic of Juan Griego 45.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.6953125,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 7,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.578125,
+        "degenerate_in_top3": 2
+      },
+      "musiq-ava": {
+        "full_rank": 18,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.52734375,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 25,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.40234375,
+        "degenerate_in_top3": 1
+      },
+      "fusion": {
+        "full_rank": 10,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.55078125,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.239,
+        "rule~musiq-ava": 0.1848,
+        "rule~laion_aes": 0.1565,
+        "topiq_nr~musiq-ava": -0.5301,
+        "topiq_nr~laion_aes": -0.1213,
+        "musiq-ava~laion_aes": 0.4707
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 10,
+          "box": [
+            0,
+            554,
+            1807,
+            1909
+          ],
+          "area_ratio": 0.247969,
+          "subj_cut": 0.019346,
+          "subj_keep": 0.685614,
+          "score": 0.744051
+        },
+        "musiq-ava": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            2463,
+            2463
+          ],
+          "area_ratio": 0.614368,
+          "subj_cut": 0.013188,
+          "subj_keep": 0.787484,
+          "score": 5.400786
+        },
+        "laion_aes": {
+          "cand_id": 12,
+          "box": [
+            0,
+            554,
+            1084,
+            1909
+          ],
+          "area_ratio": 0.148754,
+          "subj_cut": 0.044397,
+          "subj_keep": 0.490963,
+          "score": 5.36257
+        }
+      }
+    },
+    {
+      "photo_index": 6,
+      "title": "File:Backlit Margarita Island Sunset in Las Guevaras, Venezuela CaptureNX2.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 8,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.87109375,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 10,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.671875,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 19,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.73046875,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.7578125,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 8,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.859375,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.0458,
+        "rule~musiq-ava": 0.3493,
+        "rule~laion_aes": 0.5883,
+        "topiq_nr~musiq-ava": 0.1815,
+        "topiq_nr~laion_aes": 0.1356,
+        "musiq-ava~laion_aes": 0.7174
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 16,
+          "box": [
+            0,
+            252,
+            2094,
+            1430
+          ],
+          "area_ratio": 0.58627,
+          "subj_cut": 0.0,
+          "subj_keep": 0.960469,
+          "score": 0.711156
+        },
+        "musiq-ava": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            1683,
+            1683
+          ],
+          "area_ratio": 0.6732,
+          "subj_cut": 0.0,
+          "subj_keep": 0.960469,
+          "score": 6.152045
+        },
+        "laion_aes": {
+          "cand_id": 27,
+          "box": [
+            0,
+            0,
+            1908,
+            1431
+          ],
+          "area_ratio": 0.648924,
+          "subj_cut": 0.0,
+          "subj_keep": 0.960469,
+          "score": 5.920877
+        }
+      }
+    },
+    {
+      "photo_index": 7,
+      "title": "File:Rio Alhama canyon, Alhama de Granada, Andalusia, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 12,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.6458333333333334,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 6,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.734375,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 15,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.65625,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 4,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.6744791666666666,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 4,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.7369791666666666,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.1026,
+        "rule~musiq-ava": 0.4839,
+        "rule~laion_aes": 0.5759,
+        "topiq_nr~musiq-ava": 0.272,
+        "topiq_nr~laion_aes": 0.3915,
+        "musiq-ava~laion_aes": 0.3772
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 3,
+          "box": [
+            0,
+            0,
+            3163,
+            2372
+          ],
+          "area_ratio": 0.741097,
+          "subj_cut": 0.009313,
+          "subj_keep": 0.564454,
+          "score": 0.771363
+        },
+        "musiq-ava": {
+          "cand_id": 26,
+          "box": [
+            0,
+            178,
+            2016,
+            2194
+          ],
+          "area_ratio": 0.40146,
+          "subj_cut": 0.012052,
+          "subj_keep": 0.247214,
+          "score": 4.536983
+        },
+        "laion_aes": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            3558,
+            2372
+          ],
+          "area_ratio": 0.833646,
+          "subj_cut": 0.034158,
+          "subj_keep": 0.615311,
+          "score": 5.77362
+        }
+      }
+    },
+    {
+      "photo_index": 8,
+      "title": "File:Mount Ida chain Messara plain from Phaistos Crete Greece.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 12,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.796875,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.8125,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 18,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.46875,
+        "degenerate_in_top3": 2
+      },
+      "laion_aes": {
+        "full_rank": 12,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.5807291666666666,
+        "degenerate_in_top3": 1
+      },
+      "fusion": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.7734375,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.8519,
+        "rule~musiq-ava": -0.3831,
+        "rule~laion_aes": -0.1257,
+        "topiq_nr~musiq-ava": -0.3369,
+        "topiq_nr~laion_aes": 0.085,
+        "musiq-ava~laion_aes": 0.5649
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 0,
+          "box": [
+            0,
+            0,
+            4479,
+            2730
+          ],
+          "area_ratio": 1.0,
+          "subj_cut": 0.0,
+          "subj_keep": 1.0,
+          "score": 0.791651
+        },
+        "musiq-ava": {
+          "cand_id": 5,
+          "box": [
+            0,
+            0,
+            1502,
+            1502
+          ],
+          "area_ratio": 0.1845,
+          "subj_cut": 0.021176,
+          "subj_keep": 0.070262,
+          "score": 5.433363
+        },
+        "laion_aes": {
+          "cand_id": 15,
+          "box": [
+            0,
+            0,
+            1911,
+            1911
+          ],
+          "area_ratio": 0.29866,
+          "subj_cut": 0.0,
+          "subj_keep": 0.086822,
+          "score": 5.512998
+        }
+      }
+    },
+    {
+      "photo_index": 9,
+      "title": "File:Komos site baie Crète.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.78125,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 3,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.85546875,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 6,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.6640625,
+        "degenerate_in_top3": 1
+      },
+      "laion_aes": {
+        "full_rank": 10,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.57421875,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.796875,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.8699,
+        "rule~musiq-ava": 0.1408,
+        "rule~laion_aes": 0.3838,
+        "topiq_nr~musiq-ava": 0.0674,
+        "topiq_nr~laion_aes": 0.3416,
+        "musiq-ava~laion_aes": 0.5473
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 26,
+          "box": [
+            0,
+            220,
+            4446,
+            2721
+          ],
+          "area_ratio": 0.823073,
+          "subj_cut": 0.002688,
+          "subj_keep": 0.71202,
+          "score": 0.795103
+        },
+        "musiq-ava": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            2942,
+            2942
+          ],
+          "area_ratio": 0.640679,
+          "subj_cut": 0.11361,
+          "subj_keep": 0.792752,
+          "score": 5.104771
+        },
+        "laion_aes": {
+          "cand_id": 25,
+          "box": [
+            0,
+            0,
+            4446,
+            2501
+          ],
+          "area_ratio": 0.823073,
+          "subj_cut": 0.32522,
+          "subj_keep": 0.516569,
+          "score": 5.465971
+        }
+      }
+    },
+    {
+      "photo_index": 10,
+      "title": "File:Mojon del Trigo observatory restored Sierra Nevada, Andalusia, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.8046875,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 22,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.42578125,
+        "degenerate_in_top3": 1
+      },
+      "musiq-ava": {
+        "full_rank": 15,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.62890625,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 5,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.6640625,
+        "degenerate_in_top3": 1
+      },
+      "fusion": {
+        "full_rank": 7,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.69921875,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.1224,
+        "rule~musiq-ava": 0.2119,
+        "rule~laion_aes": 0.5561,
+        "topiq_nr~musiq-ava": -0.1375,
+        "topiq_nr~laion_aes": 0.2625,
+        "musiq-ava~laion_aes": -0.0073
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 6,
+          "box": [
+            0,
+            641,
+            2786,
+            2208
+          ],
+          "area_ratio": 0.357942,
+          "subj_cut": 0.002984,
+          "subj_keep": 0.448444,
+          "score": 0.783596
+        },
+        "musiq-ava": {
+          "cand_id": 23,
+          "box": [
+            0,
+            0,
+            2996,
+            1994
+          ],
+          "area_ratio": 0.489812,
+          "subj_cut": 0.009158,
+          "subj_keep": 0.445459,
+          "score": 5.669679
+        },
+        "laion_aes": {
+          "cand_id": 10,
+          "box": [
+            0,
+            641,
+            2089,
+            2208
+          ],
+          "area_ratio": 0.268392,
+          "subj_cut": 0.002984,
+          "subj_keep": 0.448444,
+          "score": 5.795095
+        }
+      }
+    },
+    {
+      "photo_index": 11,
+      "title": "File:Promontoire rocheux Calahonda.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.7109375,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 16,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.6875,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 3,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.609375,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.71875,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 3,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.77734375,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": -0.1162,
+        "rule~musiq-ava": 0.5249,
+        "rule~laion_aes": 0.6166,
+        "topiq_nr~musiq-ava": -0.0257,
+        "topiq_nr~laion_aes": 0.2903,
+        "musiq-ava~laion_aes": 0.3739
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 13,
+          "box": [
+            0,
+            0,
+            1659,
+            1104
+          ],
+          "area_ratio": 0.302578,
+          "subj_cut": 0.016045,
+          "subj_keep": 0.276902,
+          "score": 0.793508
+        },
+        "musiq-ava": {
+          "cand_id": 1,
+          "box": [
+            0,
+            0,
+            3016,
+            1696
+          ],
+          "area_ratio": 0.845042,
+          "subj_cut": 0.0,
+          "subj_keep": 1.0,
+          "score": 4.991938
+        },
+        "laion_aes": {
+          "cand_id": 0,
+          "box": [
+            0,
+            0,
+            3016,
+            2007
+          ],
+          "area_ratio": 1.0,
+          "subj_cut": 0.0,
+          "subj_keep": 1.0,
+          "score": 5.295857
+        }
+      }
+    },
+    {
+      "photo_index": 12,
+      "title": "File:Alcazaba Antequera.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.734375,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 5,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.40234375,
+        "degenerate_in_top3": 1
+      },
+      "musiq-ava": {
+        "full_rank": 5,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.56640625,
+        "degenerate_in_top3": 1
+      },
+      "laion_aes": {
+        "full_rank": 4,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.75,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.67578125,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.2027,
+        "rule~musiq-ava": -0.0026,
+        "rule~laion_aes": 0.6873,
+        "topiq_nr~musiq-ava": 0.0638,
+        "topiq_nr~laion_aes": -0.0022,
+        "musiq-ava~laion_aes": 0.0356
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 18,
+          "box": [
+            0,
+            300,
+            1401,
+            1701
+          ],
+          "area_ratio": 0.325938,
+          "subj_cut": 0.043481,
+          "subj_keep": 0.35492,
+          "score": 0.78722
+        },
+        "musiq-ava": {
+          "cand_id": 15,
+          "box": [
+            0,
+            0,
+            2491,
+            1401
+          ],
+          "area_ratio": 0.579522,
+          "subj_cut": 0.102331,
+          "subj_keep": 0.250854,
+          "score": 5.25654
+        },
+        "laion_aes": {
+          "cand_id": 28,
+          "box": [
+            0,
+            150,
+            2269,
+            1852
+          ],
+          "area_ratio": 0.641287,
+          "subj_cut": 0.057624,
+          "subj_keep": 0.528443,
+          "score": 5.786319
+        }
+      }
+    },
+    {
+      "photo_index": 13,
+      "title": "File:Embalse de Canales 2 Andalusia Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.40234375,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 3,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.8828125,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 6,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.859375,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 19,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.78125,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 4,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.8515625,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.0238,
+        "rule~musiq-ava": -0.0605,
+        "rule~laion_aes": -0.2177,
+        "topiq_nr~musiq-ava": 0.6756,
+        "topiq_nr~laion_aes": 0.6067,
+        "musiq-ava~laion_aes": 0.654
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 1,
+          "box": [
+            0,
+            0,
+            3043,
+            1712
+          ],
+          "area_ratio": 0.845432,
+          "subj_cut": 0.077278,
+          "subj_keep": 0.230659,
+          "score": 0.77265
+        },
+        "musiq-ava": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            2025,
+            2025
+          ],
+          "area_ratio": 0.665462,
+          "subj_cut": 0.0,
+          "subj_keep": 0.377689,
+          "score": 5.417758
+        },
+        "laion_aes": {
+          "cand_id": 25,
+          "box": [
+            0,
+            0,
+            1721,
+            1721
+          ],
+          "area_ratio": 0.480656,
+          "subj_cut": 0.000891,
+          "subj_keep": 0.007964,
+          "score": 5.804152
+        }
+      }
+    },
+    {
+      "photo_index": 14,
+      "title": "File:Rocks El Torcal de Antequera karst Andalusia Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.77734375,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 26,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.65625,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 20,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.54296875,
+        "degenerate_in_top3": 1
+      },
+      "laion_aes": {
+        "full_rank": 21,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.828125,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 18,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.8203125,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": -0.0257,
+        "rule~musiq-ava": -0.3867,
+        "rule~laion_aes": 0.2786,
+        "topiq_nr~musiq-ava": 0.3827,
+        "topiq_nr~laion_aes": 0.4468,
+        "musiq-ava~laion_aes": 0.257
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 23,
+          "box": [
+            0,
+            0,
+            2162,
+            1439
+          ],
+          "area_ratio": 0.489864,
+          "subj_cut": 0.000936,
+          "subj_keep": 0.273788,
+          "score": 0.824653
+        },
+        "musiq-ava": {
+          "cand_id": 19,
+          "box": [
+            0,
+            0,
+            1919,
+            1439
+          ],
+          "area_ratio": 0.434805,
+          "subj_cut": 0.000936,
+          "subj_keep": 0.273788,
+          "score": 4.901597
+        },
+        "laion_aes": {
+          "cand_id": 19,
+          "box": [
+            0,
+            0,
+            1919,
+            1439
+          ],
+          "area_ratio": 0.434805,
+          "subj_cut": 0.000936,
+          "subj_keep": 0.273788,
+          "score": 5.867904
+        }
+      }
+    },
+    {
+      "photo_index": 15,
+      "title": "File:Alcazaba 1, Almeria, Spain.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 12,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.7708333333333334,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.7526041666666666,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 24,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.2630208333333333,
+        "degenerate_in_top3": 3
+      },
+      "laion_aes": {
+        "full_rank": 9,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.6640625,
+        "degenerate_in_top3": 2
+      },
+      "fusion": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.7057291666666666,
+        "degenerate_in_top3": 1
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.3834,
+        "rule~musiq-ava": -0.5964,
+        "rule~laion_aes": 0.6408,
+        "topiq_nr~musiq-ava": -0.4868,
+        "topiq_nr~laion_aes": 0.397,
+        "musiq-ava~laion_aes": -0.3999
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 14,
+          "box": [
+            0,
+            534,
+            2508,
+            1840
+          ],
+          "area_ratio": 0.302636,
+          "subj_cut": 0.006131,
+          "subj_keep": 0.081543,
+          "score": 0.733056
+        },
+        "musiq-ava": {
+          "cand_id": 6,
+          "box": [
+            0,
+            534,
+            1306,
+            1840
+          ],
+          "area_ratio": 0.157593,
+          "subj_cut": 0.002565,
+          "subj_keep": 0.077977,
+          "score": 5.171044
+        },
+        "laion_aes": {
+          "cand_id": 8,
+          "box": [
+            0,
+            534,
+            1959,
+            1840
+          ],
+          "area_ratio": 0.236389,
+          "subj_cut": 0.002565,
+          "subj_keep": 0.077977,
+          "score": 5.649668
+        }
+      }
+    },
+    {
+      "photo_index": 16,
+      "title": "File:Trees along the Hald Sø Viborg Commune Danemark.jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.6953125,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 10,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.859375,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 13,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.46484375,
+        "degenerate_in_top3": 1
+      },
+      "laion_aes": {
+        "full_rank": 28,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.4609375,
+        "degenerate_in_top3": 3
+      },
+      "fusion": {
+        "full_rank": 7,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.75390625,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.3702,
+        "rule~musiq-ava": -0.5242,
+        "rule~laion_aes": -0.7265,
+        "topiq_nr~musiq-ava": -0.0517,
+        "topiq_nr~laion_aes": 0.0132,
+        "musiq-ava~laion_aes": 0.4842
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            4000,
+            4000
+          ],
+          "area_ratio": 0.677507,
+          "subj_cut": 0.00194,
+          "subj_keep": 0.544461,
+          "score": 0.740914
+        },
+        "musiq-ava": {
+          "cand_id": 29,
+          "box": [
+            0,
+            0,
+            2720,
+            3400
+          ],
+          "area_ratio": 0.391599,
+          "subj_cut": 0.0,
+          "subj_keep": 0.17564,
+          "score": 5.780657
+        },
+        "laion_aes": {
+          "cand_id": 12,
+          "box": [
+            0,
+            900,
+            1760,
+            3100
+          ],
+          "area_ratio": 0.163957,
+          "subj_cut": 0.0,
+          "subj_keep": 0.017976,
+          "score": 5.899502
+        }
+      }
+    },
+    {
+      "photo_index": 17,
+      "title": "File:Alone in the unspoilt wilderness (Unsplash).jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.765625,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.828125,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 6,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.65625,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.77734375,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.7890625,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.8229,
+        "rule~musiq-ava": 0.6503,
+        "rule~laion_aes": 0.9406,
+        "topiq_nr~musiq-ava": 0.4278,
+        "topiq_nr~laion_aes": 0.8032,
+        "musiq-ava~laion_aes": 0.6034
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 1,
+          "box": [
+            0,
+            0,
+            3506,
+            1972
+          ],
+          "area_ratio": 0.846715,
+          "subj_cut": 0.037157,
+          "subj_keep": 0.798087,
+          "score": 0.703231
+        },
+        "musiq-ava": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            2329,
+            2329
+          ],
+          "area_ratio": 0.66429,
+          "subj_cut": 0.048968,
+          "subj_keep": 0.637496,
+          "score": 5.441075
+        },
+        "laion_aes": {
+          "cand_id": 3,
+          "box": [
+            0,
+            0,
+            3105,
+            2329
+          ],
+          "area_ratio": 0.885625,
+          "subj_cut": 0.0,
+          "subj_keep": 0.892627,
+          "score": 6.652248
+        }
+      }
+    },
+    {
+      "photo_index": 18,
+      "title": "File:Lofoten, Norway (Unsplash).jpg",
+      "n_candidates": 32,
+      "n_degenerate": 8,
+      "rule": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.6953125,
+        "degenerate_in_top3": 0
+      },
+      "topiq_nr": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.7109375,
+        "degenerate_in_top3": 0
+      },
+      "musiq-ava": {
+        "full_rank": 9,
+        "top1": false,
+        "top3": false,
+        "degenerate_mean_pct": 0.59765625,
+        "degenerate_in_top3": 0
+      },
+      "laion_aes": {
+        "full_rank": 1,
+        "top1": true,
+        "top3": true,
+        "degenerate_mean_pct": 0.7109375,
+        "degenerate_in_top3": 0
+      },
+      "fusion": {
+        "full_rank": 2,
+        "top1": false,
+        "top3": true,
+        "degenerate_mean_pct": 0.69140625,
+        "degenerate_in_top3": 0
+      },
+      "spearman": {
+        "rule~topiq_nr": 0.9538,
+        "rule~musiq-ava": 0.7988,
+        "rule~laion_aes": 0.941,
+        "topiq_nr~musiq-ava": 0.7276,
+        "topiq_nr~laion_aes": 0.904,
+        "musiq-ava~laion_aes": 0.8189
+      },
+      "model_top1": {
+        "topiq_nr": {
+          "cand_id": 0,
+          "box": [
+            0,
+            0,
+            5059,
+            3373
+          ],
+          "area_ratio": 1.0,
+          "subj_cut": 0.0,
+          "subj_keep": 1.0,
+          "score": 0.613007
+        },
+        "musiq-ava": {
+          "cand_id": 2,
+          "box": [
+            0,
+            0,
+            3373,
+            3373
+          ],
+          "area_ratio": 0.666733,
+          "subj_cut": 0.044335,
+          "subj_keep": 0.707194,
+          "score": 6.027514
+        },
+        "laion_aes": {
+          "cand_id": 0,
+          "box": [
+            0,
+            0,
+            5059,
+            3373
+          ],
+          "area_ratio": 1.0,
+          "subj_cut": 0.0,
+          "subj_keep": 1.0,
+          "score": 6.229445
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "platform": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64"
+  },
+  "python": {
+    "executable": "C:\\Users\\xqw13\\zhenzhen\\.venv\\Scripts\\python.exe",
+    "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "cpu": {
+    "logical": 12,
+    "physical": 6,
+    "name": "12th Gen Intel(R) Core(TM) i5-12400T"
+  },
+  "memory": {
+    "total_gb": 15.69,
+    "used_pct": 90.2
+  },
+  "disk": {
+    "total_gb": 475.5,
+    "free_gb": 49.3
+  },
+  "gpu": {
+    "rc": 0,
+    "out": "{\"Name\":\"Intel(R) UHD Graphics 730\",\"DriverVersion\":\"31.0.101.5445\",\"AdapterRAM\":134217728}",
+    "err": ""
+  },
+  "nvidia_smi": {
+    "rc": 1,
+    "out": "",
+    "err": "'nvidia-smi' is not recognized as an internal or external command,\noperable program or batch file."
+  },
+  "nvcc": {
+    "rc": 1,
+    "out": "",
+    "err": "'nvcc' is not recognized as an internal or external command,\noperable program or batch file."
+  },
+  "wsl": {
+    "rc": 0,
+    "out": "\u0000 \u0000N\u0000A\u0000M\u0000E\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000S\u0000T\u0000A\u0000T\u0000E\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000V\u0000E\u0000R\u0000S\u0000I\u0000O\u0000N\u0000\n\u0000\n\u0000*\u0000 \u0000d\u0000o\u0000c\u0000k\u0000e\u0000r\u0000-\u0000d\u0000e\u0000s\u0000k\u0000t\u0000o\u0000p\u0000 \u0000 \u0000 \u0000 \u0000S\u0000t\u0000o\u0000p\u0000p\u0000e\u0000d\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u00002\u0000\n\u0000\n\u0000",
+    "err": ""
+  },
+  "git": {
+    "rc": 0,
+    "out": "git version 2.56.1.windows.2",
+    "err": ""
+  },
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "pyiqa": "0.1.17",
+    "open_clip": "4.3.0",
+    "cv2": "5.1.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.4",
+    "PIL": "13.0.0",
+    "psutil": "7.2.2",
+    "requests": "2.34.2"
+  },
+  "torch_cuda": {
+    "available": false,
+    "device_count": 0,
+    "threads": 6
+  },
+  "downloaded_weights": [
+    {
+      "file": "HyperIQA-resnet50-koniq10k-c96c41b1.pth",
+      "size_mb": 104.75
+    },
+    {
+      "file": "NIMA_InceptionV2_ava-b0c77c00.pth",
+      "size_mb": 207.93
+    },
+    {
+      "file": "NIMA_koniq-250367ae.pth",
+      "size_mb": 207.86
+    },
+    {
+      "file": "cfanet_nr_koniq_res50-9a73138b.pth",
+      "size_mb": 172.8
+    },
+    {
+      "file": "ckpt_koniq10k.pt",
+      "size_mb": 518.17
+    },
+    {
+      "file": "musiq_ava_ckpt-e8d3f067.pth",
+      "size_mb": 103.59
+    },
+    {
+      "file": "musiq_koniq_ckpt-e95806b9.pth",
+      "size_mb": 103.58
+    },
+    {
+      "file": "musiq_spaq_ckpt-358bb6af.pth",
+      "size_mb": 103.58
+    },
+    {
+      "file": "sac%2Blogos%2Bava1-l14-linearMSE.pth",
+      "size_mb": 3.54
+    }
+  ],
+  "network_http_code": {
+    "pypi": "200",
+    "huggingface": "200",
+    "github": "200",
+    "hf_mirror": "200"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "note": "人工目视核验记录（2026-12-16）。核验方式：生成带编号缩略图总览表后逐张目视，确认是否为真实照片、是否为可用的真实景观/场景、是否存在方向异常。",
+  "pos_exclude": [
+    {"index": 19, "title": "File:Rocky Mountain chocolates.jpg",
+     "reason": "产品平铺摆拍图，非真实景观/场景，不适合作为构图裁切实验对象"}
+  ],
+  "neg_exclude": [
+    {"index": 0, "title": "File:Wright Mountain, San Gabriel Mountain Range, California.jpg",
+     "reason": "画面方向倒置（上下颠倒），会引入与构图无关的方向混淆"},
+    {"index": 4, "title": "File:Will Thrall Peak in the San Gabriel Mountain Range in California.jpg",
+     "reason": "画面方向倒置"},
+    {"index": 8, "title": "File:Bearhat mountain from July 2025.jpg",
+     "reason": "画面旋转 90 度"},
+    {"index": 9, "title": "File:Mountain bridge, by Charles de Rham (Getty 108ZH3).jpg",
+     "reason": "博物馆藏品翻拍图（翻拍一张装裱的古旧照片），不是直接拍摄的真实景观"},
+    {"index": 14, "title": "File:A mountain trail.jpg",
+     "reason": "画面旋转 90 度"}
+  ],
+  "known_limitations": [
+    "对照集（未经评审）中有若干张照片本身质量并不差，'未评审'不等于'低质量'，该标签噪声较大。",
+    "对照集大量来自同一批 4032x3024 的拍摄设备与相近题材，存在来源聚类混淆。",
+    "正向集为 Wikimedia Commons Featured Picture，由社区同行评审产生，评审标准包含技术质量与构图，但不等于专业摄影评分。"
+  ]
+}

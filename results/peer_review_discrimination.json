@@ -1,0 +1,48 @@
+{
+  "n_pos": 19,
+  "n_neg": 15,
+  "scorers": {
+    "rule": {
+      "n_pos": 19,
+      "n_neg": 15,
+      "auc": 0.5298,
+      "pos_mean": 0.93236,
+      "neg_mean": 0.92937,
+      "pos_median": 0.92834,
+      "neg_median": 0.92834
+    },
+    "topiq_nr": {
+      "n_pos": 19,
+      "n_neg": 15,
+      "auc": 0.5895,
+      "pos_mean": 0.74753,
+      "neg_mean": 0.7355,
+      "pos_median": 0.74965,
+      "neg_median": 0.74401
+    },
+    "musiq-ava": {
+      "n_pos": 19,
+      "n_neg": 15,
+      "auc": 0.5263,
+      "pos_mean": 5.03676,
+      "neg_mean": 4.99154,
+      "pos_median": 5.02493,
+      "neg_median": 5.02493
+    },
+    "laion_aes": {
+      "n_pos": 19,
+      "n_neg": 15,
+      "auc": 0.4702,
+      "pos_mean": 5.6663,
+      "neg_mean": 5.6921,
+      "pos_median": 5.64714,
+      "neg_median": 5.65503
+    }
+  },
+  "limitations": [
+    "负类标签为'未经评审'，不等于低质量；对照集中存在质量并不差的照片，标签噪声大。",
+    "对照集大量来自同一批拍摄设备与相近题材，存在来源聚类混淆，AUC 可能被题材差异而非美学差异驱动。",
+    "正类为 Commons Featured Picture，评审标准包含技术质量与构图，但不等于专业摄影评分。",
+    "样本量小（正负各十余张），AUC 的置信区间很宽，不应据此下强结论。"
+  ]
+}

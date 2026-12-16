@@ -1,0 +1,4 @@
+{"event": "models_loaded", "models": {"topiq_nr": {"status": "ok", "load_s": 8.897, "lower_better": false}, "musiq-ava": {"status": "ok", "load_s": 0.66, "lower_better": false}, "laion_aes": {"status": "ok", "load_s": 23.661, "lower_better": false}}, "load_total_s": 36.46, "threads": 6, "long_side": 384, "ts": "2026-12-16T05:49:12Z"}
+{"event": "start", "mode": "crops", "photos": 1, "group": "pos", "max_n": 32, "ts": "2026-12-16T05:49:12Z"}
+{"event": "photo_done", "photo_index": 0, "title": "File:Courtyard Zappeion Athens, Greece.jpg", "size": [5552, 3875], "n_candidates": 32, "wall_s": 115.41, "cpu_user_s": 337.95, "cpu_sys_s": 97.03, "peak_rss_mb": 2500.7, "sys_mem_pct": 96.3, "n_model_errors": 0, "ts": "2026-12-16T05:51:08Z"}
+{"event": "finished", "photos": 1, "failures": 0, "total_wall_s": 115.42, "ts": "2026-12-16T05:51:08Z"}

@@ -1,0 +1,9 @@
+{"event": "env", "torch": "2.15.0+cpu", "cuda": false, "threads": 12, "pyiqa": "0.1.17", "rss_mb": 313.9}
+{"event": "metric_count", "total": 108, "relevant": ["clipiqa", "clipiqa+", "clipiqa+_rn50_512", "clipiqa+_vitL14_512", "hyperiqa", "laion_aes", "maniqa", "maniqa-kadid", "maniqa-pipal", "musiq", "musiq-ava", "musiq-paq2piq", "musiq-spaq", "nima", "nima-koniq", "nima-spaq", "nima-vgg16-ava", "qalign", "qalign_4bit", "qalign_8bit", "topiq_fr", "topiq_fr-pipal", "topiq_iaa", "topiq_iaa_res50", "topiq_nr", "topiq_nr-face", "topiq_nr-face-v1", "topiq_nr-flive", "topiq_nr-spaq", "topiq_nr_swin-face"]}
+{"event": "image", "path": "C:\\Users\\xqw13\\zhenzhen\\samples\\pos\\Marmolada_Italy.jpg"}
+{"event": "metric", "metric": "topiq_nr", "load_s": 13.69, "lower_better": false, "cold_infer_s": 164.3, "warm_infer_s": 208.66, "score": 0.34519, "score_repeat": 0.34519, "rss_mb": 432.5, "status": "ok"}
+{"event": "metric", "metric": "musiq", "load_s": 2.49, "lower_better": false, "cold_infer_s": 249.09, "warm_infer_s": 214.01, "score": 45.02913, "score_repeat": 45.02913, "rss_mb": 100.5, "status": "ok"}
+{"event": "skip", "metric": "musiq-koniq", "reason": "not in pyiqa.list_models()"}
+{"event": "metric", "metric": "musiq-ava", "load_s": 0.86, "lower_better": false, "cold_infer_s": 176.92, "warm_infer_s": 224.3, "score": 4.12668, "score_repeat": 4.12668, "rss_mb": 116.4, "status": "ok"}
+{"event": "metric", "metric": "nima", "load_s": 4.46, "lower_better": false, "cold_infer_s": 1.96, "warm_infer_s": 1.55, "score": 6.29694, "score_repeat": 6.29694, "rss_mb": 324.6, "status": "ok"}
+{"event": "metric", "metric": "clipiqa", "load_s": 4.22, "lower_better": false, "cold_infer_s": 39.83, "warm_infer_s": 50.44, "score": 0.5493, "score_repeat": 0.5493, "rss_mb": 343.0, "status": "ok"}

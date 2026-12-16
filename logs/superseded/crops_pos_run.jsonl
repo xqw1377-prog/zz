@@ -1,0 +1,2 @@
+{"event": "models_loaded", "models": {"topiq_nr": {"status": "ok", "load_s": 11.543, "lower_better": false}, "musiq-ava": {"status": "ok", "load_s": 0.502, "lower_better": false}, "laion_aes": {"status": "ok", "load_s": 28.356, "lower_better": false}}, "load_total_s": 46.34, "threads": 6, "long_side": 384, "ts": "2026-12-16T05:52:17Z"}
+{"event": "start", "mode": "crops", "photos": 19, "group": "pos", "max_n": 32, "ts": "2026-12-16T05:52:17Z"}
