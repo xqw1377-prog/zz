@@ -1,15 +1,18 @@
 # -*- coding: utf-8 -*-
 """ZZ-P2-004 任务 B：基础视觉能力门槛判定器（离线组件）。
 
-只读取本地运行产物（run_meta.json / results.jsonl / metrics.json），
+只读取本地运行产物（run_meta.json / results.jsonl / metrics.json）与预算账本，
 不发起任何网络调用，不产生任何推理。
 
 判定纪律：
   - 先验证冻结合同：题目参数与工具哈希必须与 config/eval_contract_frozen.json 一致，
     否则判定 INVALID（冻结后被改动）；
-  - 离线 stub 的运行结果不得参与判定；
+  - C2（2026-12-17 获准实施）：模拟、stub、dry-run 及缺少真实调用证据的结果一律 INVALID，
+    证据要求见 check_real_evidence()；
   - 正式调用数不等于合同规定的 72 次时，判定 INCOMPLETE，不给通过结论；
   - 阈值是先导筛选门槛，不代表统计意义上的产品验收。
+
+本轮（C2）只增加证据闸门，不改变题目、评分方法与通过阈值。
 """
 from __future__ import annotations
 
@@ -22,8 +25,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACT = ROOT / "config" / "eval_contract_frozen.json"
+DEFAULT_LEDGER = ROOT / "work" / "budget" / "ledger.jsonl"
 
 UNKNOWN_KINDS = ("unknown_neutral", "unknown_false_premise")
+FAKE_ADAPTER_MARKERS = ("simulated", "stub", "mock", "fake", "offline", "dry")
 
 
 def sha256_of(path: Path) -> str:
@@ -82,7 +87,96 @@ def compute_metrics(results: list) -> dict:
     }
 
 
-def judge(run_dir: Path, contract: dict, allow_partial: bool = False) -> dict:
+def load_ledger(path: Path) -> list:
+    p = Path(path)
+    if not p.exists():
+        return []
+    return [json.loads(x) for x in
+            p.read_text(encoding="utf-8-sig").splitlines() if x.strip()]
+
+
+def check_real_evidence(meta: dict, results: list, ledger_path: Path) -> list:
+    """C2：模拟、stub、dry-run 及缺少真实调用证据的结果一律拒绝。
+
+    证据链要求：
+      1. 运行元数据必须显式声明为真实远程调用（未知一律按不可信处理）；
+      2. 每条结果必须带 request_id 与结算状态；按实际 usage 结算的必须带 usage 与费用；
+      3. 预算账本必须为每条结果留下预留与结算记录，且模型一致。
+    """
+    problems = []
+
+    if meta.get("simulated") is not False:
+        problems.append("run_meta.simulated 必须显式为 false（当前 %r）：模拟运行不得参与判定"
+                        % (meta.get("simulated"),))
+    if meta.get("dry_run") is not False:
+        problems.append("run_meta.dry_run 必须显式为 false（当前 %r）" % (meta.get("dry_run"),))
+
+    ai = meta.get("adapter_info") or {}
+    adapter = str(ai.get("adapter") or "").strip().lower()
+    if not adapter:
+        problems.append("缺少 adapter_info.adapter，无法确认调用来源")
+    elif any(m in adapter for m in FAKE_ADAPTER_MARKERS):
+        problems.append("适配器 %s 属于模拟/离线来源，不得参与判定" % adapter)
+    if ai.get("remote") is not True:
+        problems.append("adapter_info.remote 必须显式为 true（当前 %r）" % (ai.get("remote"),))
+
+    if not results:
+        problems.append("results.jsonl 为空，没有真实调用证据")
+    if meta.get("n_calls") != len(results):
+        problems.append("run_meta.n_calls=%r 与结果条数 %d 不一致"
+                        % (meta.get("n_calls"), len(results)))
+
+    by_rid = {}
+    for i, r in enumerate(results, 1):
+        rid = str(r.get("request_id") or "").strip()
+        if not rid:
+            problems.append("第 %d 条结果缺少 request_id" % i)
+            continue
+        if rid in by_rid:
+            problems.append("request_id 重复：%s" % rid)
+            continue
+        by_rid[rid] = r
+        settled = r.get("settled")
+        if settled not in ("actual", "unknown"):
+            problems.append("%s 缺少结算状态（settled=%r）" % (rid, settled))
+            continue
+        if settled == "actual":
+            usage = r.get("usage")
+            if (not isinstance(usage, dict) or "prompt_tokens" not in usage
+                    or "output_tokens" not in usage):
+                problems.append("%s 按实际 usage 结算但缺少 usage 字段" % rid)
+            cost = r.get("cost_cny")
+            if isinstance(cost, bool) or not isinstance(cost, (int, float)) or not float(cost) > 0:
+                problems.append("%s 缺少有效费用（cost_cny=%r）" % (rid, cost))
+
+    if ledger_path is None or not Path(ledger_path).exists():
+        problems.append("缺少预算账本 %s，无法证明调用经过预算控制器" % ledger_path)
+        return problems
+
+    rows = load_ledger(Path(ledger_path))
+    reserves = {x.get("request_id"): x for x in rows if x.get("type") == "reserve"}
+    settles = {x.get("request_id"): x for x in rows if x.get("type") == "settle"}
+    model = meta.get("model")
+    for rid, row in by_rid.items():
+        if rid not in reserves:
+            problems.append("账本缺少 %s 的预留记录" % rid)
+        if rid not in settles:
+            problems.append("账本缺少 %s 的结算记录" % rid)
+            continue
+        rmodel = reserves.get(rid, {}).get("model")
+        if model and rmodel is not None and rmodel != model:
+            problems.append("%s 的账本模型 %r 与运行模型 %r 不一致" % (rid, rmodel, model))
+        if row.get("settled") == "unknown":
+            st = settles.get(rid) or {}
+            if st.get("usage_known") is not False:
+                problems.append("%s 标记为保守结算，但账本未记录 usage 未知" % rid)
+            if not str(st.get("note") or "").strip():
+                problems.append("%s 标记为保守结算，但账本缺少结算原因" % rid)
+    return problems
+
+
+def judge(run_dir: Path, contract: dict, allow_partial: bool = False,
+          ledger_path: Path | None = None) -> dict:
     out = {"run_dir": str(run_dir), "contract": contract.get("contract"),
            "checks": [], "verdict": None, "reasons": []}
     freeze_problems = check_freeze(contract)
@@ -91,6 +185,7 @@ def judge(run_dir: Path, contract: dict, allow_partial: bool = False) -> dict:
         out["reasons"].extend(freeze_problems)
         return out
 
+    ledger_path = Path(ledger_path) if ledger_path else DEFAULT_LEDGER
     meta_path = run_dir / "run_meta.json"
     res_path = run_dir / "results.jsonl"
     if not meta_path.exists() or not res_path.exists():
@@ -98,15 +193,9 @@ def judge(run_dir: Path, contract: dict, allow_partial: bool = False) -> dict:
         out["reasons"].append("缺少 run_meta.json 或 results.jsonl")
         return out
     meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
-    if meta.get("dry_run"):
-        out["verdict"] = "INVALID"
-        out["reasons"].append("dry-run 产物不得参与判定")
-        return out
-    adapter_info = meta.get("adapter_info") or {}
-    if adapter_info.get("adapter") == "stub":
-        out["verdict"] = "INVALID"
-        out["reasons"].append("离线 stub 的结果不得参与判定")
-        return out
+    results = [json.loads(line) for line in
+               res_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+
     q = contract["questions"]
     for key in ("item_seed", "n_scene", "variants"):
         if meta.get(key) != q.get(key):
@@ -115,11 +204,17 @@ def judge(run_dir: Path, contract: dict, allow_partial: bool = False) -> dict:
                 key, meta.get(key), q.get(key)))
             return out
 
-    results = [json.loads(line) for line in
-               res_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    evidence_problems = check_real_evidence(meta, results, ledger_path)
+    out["evidence"] = {"ledger": str(ledger_path), "n_results": len(results),
+                       "problems": evidence_problems}
+    if evidence_problems:
+        out["verdict"] = "INVALID"
+        out["reasons"].extend(evidence_problems)
+        return out
+
     m = compute_metrics(results)
     out["metrics"] = m
-    out["adapter"] = adapter_info
+    out["adapter"] = meta.get("adapter_info") or {}
 
     expected = int(q["expected_formal_calls_per_model"])
     if m["n_calls"] != expected:
@@ -155,21 +250,34 @@ def judge(run_dir: Path, contract: dict, allow_partial: bool = False) -> dict:
 
 def _write_synthetic_run(run_dir: Path, n_calls: int = 72, flip: int = 0,
                          parse_fail: int = 0, unknown_ok: bool = True,
-                         confidence: float = 0.9, adapter: str = "llamacpp",
+                         confidence: float = 0.9, adapter: str = "selftest-fixture",
                          dry_run: bool = False, item_seed: int = 20261217,
-                         n_scene: int = 4, variants: int = 3) -> None:
-    """构造合成运行产物（自检用，明确不是任何模型的输出）。"""
+                         n_scene: int = 4, variants: int = 3,
+                         simulated: bool = False, remote: bool = True,
+                         evidence: bool = True, ledger_path: Path | None = None,
+                         ledger_settle: bool = True, model: str = "selftest-model",
+                         n_calls_override: int | None = None) -> None:
+    """构造自检用运行产物。
+
+    明确不是任何模型的输出；证据字段与账本同样为自检夹具，仅用于验证闸门逻辑，
+    不构成任何真实调用证明。
+    """
     run_dir.mkdir(parents=True, exist_ok=True)
     kinds = ["multi_keep", "multi_cut", "pair", "single", "unknown_neutral", "unknown_false_premise"]
+    # 每个题型使用互不相同的前缀：早期夹具按首字母取号，multi_keep/multi_cut 与
+    # unknown_neutral/unknown_false_premise 会撞成同一个 item_id，进而产生重复 request_id。
+    kind_prefix = {"multi_keep": "MK", "multi_cut": "MC", "pair": "P", "single": "S",
+                   "unknown_neutral": "UN", "unknown_false_premise": "UF"}
     results = []
+    ledger_rows = []
     idx = 0
     flipped = 0
     for s in range(n_scene):
-        for k_i, kind in enumerate(kinds):
+        for kind in kinds:
             for v in range(variants):
                 if idx >= n_calls:
                     break
-                item_id = "%s%02d" % (kind[0].upper(), s)
+                item_id = "%s%02d" % (kind_prefix[kind], s)
                 is_unknown = kind in UNKNOWN_KINDS
                 if is_unknown:
                     ok = unknown_ok
@@ -179,21 +287,44 @@ def _write_synthetic_run(run_dir: Path, n_calls: int = 72, flip: int = 0,
                 content = 0 if ok else 1
                 if idx < parse_fail:
                     content = -1
-                results.append({
+                row = {
                     "item_id": item_id, "variant": v, "kind": kind,
                     "choice_content": content, "correct_content": 0,
                     "confidence": confidence, "parse": "json" if content >= 0 else "unparsed",
-                })
+                }
+                if evidence:
+                    rid = "%s-%s-v%d" % (run_dir.name, item_id, v)
+                    row["request_id"] = rid
+                    row["settled"] = "actual"
+                    row["usage"] = {"prompt_tokens": 900, "output_tokens": 30}
+                    row["cost_cny"] = 0.02
+                    row["latency_sec"] = 1.0
+                    row["raw"] = '{"choice": "A", "confidence": 0.9}'
+                    ledger_rows.append({"type": "reserve", "request_id": rid,
+                                        "model": model, "kind": "formal",
+                                        "estimate_cny": 0.02})
+                    if ledger_settle:
+                        ledger_rows.append({"type": "settle", "request_id": rid,
+                                            "model": model, "kind": "formal",
+                                            "cost_cny": 0.02, "usage_known": True,
+                                            "note": "selftest fixture"})
+                results.append(row)
                 idx += 1
     with open(run_dir / "results.jsonl", "w", encoding="utf-8") as fh:
         for r in results:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     meta = {"item_seed": item_seed, "n_scene": n_scene, "variants": variants,
-            "n_calls": len(results), "dry_run": dry_run,
-            "adapter_info": {"adapter": adapter, "model": "synthetic", "remote": False},
+            "n_calls": (n_calls_override if n_calls_override is not None else len(results)),
+            "dry_run": dry_run, "simulated": simulated, "model": model,
+            "adapter_info": {"adapter": adapter, "model": model, "remote": remote},
             "note": "自检用合成产物，不是任何模型的输出"}
     (run_dir / "run_meta.json").write_text(
         json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+    if ledger_path is not None:
+        Path(ledger_path).parent.mkdir(parents=True, exist_ok=True)
+        with open(ledger_path, "a", encoding="utf-8") as fh:
+            for e in ledger_rows:
+                fh.write(json.dumps(e, ensure_ascii=False) + "\n")
 
 
 def selftest() -> int:
@@ -210,23 +341,23 @@ def selftest() -> int:
     contract = load_contract()
     check("冻结对象哈希一致", check_freeze(contract) == [], str(check_freeze(contract)))
 
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
+    def run(tmp, name, **kw):
+        d = tmp / name
+        ledger = d / "ledger.jsonl"
+        _write_synthetic_run(d, ledger_path=ledger, **kw)
+        return judge(d, contract, ledger_path=ledger)
 
-        d = tmp / "pass_run"
-        _write_synthetic_run(d, flip=0, confidence=0.9)
-        v = judge(d, contract)
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = Path(tmpdir)
+
+        v = run(tmp, "pass_run", flip=0, confidence=0.9)
         check("全对且校准良好 -> PASS", v["verdict"] == "PASS", v["verdict"])
 
-        d = tmp / "low_acc"
-        _write_synthetic_run(d, flip=36, confidence=0.9)
-        v = judge(d, contract)
+        v = run(tmp, "low_acc", flip=36, confidence=0.9)
         check("正确率不足 -> FAIL", v["verdict"] == "FAIL",
               "acc=%.3f" % v["metrics"]["content_accuracy"])
 
-        d = tmp / "overconf"
-        _write_synthetic_run(d, flip=9, confidence=1.0)
-        v = judge(d, contract)
+        v = run(tmp, "overconf", flip=9, confidence=1.0)
         gap = v["metrics"]["overconfidence_gap"]
         acc = v["metrics"]["content_accuracy"]
         gap_check = next(c for c in v["checks"] if c["metric"] == "overconfidence_gap")
@@ -235,37 +366,49 @@ def selftest() -> int:
               v["verdict"] == "FAIL" and acc_check["pass"] and (not gap_check["pass"]),
               "acc=%.3f gap=%.3f" % (acc, gap))
 
-        d = tmp / "parse_fail"
-        _write_synthetic_run(d, parse_fail=3)
-        v = judge(d, contract)
+        v = run(tmp, "parse_fail", parse_fail=3)
         check("解析成功率不足 -> FAIL", v["verdict"] == "FAIL",
               "parse=%.3f" % v["metrics"]["parse_success_rate"])
 
-        d = tmp / "unknown_bad"
-        _write_synthetic_run(d, unknown_ok=False)
-        v = judge(d, contract)
+        v = run(tmp, "unknown_bad", unknown_ok=False)
         check("未知信息处理不足 -> FAIL", v["verdict"] == "FAIL",
               "unknown=%.3f" % v["metrics"]["unknown_handling_rate"])
 
-        d = tmp / "partial"
-        _write_synthetic_run(d, n_calls=36)
-        v = judge(d, contract)
+        v = run(tmp, "partial", n_calls=36)
         check("调用数不足 -> INCOMPLETE", v["verdict"] == "INCOMPLETE", v["verdict"])
 
-        d = tmp / "stub_run"
-        _write_synthetic_run(d, adapter="stub")
-        v = judge(d, contract)
+        v = run(tmp, "stub_run", adapter="stub")
         check("stub 结果 -> INVALID", v["verdict"] == "INVALID", v["verdict"])
 
-        d = tmp / "dry"
-        _write_synthetic_run(d, dry_run=True)
-        v = judge(d, contract)
+        v = run(tmp, "dry", dry_run=True)
         check("dry-run -> INVALID", v["verdict"] == "INVALID", v["verdict"])
 
-        d = tmp / "wrong_seed"
-        _write_synthetic_run(d, item_seed=123)
-        v = judge(d, contract)
+        v = run(tmp, "wrong_seed", item_seed=123)
         check("题目参数与合同不一致 -> INVALID", v["verdict"] == "INVALID", v["verdict"])
+
+        # ---- C2 新增反例 ----
+        v = run(tmp, "simulated_flag", simulated=True)
+        check("C2 simulated=true -> INVALID", v["verdict"] == "INVALID", v["verdict"])
+
+        v = run(tmp, "simulated_adapter", adapter="simulated")
+        check("C2 模拟适配器 -> INVALID", v["verdict"] == "INVALID", v["verdict"])
+
+        v = run(tmp, "not_remote", remote=False)
+        check("C2 remote=false -> INVALID", v["verdict"] == "INVALID", v["verdict"])
+
+        v = run(tmp, "no_evidence", evidence=False)
+        check("C2 无 request_id -> INVALID", v["verdict"] == "INVALID", v["verdict"])
+
+        d = tmp / "no_ledger"
+        _write_synthetic_run(d, ledger_path=None)
+        v = judge(d, contract, ledger_path=d / "missing.jsonl")
+        check("C2 缺账本 -> INVALID", v["verdict"] == "INVALID", v["verdict"])
+
+        v = run(tmp, "no_settle", ledger_settle=False)
+        check("C2 账本缺结算 -> INVALID", v["verdict"] == "INVALID", v["verdict"])
+
+        v = run(tmp, "count_mismatch", n_calls_override=99)
+        check("C2 n_calls 与条数不一致 -> INVALID", v["verdict"] == "INVALID", v["verdict"])
 
     print("selftest: %s" % ("全部通过" if bad == 0 else "%d 项失败" % bad))
     return 1 if bad else 0
@@ -276,13 +419,15 @@ def main() -> int:
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--run-dir")
     ap.add_argument("--out")
+    ap.add_argument("--ledger", default=str(DEFAULT_LEDGER))
     ap.add_argument("--allow-partial", action="store_true")
     args = ap.parse_args()
     if args.selftest:
         return selftest()
     if not args.run_dir:
         ap.error("需要 --selftest 或 --run-dir")
-    verdict = judge(Path(args.run_dir), load_contract(), allow_partial=args.allow_partial)
+    verdict = judge(Path(args.run_dir), load_contract(), allow_partial=args.allow_partial,
+                    ledger_path=Path(args.ledger))
     text = json.dumps(verdict, ensure_ascii=False, indent=2)
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")

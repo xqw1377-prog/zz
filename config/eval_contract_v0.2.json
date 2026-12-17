@@ -1,6 +1,6 @@
 {
-  "contract": "ZZ-P2-004 任务 B 冻结评测合同 V0.2（草案，未生效，等待审查）",
-  "status": "PARTIALLY_APPROVED",
+  "contract": "ZZ-P2-004 任务 B 冻结评测合同 V0.2（已批准生效）",
+  "status": "APPROVED",
   "based_on": "config/eval_contract_frozen.json (V0.1)",
   "prepared_on": "2026-12-17",
   "reason": "工单要求「禁止未经预算控制器直接调用远程模型」。原 src/run_eval_adapter.py 直接调用适配器，预算控制器不在请求路径上。新增 src/run_eval_v2.py 使每次调用都经过预留-传输-结算。",
@@ -18,9 +18,9 @@
     },
     {
       "id": "C2",
-      "change": "新增判定规则：run_meta.simulated=true 的运行一律 INVALID，不得参与门槛判定。",
+      "change": "判定器自动拒绝 simulated、stub、dry-run 及缺少真实调用证据的结果：run_meta.simulated 与 dry_run 必须显式为 false（缺失按不可信处理）；适配器不得为模拟/离线来源且 remote 必须为 true；每条结果必须带唯一 request_id 与结算状态，按实际 usage 结算的必须带 usage 与费用；预算账本必须为每条 request_id 留下预留与结算记录且模型一致。",
       "rationale": "离线自检会产生完整的 72 次运行产物；若无此规则，模拟运行可能被误当作模型结果提交。",
-      "impact": "属于判定逻辑变更，需审查。当前 src/eval_gate.py 未包含该规则，本轮未修改该文件。"
+      "impact": "属于判定逻辑变更，已获 Star 批准（ZZ-P2-004R1 · CHECKPOINT 第 3 条）。仅增加证据闸门，不改变题目、指标、评分方法与五项门槛。"
     },
     {
       "id": "C3",
@@ -48,15 +48,22 @@
     "src/budget_guard.py": "D83B7F830A115978ED6F05C9A92119E0BA442BEC1FF1BB4A5496C792EB44220C",
     "src/remote_executor.py": "181E6661D9009B713D64AE1DBE5BF6D412905F97F8B7964FEEECF46641F72B59",
     "src/gemini_http.py": "DFD41A0EE711AC68AB608F44552B40C38EDE7ABC1C240FC208B0A71469EF810B",
-    "src/run_eval_v2_real.py": "8E43984E770E944CDFF5BAD05462A7FDB75548FF0BF736073EEDFD43310F85A5"
+    "src/run_eval_v2_real.py": "8E43984E770E944CDFF5BAD05462A7FDB75548FF0BF736073EEDFD43310F85A5",
+    "src/eval_gate.py": "811127C370A0EEEDA1B87BC02C4CCC0297567C252569DA41285381B8F38B646E"
   },
   "review": {
     "reviewed_on": "2026-12-17",
     "reviewer": "Star",
-    "approved": ["C1", "C3", "C4", "C5"],
-    "pending": ["C2"],
-    "decision": "C1、C3、C4 于 2026-12-17 批准；C5 于 2026-12-17T21:47:38+08:00 随「授权新增两个文件，不改冻结文件」一并批准；C2 单独再议，未批准。",
-    "interim_control_for_C2": "C2 未批准期间，src/eval_gate.py 不修改，模拟运行不得参与门槛判定。任何结果提交前必须人工核对 run_meta.simulated 必须为 false，并在报告中写明。"
+    "approved": ["C1", "C2", "C3", "C4", "C5"],
+    "pending": [],
+    "decision": "C1、C3、C4 于 2026-12-17 批准；C5 于 2026-12-17T21:47:38+08:00 随「授权新增两个文件，不改冻结文件」一并批准；C2 于 2026-12-17 由工单 ZZ-P2-004R1 · CHECKPOINT 第 3 条批准并实施。",
+    "c2_implementation": {
+      "implemented_in": "src/eval_gate.py（check_real_evidence）",
+      "counterexample_tests": "tests/test_eval_gate_c2.py（21 项反例，全部通过）",
+      "counterexample_tests_sha256": "FEA6BE88D04CD194E5F9540826C53B978170A4F58038812E5E13BB4DF2D9B9C2",
+      "gate_selftest": "src/eval_gate.py --selftest 由 10 项增至 17 项，全部通过",
+      "incidental_defect_fixed": "自检夹具按题型首字母生成 item_id，multi_keep/multi_cut 与 unknown_neutral/unknown_false_premise 撞号，72 条结果只有 16 个 item_id、48 个 request_id。该缺陷此前被旧判定器掩盖，现由重复 request_id 规则暴露并修复为按题型独立前缀。真实评测题目不受影响：已核验 24 个 item_id、72 个 request_id 全部唯一。"
+    }
   },
-  "note": "V0.1 仍是当前生效合同（题目、指标、评分方法、五项门槛均以 V0.1 为准）。经 Star 2026-12-17 审查：C1、C3、C4 已批准并可执行，C2 未批准。"
+  "note": "题目、指标、评分方法与五项门槛以 V0.1（config/eval_contract_frozen.json）为准，该文件未被修改。V0.2 的 C1-C5 已全部获批并实施：执行路径、停止条件、冻结清单与证据闸门以 V0.2 为准。"
 }
