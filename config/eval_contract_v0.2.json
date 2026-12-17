@@ -1,6 +1,6 @@
 {
   "contract": "ZZ-P2-004 任务 B 冻结评测合同 V0.2（草案，未生效，等待审查）",
-  "status": "DRAFT_PENDING_REVIEW",
+  "status": "PARTIALLY_APPROVED",
   "based_on": "config/eval_contract_frozen.json (V0.1)",
   "prepared_on": "2026-12-17",
   "reason": "工单要求「禁止未经预算控制器直接调用远程模型」。原 src/run_eval_adapter.py 直接调用适配器，预算控制器不在请求路径上。新增 src/run_eval_v2.py 使每次调用都经过预留-传输-结算。",
@@ -42,5 +42,13 @@
     "src/budget_guard.py": "D83B7F830A115978ED6F05C9A92119E0BA442BEC1FF1BB4A5496C792EB44220C",
     "src/remote_executor.py": "181E6661D9009B713D64AE1DBE5BF6D412905F97F8B7964FEEECF46641F72B59"
   },
-  "note": "V0.1 仍是当前生效合同。本草案未经审查不得用于正式实验。"
+  "review": {
+    "reviewed_on": "2026-12-17",
+    "reviewer": "Star",
+    "approved": ["C1", "C3", "C4"],
+    "pending": ["C2"],
+    "decision": "C1、C3、C4 批准；C2 单独再议，未批准。",
+    "interim_control_for_C2": "C2 未批准期间，src/eval_gate.py 不修改，模拟运行不得参与门槛判定。任何结果提交前必须人工核对 run_meta.simulated 必须为 false，并在报告中写明。"
+  },
+  "note": "V0.1 仍是当前生效合同（题目、指标、评分方法、五项门槛均以 V0.1 为准）。经 Star 2026-12-17 审查：C1、C3、C4 已批准并可执行，C2 未批准。"
 }

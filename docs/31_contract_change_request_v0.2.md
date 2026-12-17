@@ -1,4 +1,22 @@
-# 冻结合同变更申请 V0.2（待审查）
+# 冻结合同变更申请 V0.2（已部分批准）
+
+## 审查结论（Star，2026-12-17）
+
+| 编号 | 裁决 |
+| --- | --- |
+| C1 执行路径改为 `src/run_eval_v2.py` | **批准** |
+| C2 模拟运行一律 INVALID | **未批准，单独再议** |
+| C3 冻结对象增加三个新文件哈希 | **批准** |
+| C4 停止条件对齐 R1 额度 | **批准** |
+
+**当前生效规则**：题目、指标、评分方法与五项门槛以 V0.1（`config/eval_contract_frozen.json`）为准；
+执行路径按 C1 使用 `src/run_eval_v2.py`；停止条件按 C4 使用 30 元 / 72 次正式调用 / 80 次总请求 / 并发 1 / 仅 `gemini-3.1-pro-preview`；
+冻结校验对象按 C3 增加 `src/run_eval_v2.py`、`src/budget_guard.py`、`src/remote_executor.py`。
+
+**C2 未批准期间的临时控制**：不修改 `src/eval_gate.py`。模拟运行不得参与门槛判定；
+任何结果提交前必须人工核对 `run_meta.simulated` 为 `false`，并在报告中写明。
+
+## 原始申请
 
 状态：**草案，未生效。** 当前生效合同仍是 `config/eval_contract_frozen.json`（V0.1）。
 
@@ -32,6 +50,6 @@
 
 ## 5. 请求审查
 
-请审查 C1–C4。未经审查，本轮不会使用 V0.2，也不会修改 `src/eval_gate.py`。
+~~请审查 C1–C4。~~ 已于 2026-12-17 由 Star 审查：C1、C3、C4 批准，C2 单独再议。
 
 C2 生效需要修改 `src/eval_gate.py`，属于冻结对象变更，需单独批准后才会动手。
