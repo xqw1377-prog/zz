@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhenzhen.local/schema/photographer_trace_v0.1.schema.json",
+  "title": "PhotographerTrace V0.1",
+  "description": "专业摄影师行为数据合同。记录真实拍摄行为：任务、意图、机位、镜头、姿态、光线、最终照片、选择理由与用户偏好。未观察到的信息必须为 unknown；不得使用模型生成的理由冒充摄影师决策。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "trace_id", "scene", "task", "subjects", "camera", "light", "pose_adjustments", "final_photo", "photographer_reason", "user_preference", "unknowns", "authorization"],
+  "properties": {
+    "schema_version": {"const": "photographer-trace-0.1"},
+    "trace_id": {"type": "string", "minLength": 3},
+    "scene": {"$ref": "#/$defs/scene"},
+    "task": {"$ref": "#/$defs/task"},
+    "subjects": {"type": "array", "items": {"$ref": "#/$defs/subject"}},
+    "camera": {"$ref": "#/$defs/camera"},
+    "light": {"$ref": "#/$defs/light"},
+    "pose_adjustments": {"type": "array", "items": {"$ref": "#/$defs/poseAdjustment"}},
+    "final_photo": {"$ref": "#/$defs/finalPhoto"},
+    "photographer_reason": {"$ref": "#/$defs/photographerReason"},
+    "user_preference": {"$ref": "#/$defs/userPreference"},
+    "unknowns": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "authorization": {"$ref": "#/$defs/authorization"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "provenance": {
+      "description": "信息来源类别，与 docs/20_truthfulness_architecture.md 的五类一致。",
+      "enum": ["device_observed", "independent_detection", "model_inference", "user_confirmed", "unknown"]
+    },
+    "recordedBy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "provenance"],
+      "properties": {
+        "role": {"enum": ["photographer", "user", "annotator", "operator", "model", "unknown"]},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "id": {"type": "string"},
+        "recorded_at": {"type": "string"}
+      }
+    },
+    "sourced": {
+      "description": "带来源的事实性字段：value 为 null 时 provenance 必须是 unknown。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "provenance"],
+      "properties": {
+        "value": {},
+        "provenance": {"$ref": "#/$defs/provenance"},
+        "evidence": {"type": "string"},
+        "recorded_by": {"$ref": "#/$defs/recordedBy"}
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "latitude": {"type": ["number", "null"]},
+        "longitude": {"type": ["number", "null"]},
+        "height_m": {"type": ["number", "null"]},
+        "local_frame": {"type": "string"},
+        "x_m": {"type": ["number", "null"]},
+        "y_m": {"type": ["number", "null"]},
+        "z_m": {"type": ["number", "null"]}
+      }
+    },
+    "orientation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "yaw_deg": {"type": ["number", "null"]},
+        "pitch_deg": {"type": ["number", "null"]},
+        "roll_deg": {"type": ["number", "null"]}
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scene_id", "description", "source"],
+      "properties": {
+        "scene_id": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "location_note": {"type": "string"},
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "reference"],
+          "properties": {
+            "kind": {"enum": ["field_capture", "public_dataset", "third_party_licence", "unknown"]},
+            "reference": {"type": "string"},
+            "license": {"type": "string"},
+            "license_url": {"type": "string"}
+          }
+        },
+        "reference_media": {"type": "array", "items": {"$ref": "#/$defs/media"}}
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string"},
+        "role": {"type": "string"}
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["brief", "creative_intent"],
+      "properties": {
+        "brief": {"$ref": "#/$defs/sourced"},
+        "creative_intent": {"$ref": "#/$defs/sourced"}
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject_id", "kind", "real_position"],
+      "properties": {
+        "subject_id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["person", "animal", "structure", "landscape_feature", "object", "other"]},
+        "real_position": {"$ref": "#/$defs/sourced"},
+        "identity_note": {"type": "string"}
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chosen", "abandoned", "lens", "exposure"],
+      "properties": {
+        "chosen": {"$ref": "#/$defs/viewpoint"},
+        "abandoned": {"type": "array", "items": {"$ref": "#/$defs/viewpoint"}},
+        "lens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["focal_length_mm"],
+          "properties": {
+            "focal_length_mm": {"$ref": "#/$defs/sourced"},
+            "lens_model": {"$ref": "#/$defs/sourced"}
+          }
+        },
+        "exposure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["iso", "shutter_s", "aperture_f"],
+          "properties": {
+            "iso": {"$ref": "#/$defs/sourced"},
+            "shutter_s": {"$ref": "#/$defs/sourced"},
+            "aperture_f": {"$ref": "#/$defs/sourced"},
+            "exif_reference": {"type": "string"}
+          }
+        }
+      }
+    },
+    "viewpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "orientation"],
+      "properties": {
+        "position": {"$ref": "#/$defs/sourced"},
+        "orientation": {"$ref": "#/$defs/sourced"},
+        "reason": {"$ref": "#/$defs/sourced"},
+        "label": {"type": "string"}
+      }
+    },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observed_conditions"],
+      "properties": {
+        "observed_conditions": {"$ref": "#/$defs/sourced"},
+        "time_of_day": {"$ref": "#/$defs/sourced"},
+        "sun_position_note": {"type": "string"}
+      }
+    },
+    "poseAdjustment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject_id", "instruction"],
+      "properties": {
+        "subject_id": {"type": "string"},
+        "instruction": {"$ref": "#/$defs/sourced"},
+        "before_note": {"type": "string"},
+        "after_note": {"type": "string"}
+      }
+    },
+    "finalPhoto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["media"],
+      "properties": {
+        "media": {"$ref": "#/$defs/sourced"},
+        "taken_at": {"type": "string"}
+      }
+    },
+    "photographerReason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": {"$ref": "#/$defs/sourced"},
+        "recorded_by": {"$ref": "#/$defs/recordedBy"}
+      }
+    },
+    "userPreference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": {"$ref": "#/$defs/sourced"},
+        "recorded_by": {"$ref": "#/$defs/recordedBy"}
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["authorized", "pending", "not_required", "unknown"]},
+        "person_consent": {"type": "string"},
+        "license": {"type": "string"},
+        "license_url": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

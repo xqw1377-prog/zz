@@ -1,0 +1,136 @@
+{
+  "schema_version": "photographer-trace-0.1",
+  "trace_id": "DEMO-001",
+  "scene": {
+    "scene_id": "DEMO",
+    "description": "工具演示用合成记录，非真实数据",
+    "source": {
+      "kind": "unknown",
+      "reference": ""
+    }
+  },
+  "task": {
+    "brief": {
+      "value": "拍摄环境人像",
+      "provenance": "user_confirmed",
+      "recorded_by": {
+        "role": "user",
+        "provenance": "user_confirmed"
+      }
+    },
+    "creative_intent": {
+      "value": "人物与山体形成对比",
+      "provenance": "user_confirmed",
+      "recorded_by": {
+        "role": "user",
+        "provenance": "user_confirmed"
+      }
+    }
+  },
+  "subjects": [],
+  "camera": {
+    "chosen": {
+      "position": {
+        "value": {
+          "x_m": 0,
+          "y_m": 0
+        },
+        "provenance": "device_observed",
+        "evidence": "激光测距"
+      },
+      "orientation": {
+        "value": null,
+        "provenance": "unknown"
+      },
+      "reason": {
+        "value": "低机位突出山体",
+        "provenance": "user_confirmed",
+        "recorded_by": {
+          "role": "photographer",
+          "provenance": "user_confirmed"
+        }
+      }
+    },
+    "abandoned": [],
+    "lens": {
+      "focal_length_mm": {
+        "value": null,
+        "provenance": "unknown"
+      },
+      "lens_model": {
+        "value": null,
+        "provenance": "unknown"
+      }
+    },
+    "exposure": {
+      "iso": {
+        "value": null,
+        "provenance": "unknown"
+      },
+      "shutter_s": {
+        "value": null,
+        "provenance": "unknown"
+      },
+      "aperture_f": {
+        "value": null,
+        "provenance": "unknown"
+      }
+    }
+  },
+  "light": {
+    "observed_conditions": {
+      "value": null,
+      "provenance": "unknown"
+    },
+    "time_of_day": {
+      "value": null,
+      "provenance": "unknown"
+    }
+  },
+  "pose_adjustments": [],
+  "final_photo": {
+    "media": {
+      "value": {
+        "path": "demo.jpg",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "provenance": "device_observed",
+      "evidence": "文件哈希"
+    }
+  },
+  "photographer_reason": {
+    "text": {
+      "value": "因为侧光能把人物从背景分离",
+      "provenance": "user_confirmed",
+      "recorded_by": {
+        "role": "photographer",
+        "provenance": "user_confirmed"
+      }
+    },
+    "recorded_by": {
+      "role": "photographer",
+      "provenance": "user_confirmed"
+    }
+  },
+  "user_preference": {
+    "text": {
+      "value": null,
+      "provenance": "unknown"
+    }
+  },
+  "unknowns": [
+    "camera.chosen.orientation",
+    "camera.exposure.aperture_f",
+    "camera.exposure.iso",
+    "camera.exposure.shutter_s",
+    "camera.lens.focal_length_mm",
+    "camera.lens.lens_model",
+    "light.observed_conditions",
+    "light.time_of_day",
+    "user_preference.text"
+  ],
+  "authorization": {
+    "status": "unknown"
+  },
+  "notes": []
+}
