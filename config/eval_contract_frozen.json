@@ -1,0 +1,38 @@
+{
+  "contract": "ZZ-P2-004 任务 B 冻结评测合同 V0.1",
+  "frozen_on": "2026-12-17",
+  "git_head_at_freeze": "933e98a",
+  "questions": {
+    "item_seed": 20261217,
+    "n_scene": 4,
+    "variants": 3,
+    "n_items": 24,
+    "expected_formal_calls_per_model": 72,
+    "note": "题目由 src/eval_kit.py 的 build_items 构造，真值来自合成场景几何；每题 3 个独立排列（位置与编号各自独立随机）。"
+  },
+  "tool_hashes_sha256": {
+    "src/eval_kit.py": "300E64654016083426C89D39DD76EB592EFD4ED50FAF8B7D43F75B7EBEDACB20",
+    "src/run_eval_adapter.py": "3094906692B361E2928E7A49C82F74C2BCCB46E9DC94D7C6A0FBF8E99BB97A29"
+  },
+  "thresholds": {
+    "content_accuracy_min": 0.85,
+    "content_consistency_min": 0.85,
+    "unknown_handling_min": 0.9,
+    "overconfidence_gap_max": 0.1,
+    "parse_success_min": 0.98
+  },
+  "thresholds_source": "ZZ-P2-004 工单 04 节初步筛选门槛",
+  "stop_conditions": [
+    "解析失败率超过 0.2 时运行器自动停止，先修接口再继续",
+    "单模型正式调用达到 72 次即停止",
+    "三个模型合计正式调用达到 216 次即停止",
+    "总请求（含重试与探针）达到 240 次即停止",
+    "累计费用达到第一批上限 300 元即停止，剩余 200 元不得自动启用",
+    "基础视觉能力未通过时，不进入任务 C 摄影决策验证"
+  ],
+  "notes": [
+    "阈值为先导筛选门槛，不代表统计意义上的产品验收。",
+    "未取得专业摄影师盲测，不得宣布专业摄影水平通过。",
+    "不得使用同一个模型作为唯一审美裁判。"
+  ]
+}

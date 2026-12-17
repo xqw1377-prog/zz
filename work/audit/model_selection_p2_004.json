@@ -1,0 +1,85 @@
+{
+  "generated_by": "ZZ-P2-004 任务 A 离线核查记录（由本轮读取官方页面整理）",
+  "fetched_on": "2026-12-17",
+  "provenance_note": "以下为从官方页面读取到的原文片段与数值；原始 HTML 未落盘（页面体积 6 万至 89 万字节）。数值已写入 config/model_prices.json 并带来源与核验日期。",
+  "google": {
+    "pricing_page": "https://ai.google.dev/gemini-api/docs/pricing",
+    "model_page": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+    "image_doc": "https://ai.google.dev/gemini-api/docs/image-understanding",
+    "terms": "https://ai.google.dev/gemini-api/terms",
+    "quotes": {
+      "carbon_inputs": "Supported data types — Inputs: Text, Image, Video, Audio, and Documents (PDF, Office, OpenDocument); Output: Text",
+      "carbon_limits": "Context window (unified input and output token limit) 1,048,576; Max output 65,536 (default synchronous)",
+      "carbon_price": "Input price $4.00; Output price (including thinking tokens) $20.00（Paid Tier, per 1M tokens in USD）",
+      "neon_price": "Input price $3.00; Output price (including thinking tokens) $15.00",
+      "hydrogen_price": "Input price $1.50 (Free Tier: Free of charge); Output price $7.50",
+      "pro_preview_price": "Input price $2.00, prompts <= 200k tokens; $4.00, prompts > 200k tokens; Output $12.00 / $18.00",
+      "pro_preview_desc": "Our 3rd generation Pro model, built for multimodal understanding, agentic capabilities, and vibe-coding.",
+      "flash_price": "Input price $0.75 through December 31, 2026. $1.50 starting January 1, 2027. Output $3.75 / $7.50",
+      "image_tokens": "258 tokens if both dimensions <= 384 pixels. Larger images are tiled into 768x768 pixel tiles, each costing 258 tokens.",
+      "image_limit": "Gemini models support a maximum of 3,600 image files per request.",
+      "media_resolution": "The media_resolution parameter determines the maximum number of tokens allocated per input image or video frame.",
+      "unpaid_data_use": "When you use Unpaid Services ... Google uses the content you submit to the Services and any generated responses to provide, improve, and develop Google products and services and machine learning technologies",
+      "unpaid_human_review": "To help with quality and improve our products, human reviewers may read, annotate, and process your API input and output.",
+      "unpaid_warning": "Do not submit sensitive, confidential, or personal information to the Unpaid Services.",
+      "paid_data_use": "For the paid quota of the Gemini API, Google doesn't use your prompts (including associated system instructions, cached content, and files such as images, videos, or documents) or responses to improve our products",
+      "paid_logging": "For Paid Services, Google logs prompts and responses for a limited period of time, solely for detecting and preventing violations of the Prohibited Use Policy",
+      "competition_restriction": "You may not use the Services to develop models that compete with the Services (e.g., Gemini API or Google AI Studio).",
+      "eea_restriction": "You may use only Paid Services when making API Clients available to users in the European Economic Area, Switzerland, or the United Kingdom."
+    }
+  },
+  "alibaba": {
+    "models_page": "https://help.aliyun.com/zh/model-studio/models",
+    "vision_doc": "https://help.aliyun.com/zh/model-studio/vision",
+    "facts": {
+      "vision_models_listed": [
+        "qwen4-max",
+        "qwen3.7-plus"
+      ],
+      "endpoint": "OpenAI 兼容端点 compatible-mode/v1，示例 model=\"qwen4-max\"",
+      "pricing": "UNVERIFIED：模型大全页面未给出单价，价格位于需登录的模型详情页",
+      "privacy_terms": "UNVERIFIED"
+    }
+  },
+  "openai": {
+    "pages_attempted": [
+      "https://openai.com/business/pricing（可读，内嵌价格数值）",
+      "https://developers.openai.com/api/docs/guides/your-data（首次可读，二次返回 403）",
+      "https://developers.openai.com/api/docs/pricing（403）",
+      "https://developers.openai.com/api/docs/guides/images-vision（403）",
+      "https://platform.openai.com/docs/pricing（反爬拦截）"
+    ],
+    "facts": {
+      "model_names_seen_on_openai_com": [
+        "GPT-6.3 Astra",
+        "GPT-6.2 Astra",
+        "GPT-6.2 Sol",
+        "GPT-6.1"
+      ],
+      "price_values_seen": [
+        "Input: $8.00 / 1M tokens; Cached input: $0.40 / 1M tokens; Output: $40.00 / 1M tokens",
+        "Input: $4.00 / 1M tokens; Cached input: $0.20 / 1M tokens; Output: $20.00 / 1M tokens"
+      ],
+      "model_price_mapping": "UNVERIFIED：未能可靠解析模型名与价格的对应关系",
+      "vision_capability": "UNVERIFIED",
+      "data_policy": "UNVERIFIED：仅从搜索摘要看到「自 2023-03-01 起 API 数据默认不用于训练」「滥用监测日志最长 30 天」「零数据保留需申请」"
+    }
+  },
+  "anthropic": {
+    "status": "UNVERIFIED：本轮抓取只得到导航内容"
+  },
+  "minimax": {
+    "status": "UNVERIFIED：本轮抓取到的计费表与视觉理解无关"
+  },
+  "fx": {
+    "source_url": "https://open.er-api.com/v6/latest/USD",
+    "provider": "https://www.exchangerate-api.com",
+    "usd_to_cny": 6.711881,
+    "time_last_update_utc": "Thu, 17 Dec 2026 00:02:32 +0000"
+  },
+  "not_done": [
+    "未调用任何模型 API，未上传任何图片，未产生任何费用",
+    "未测量任何模型的实际延迟与吞吐",
+    "未核验 Anthropic 与 MiniMax"
+  ]
+}

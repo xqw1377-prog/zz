@@ -3,9 +3,51 @@
 品牌：真真 ｜ 主广告语：拍出真实的世界 ｜ 产品定位：你的私人摄影 Agent
 产品最高宪法：**真实人物不可篡改，真实景观不可篡改。**
 
-本仓库包含三轮研发工单的全部交付物。三轮都**不开发完整 APP**，不做产品级验收。
+本仓库包含四轮研发工单的全部交付物。四轮都**不开发完整 APP**，不做产品级验收。
 
-## ZZ-P2-003 · 专业摄影行为研究与视觉能力验证（当前轮）
+## ZZ-P2-004 · 强视觉模型能力边界与真实摄影价值验证（当前轮）
+
+阶段裁决：ZZ-P2-003 研究交付 PASS；继续大范围开源普查 STOP；小参数 CPU 模型重复实验 STOP；
+强视觉模型实验准备 GO；付费远程调用 WAIT-AUTHORIZATION；真实摄影师数据采集 WAIT-CONSENT；完整 APP 开发 HOLD。
+
+冻结 `933e98a`（标签 `zz-p2-003-freeze`）。
+
+**本轮状态：只完成离线准备。未获得预算与远程调用授权，因此未调用任何模型 API、未产生任何费用、未上传任何图片、未采集任何真实摄影数据。**
+
+### 本轮离线交付
+
+| 交付物 | 位置 |
+| --- | --- |
+| 工单原文 | `docs/00_work_order_zz_p2_004.md` |
+| 模型选型与授权报告（任务 A） | `docs/25_model_selection_p2_004.md`、`config/model_prices.json` |
+| 冻结评测合同（任务 B） | `protocol/eval_contract_frozen_v0.1.md`、`config/eval_contract_frozen.json` |
+| 门槛判定器（任务 B） | `src/eval_gate.py` |
+| 摄影决策验证协议草案（任务 C） | `docs/26_photography_decision_protocol.md`（未执行） |
+| PhotographyPlan V0.2 校验原型（任务 D） | `src/validate_plan_v02.py`、`docs/27_photography_plan_v0.2.md` |
+| 预算与调用次数控制器（任务 E） | `src/budget_guard.py` |
+| 实拍实验筹备 | `docs/28_field_experiment_p2_004.md` |
+| 费用估算 | `src/diagnostics/estimate_run_cost.py` |
+
+### 本轮已核验的关键结论
+
+1. 三个 P0 供应商中只有 Google 完成全部核验（型号、价格、视觉输入、图片计费、数据条款）；
+   阿里云 Qwen 的价格、OpenAI 的条款与价格映射本轮未核实。
+2. Gemini 条款要求免费层不得提交个人敏感信息，且内容会被用于改进产品；付费层不使用提示与图片改进产品。
+   **含真人照片的实验必须走付费层，并且仍需人物授权。**
+3. 按冻结合同 72 次调用估算，单模型一次完整实验约 ¥0.52–¥2.79，三个模型合计约 ¥5–¥9，
+   远低于第一批上限 ¥300。**预算不是瓶颈，授权与条款才是。**
+4. 任务 B 使用合成场景图，不含真人照片，不触发真人照片授权问题。
+
+### 本轮自检（不产生任何推理与费用）
+
+```powershell
+.\.venv\Scripts\python.exe src\budget_guard.py --selftest        # 17 项，含未授权拒绝与币种校验
+.\.venv\Scripts\python.exe src\eval_gate.py --selftest            # 10 项，含 INVALID/INCOMPLETE 判定
+.\.venv\Scripts\python.exe src\validate_plan_v02.py --selftest    # 9 类反例全部命中
+.\.venv\Scripts\python.exe src\diagnostics\estimate_run_cost.py  # 费用估算
+```
+
+## ZZ-P2-003 · 专业摄影行为研究与视觉能力验证（上一轮）
 
 阶段裁决：ZZ-P2-002 实验交付 PASS；当前摄影决策模型 FAIL；知识注入路线 STOP；
 专业摄影行为研究 GO；摄影决策数据建设 GO；完整 APP 开发 HOLD；商业部署 DENIED。
@@ -156,6 +198,7 @@
 ## 目录结构
 
 ```
+config/    冻结合同与已核验价格表
 docs/      报告
 knowledge/ 摄影知识库与来源
 schema/    PhotographyPlan 与 PhotographerTrace 数据合同
