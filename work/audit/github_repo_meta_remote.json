@@ -1,0 +1,134 @@
+{
+  "generated_by": "远端页面读取器访问 https://api.github.com/repos/{owner}/{repo}",
+  "fetched_on": "2026-12-16",
+  "provenance_note": "本机 GitHub API 当时返回 403（未认证限额耗尽，见 work/audit/source_audit.json）。以下 8 条为远端读取器返回的仓库元数据，原始 HTTP 响应未落盘；stars/pushed_at 等字段未经本机二次核验。其余证据（README、LICENSE、依赖文件、HuggingFace 卡片）由本机脚本落盘，见 readme_audit.json 与 hf_cards.json。",
+  "repos": [
+    {
+      "full_name": "lijayuTnT/ShutterMuse",
+      "license_spdx": null,
+      "stars": 124,
+      "forks": 4,
+      "created_at": "2026-06-05T06:42:54Z",
+      "pushed_at": "2026-09-22T06:58:14Z",
+      "size_kb": 326803,
+      "default_branch": "main",
+      "archived": false,
+      "description": "ShutterMuse, a open-sourced MLLM that provides both photographpher-side and subject-side guidance."
+    },
+    {
+      "full_name": "songrise/Before-the-Shutter",
+      "license_spdx": null,
+      "stars": 7,
+      "forks": 0,
+      "created_at": "2026-05-27T11:17:39Z",
+      "pushed_at": "2026-05-28T18:02:30Z",
+      "size_kb": 14111,
+      "default_branch": "main",
+      "archived": false,
+      "description": "Before the Shutter: Aesthetic and Actionable Portrait Photography Planning in 3D Scenes [arxiv 2026.05]"
+    },
+    {
+      "full_name": "vivoCameraResearch/PPC-Official",
+      "license_spdx": null,
+      "stars": 42,
+      "forks": 1,
+      "created_at": "2025-05-29T08:11:53Z",
+      "pushed_at": "2026-03-06T01:33:17Z",
+      "size_kb": 7260,
+      "default_branch": "main",
+      "archived": false,
+      "description": "Code for our NeurIPS25 paper \"Photography Perspective Composition: Towards Aesthetic Perspective Recommendation\""
+    },
+    {
+      "full_name": "zhiyuanyou/PhotoFramer-Assessment",
+      "license_spdx": "MIT",
+      "stars": 20,
+      "forks": 2,
+      "created_at": "2026-04-17T10:42:10Z",
+      "pushed_at": "2026-04-18T02:56:27Z",
+      "size_kb": 5241,
+      "default_branch": "main",
+      "archived": false,
+      "description": "[CVPR 2026] PhotoFramer: Multi-modal Image Composition Instruction"
+    },
+    {
+      "full_name": "zhiyuanyou/photoframer",
+      "license_spdx": null,
+      "stars": 11,
+      "forks": 0,
+      "created_at": "2025-11-29T05:42:53Z",
+      "pushed_at": "2026-12-03T09:59:01Z",
+      "size_kb": 42699,
+      "default_branch": "main",
+      "archived": false,
+      "description": "PhotoFramer: Multi-modal Image Composition Instruction"
+    },
+    {
+      "full_name": "yzc-ippl/PortraitBench",
+      "license_spdx": null,
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2026-12-01T02:24:10Z",
+      "pushed_at": "2026-12-01T02:26:28Z",
+      "size_kb": 0,
+      "default_branch": "main",
+      "archived": false,
+      "description": "From Understanding to Recommendation: Benchmarking and Empowering Multimodal Large Language Models for Portrait Photography"
+    },
+    {
+      "full_name": "anonymous1-submission/ViewRec3D",
+      "license_spdx": null,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-06-23T13:04:13Z",
+      "pushed_at": "2026-06-27T04:27:24Z",
+      "size_kb": 33457,
+      "default_branch": "main",
+      "archived": false,
+      "description": ""
+    },
+    {
+      "full_name": "alanspike/personalizedImageAesthetics",
+      "license_spdx": null,
+      "stars": 48,
+      "forks": 10,
+      "created_at": "2018-01-13T22:39:42Z",
+      "pushed_at": "2023-05-24T19:54:26Z",
+      "size_kb": 68789,
+      "default_branch": "master",
+      "archived": false,
+      "description": "[ICCV 2017] Personalized Image Aesthetics"
+    }
+  ],
+  "not_retrieved": [
+    "zhiyuanyou/PhotoFramer-Code",
+    "czhang2026/ViewRec3D",
+    "RandomAnass/personalizedImageAesthetics",
+    "yytang25/PortraitCraft",
+    "Visionary-Laboratory/PhotoFlow",
+    "image0202/PCARD-dataset",
+    "MoYvSu/SmartCrop"
+  ],
+  "search_results_remote": [
+    {
+      "query": "PhotoFramer",
+      "total_count": 29,
+      "note": "其中 zhiyuanyou/PhotoFramer-Code 标注 MIT、16 stars、pushed 2026-12-03；该条来自远端搜索接口，未经本机核验"
+    },
+    {
+      "query": "ViewRec3D",
+      "total_count": 2,
+      "items": [
+        "anonymous1-submission/ViewRec3D",
+        "czhang2026/ViewRec3D"
+      ]
+    },
+    {
+      "query": "PortraitBench",
+      "total_count": 1,
+      "items": [
+        "yzc-ippl/PortraitBench"
+      ]
+    }
+  ]
+}

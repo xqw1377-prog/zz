@@ -1,0 +1,218 @@
+{
+  "generated_by": "scripts/fetch_source_audit.py",
+  "note": "只读 HTTP GET；未认证 GitHub API 限额 60/h；未调用任何模型或收费接口",
+  "repos": [
+    {
+      "repo": "lijayuTnT/ShutterMuse",
+      "api_status": 403,
+      "rate_remaining": "0",
+      "error": "HTTP Error 403: rate limit exceeded"
+    }
+  ],
+  "hf": [
+    {
+      "hf": "datasets/zijielou/PortraitCraft",
+      "status": 200,
+      "id": "zijielou/PortraitCraft",
+      "license": "cc-by-nc-4.0",
+      "tags": [
+        "task_categories:text-to-image",
+        "task_categories:other",
+        "language:en",
+        "license:cc-by-nc-4.0",
+        "size_categories:10K<n<100K",
+        "modality:image",
+        "arxiv:2604.03611",
+        "region:us",
+        "portrait",
+        "composition",
+        "evaluation",
+        "academic"
+      ],
+      "downloads": 8457,
+      "lastModified": "2026-06-12T12:05:39.000Z",
+      "private": false,
+      "gated": false,
+      "siblings": [
+        ".gitattributes",
+        "README.md",
+        "images_00/unsplash_people_00002_c927b83a3a3f.jpg",
+        "images_00/unsplash_people_00005_cfe646453eda.jpg",
+        "images_00/unsplash_people_00007_fd07c197eed1.jpg",
+        "images_00/unsplash_people_00010_67dcd75a09e4.jpg",
+        "images_00/unsplash_people_00011_36cd900ed515.jpg",
+        "images_00/unsplash_people_00012_391d34c58760.jpg",
+        "images_00/unsplash_people_00014_3c69089a8400.jpg",
+        "images_00/unsplash_people_00016_0b8a8a07e8ec.jpg",
+        "images_00/unsplash_people_00019_9258a6b5ab8d.jpg",
+        "images_00/unsplash_people_00021_0690acddd927.jpg",
+        "images_00/unsplash_people_00023_e06b2540ffad.jpg",
+        "images_00/unsplash_people_00024_9cf2f8af2cc5.jpg",
+        "images_00/unsplash_people_00025_673e48c4713c.jpg",
+        "images_00/unsplash_people_00026_56a383a86d0b.jpg",
+        "images_00/unsplash_people_00034_7bf3ebee32ed.jpg",
+        "images_00/unsplash_people_00036_a195464ac346.jpg",
+        "images_00/unsplash_people_00038_8727199e17d2.jpg",
+        "images_00/unsplash_people_00039_ae067f417bec.jpg",
+        "images_00/unsplash_people_00041_88080ddbbfd1.jpg",
+        "images_00/unsplash_people_00043_afa3adfba497.jpg",
+        "images_00/unsplash_people_00044_9c055d27d386.jpg",
+        "images_00/unsplash_people_00046_edc2ae38f6b5.jpg",
+        "images_00/unsplash_people_00047_1aa806705bbd.jpg",
+        "images_00/unsplash_people_00050_0e8579f6902c.jpg",
+        "images_00/unsplash_people_00051_1713b0837373.jpg",
+        "images_00/unsplash_people_00052_0493cbfc9b00.jpg",
+        "images_00/unsplash_people_00053_0c38feb3ed0d.jpg",
+        "images_00/unsplash_people_00054_80718e04b882.jpg",
+        "images_00/unsplash_people_00055_6683e575ef23.jpg",
+        "images_00/unsplash_people_00056_7dd93da4517e.jpg",
+        "images_00/unsplash_people_00057_f9ffc595559a.jpg",
+        "images_00/unsplash_people_00059_a82ac094628d.jpg",
+        "images_00/unsplash_people_00061_cd8a4e02f615.jpg",
+        "images_00/unsplash_people_00063_2cf43a216f98.jpg",
+        "images_00/unsplash_people_00064_76d992b5f20f.jpg",
+        "images_00/unsplash_people_00065_044dd59ed256.jpg",
+        "images_00/unsplash_people_00069_11f32e635228.jpg",
+        "images_00/unsplash_people_00071_cb6861ff0e19.jpg"
+      ]
+    },
+    {
+      "hf": "models/yytang225/PortraitCraft",
+      "status": 200,
+      "id": "yytang225/PortraitCraft",
+      "license": "apache-2.0",
+      "tags": [
+        "safetensors",
+        "license:apache-2.0",
+        "region:us"
+      ],
+      "downloads": 0,
+      "lastModified": "2026-04-09T11:16:39.000Z",
+      "private": false,
+      "gated": false,
+      "siblings": [
+        ".gitattributes",
+        "README.md",
+        "Track1/added_tokens.json",
+        "Track1/chat_template.jinja",
+        "Track1/config.json",
+        "Track1/generation_config.json",
+        "Track1/merges.txt",
+        "Track1/model-00001-of-00002.safetensors",
+        "Track1/model-00002-of-00002.safetensors",
+        "Track1/model.safetensors.index.json",
+        "Track1/optimizer.pt",
+        "Track1/rng_state.pth",
+        "Track1/scheduler.pt",
+        "Track1/special_tokens_map.json",
+        "Track1/tokenizer_config.json",
+        "Track1/trainer_state.json",
+        "Track1/training_args.bin",
+        "Track1/vocab.json",
+        "Track2/model.safetensors",
+        "Track2/optimizer.bin",
+        "Track2/pytorch_lora_weights.safetensors",
+        "Track2/random_states_0.pkl",
+        "Track2/scheduler.bin"
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "query": "Venus aesthetic guidance cropping",
+      "status": 200,
+      "total": 1,
+      "items": [
+        {
+          "full_name": "MoYvSu/SmartCrop",
+          "html_url": "https://github.com/MoYvSu/SmartCrop",
+          "description": "A production-ready image cropping tool based on Venus (CVPR 2026), with aesthetic optimization and composition guidance.",
+          "license_spdx": null,
+          "license_name": null,
+          "stars": 1,
+          "forks": 2,
+          "created_at": "2026-09-01T12:37:39Z",
+          "pushed_at": "2026-10-19T13:05:28Z",
+          "size_kb": 1605,
+          "default_branch": "main",
+          "archived": false,
+          "topics": []
+        }
+      ],
+      "rate_remaining": "4"
+    },
+    {
+      "query": "smart point and shoot photography",
+      "status": 200,
+      "total": 1,
+      "items": [
+        {
+          "full_name": "image0202/PCARD-dataset",
+          "html_url": "https://github.com/image0202/PCARD-dataset",
+          "description": "Towards Smart Point-and-Shoot Photography",
+          "license_spdx": null,
+          "license_name": null,
+          "stars": 4,
+          "forks": 0,
+          "created_at": "2025-02-05T09:19:37Z",
+          "pushed_at": "2025-02-05T09:47:17Z",
+          "size_kb": 2,
+          "default_branch": "main",
+          "archived": false,
+          "topics": []
+        }
+      ],
+      "rate_remaining": "2"
+    },
+    {
+      "query": "PhotoFlow virtual photography agent",
+      "status": 200,
+      "total": 1,
+      "items": [
+        {
+          "full_name": "Visionary-Laboratory/PhotoFlow",
+          "html_url": "https://github.com/Visionary-Laboratory/PhotoFlow",
+          "description": "[NeurIPS 2026] PhotoFlow: Agentic 3D Virtual Photography Missions",
+          "license_spdx": "MIT",
+          "license_name": "MIT License",
+          "stars": 48,
+          "forks": 0,
+          "created_at": "2026-04-28T10:12:41Z",
+          "pushed_at": "2026-11-14T14:54:23Z",
+          "size_kb": 128091,
+          "default_branch": "main",
+          "archived": false,
+          "topics": [
+            "computational-photography",
+            "mllm",
+            "mllm-evaluation",
+            "vlm"
+          ]
+        }
+      ],
+      "rate_remaining": "1"
+    },
+    {
+      "query": "PARA personalized image aesthetics",
+      "status": 403,
+      "total": null,
+      "items": [],
+      "rate_remaining": "0"
+    },
+    {
+      "query": "GeoComposer photographic composition",
+      "status": 403,
+      "total": null,
+      "items": [],
+      "rate_remaining": "0"
+    },
+    {
+      "query": "aesthetic cropping benchmark",
+      "status": 403,
+      "total": null,
+      "items": [],
+      "rate_remaining": "0"
+    }
+  ],
+  "unfinished": "GitHub API 限额耗尽，剩余仓库未核查"
+}

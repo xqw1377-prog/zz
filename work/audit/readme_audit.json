@@ -1,0 +1,962 @@
+{
+  "generated_by": "scripts/fetch_readme_audit.py",
+  "note": "只读 HTTP GET；raw.githubusercontent 与 HuggingFace 公共 API；无模型推理",
+  "repos": [
+    {
+      "repo": "lijayuTnT/ShutterMuse",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/lijayuTnT/ShutterMuse/main/README.md",
+        "bytes": 10053,
+        "head": "<div align=\"center\">\n  <h2>\n    <img src=\"./assets/logo.png\" alt=\"ShutterMuse logo\" width=\"72\" align=\"center\">\n    ShutterMuse: Capture-Time Photography Guidance with MLLMs\n  </h2>\n  <p>\n    <a href=\"https://arxiv.org/abs/2606.25763\"><img src=\"https://img.shields.io/badge/arXiv-2606.25763-b31b1b.svg\" alt=\"arXiv\"/></a>\n    <a href=\"https://lijayuTnT.github.io/ShutterMuse/\"><img src=\"https://img.shields.io/badge/Project-ShutterMuse-blue.svg\" alt=\"Project\"/></a>\n    <a href=\"https://huggingface.co/ShutterMuse/ShutterMuse\"><img src=\"https://img.shields.io/badge/Model-HuggingFace-yellow.svg\" alt=\"Model\"/></a>\n    <a href=\"https://huggingface.co/datasets/ShutterMuse/CaptureGuide-Bench\"><img src=\"https://img.shields.io/badge/ShutterBench-HuggingFace-purple.svg\" alt=\"ShutterBench\"/></a>\n  </p>\n</div>\n\n<div align=\"center\">\n  <a href=\"./assets/teaser.png\">\n    <img src=\"./assets/teaser.png\" alt=\"S",
+        "keyword_hits": [
+          {
+            "kw": "license",
+            "ctx": "Yu, Gang and Ma, Xingjun},   year         = {2026},   note         = {Preprint} } ```  ## License  TODO: Add license information before public release."
+          },
+          {
+            "kw": "weight",
+            "ctx": "quick start scripts, evaluation scripts, examples, benchmark data, and ShutterMuse model weights are released.  ## ShutterData and ShutterBench  **ShutterData** contains 130K atomic training examples—100K"
+          },
+          {
+            "kw": "checkpoint",
+            "ctx": "ttps://huggingface.co/ShutterMuse/ShutterMuse). Please prepare the base or merged Qwen-VL checkpoint and the ShutterMuse LoRA/checkpoint according to the model card.  ## Quick Start  Set checkpoint paths:  ```b"
+          },
+          {
+            "kw": "huggingface",
+            "ctx": "g.shields.io/badge/Project-ShutterMuse-blue.svg\" alt=\"Project\"/></a>     <a href=\"https://huggingface.co/ShutterMuse/ShutterMuse\"><img src=\"https://img.shields.io/badge/Model-HuggingFace-yellow.svg\" alt=\"Model\"/"
+          },
+          {
+            "kw": "dataset",
+            "ctx": "badge/Model-HuggingFace-yellow.svg\" alt=\"Model\"/></a>     <a href=\"https://huggingface.co/datasets/ShutterMuse/CaptureGuide-Bench\"><img src=\"https://img.shields.io/badge/ShutterBench-HuggingFace-purple.svg\""
+          },
+          {
+            "kw": "gpu",
+            "ctx": "stages. The released scripts are lightweight launch templates; set local model, data, and GPU paths before running.  Stage 1: supervised fine-tuning (SFT) with ModelScope Swift:  ```bash export MODEL_PAT"
+          },
+          {
+            "kw": "cuda",
+            "ctx": "`, and `saliency_orm`) remain available through `REWARD_FUNCS`. Common overrides include `CUDA_VISIBLE_DEVICES`, `NPROC_PER_NODE`, `PER_DEVICE_TRAIN_BATCH_SIZE`, `LEARNING_RATE`, `OUTPUT_DIR`, and `VLLM_S"
+          },
+          {
+            "kw": "requirement",
+            "ctx": "Muse conda create -n shuttermuse python=3.10 -y conda activate shuttermuse pip install -r requirements.txt ```  ShutterMuse model weights are released on [Hugging Face](https://huggingface.co/ShutterMuse/Shutter"
+          },
+          {
+            "kw": "install",
+            "ctx": ".15 | 1052 | | **ShutterMuse (Ours)** | 0.80 | 0.33 | 0.36 | 0.50 | **4.96** | 412 |   ## Installation  ```bash git clone https://github.com/lijayuTnT/ShutterMuse.git cd ShutterMuse conda create -n shuttermu"
+          },
+          {
+            "kw": "inference",
+            "ctx": "ucture  ```text ShutterMuse/ ├── assets/          # README figures ├── evaluation/      # Inference and benchmark scripts ├── training/        # Two-stage SFT and GRPO training scripts ├── test/            # S"
+          },
+          {
+            "kw": "python",
+            "ctx": "e https://github.com/lijayuTnT/ShutterMuse.git cd ShutterMuse conda create -n shuttermuse python=3.10 -y conda activate shuttermuse pip install -r requirements.txt ```  ShutterMuse model weights are release"
+          }
+        ],
+        "links": [
+          "https://arxiv.org/abs/2606.25763",
+          "https://github.com/lijayuTnT/ShutterMuse.git",
+          "https://huggingface.co/ShutterMuse/ShutterMuse",
+          "https://huggingface.co/datasets/ShutterMuse/CaptureGuide-Bench",
+          "https://img.shields.io/badge/Model-HuggingFace-yellow.svg",
+          "https://img.shields.io/badge/Project-ShutterMuse-blue.svg",
+          "https://img.shields.io/badge/ShutterBench-HuggingFace-purple.svg",
+          "https://img.shields.io/badge/arXiv-2606.25763-b31b1b.svg",
+          "https://lijayuTnT.github.io/ShutterMuse/"
+        ]
+      },
+      "license_files": [],
+      "dependency_files": [
+        {
+          "name": "requirements.txt",
+          "url": "https://raw.githubusercontent.com/lijayuTnT/ShutterMuse/main/requirements.txt",
+          "head": "absl-py==2.4.0\naccelerate==1.12.0\naddict==2.4.0\naiofiles==24.1.0\naiohappyeyeballs==2.6.1\naiohttp==3.13.3\naiosignal==1.4.0\naliyun-python-sdk-core==2.16.0\naliyun-python-sdk-kms==2.16.5\nannotated-doc==0.0.4\nannotated-types==0.7.0\nantlr4-python3-runtime==4.9.3\nanyio==4.12.1\nastor==0.8.1\nasync-timeout==5.0.1\nattrdict==2.0.1\nattrs==25.4.0\nav==16.1.0\nbinpacking==2.0.1\nblake3==1.0.8\nbraceexpand==0.1.7\nbrotli==1.2.0\ncachetools==7.0.5\ncbor2==5.8.0\ncertifi==2026.2.25\ncffi==2.0.0\ncharset-normalizer==3.4.5\nc"
+        }
+      ]
+    },
+    {
+      "repo": "songrise/Before-the-Shutter",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/songrise/Before-the-Shutter/main/README.md",
+        "bytes": 498,
+        "head": "## Before the Shutter: Aesthetic and Actionable Portrait Photography Planning in 3D Scenes\n---\n![Teaser](Fig/fig_teaser.jpg)\nTL;DR: Taking a beautiful portrait photo is challenging. We propose a system that helps you to plan for the human pose, camera setting, and light devices, so that you just need to follow it and press the shutter.\n\n---\n## Overview\n![Overview](Fig/fig_overview.png)\nExamples of staging (i.e., human pose planning) and final captured photo after camera and lighting planning.\n",
+        "keyword_hits": [],
+        "links": []
+      },
+      "license_files": [],
+      "dependency_files": []
+    },
+    {
+      "repo": "vivoCameraResearch/PPC-Official",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/vivoCameraResearch/PPC-Official/main/README.md",
+        "bytes": 12993,
+        "head": "# [NeurIPS25] Photography Perspective Composition: Towards Aesthetic Perspective Recommendation\n\n<a href=\"https://arxiv.org/abs/2505.20655\"><img src='https://img.shields.io/badge/arXiv-2505.20655-red?style=flat&logo=arXiv&logoColor=red' alt='arxiv'></a>&nbsp;\n<a href=\"https://vivocameraresearch.github.io/ppc/\"><img src='https://img.shields.io/badge/Project-Page-Green' alt='GitHub'></a>&nbsp;\n\n\n## Motivation\n<p align=\"center\">\n    <img src=\"figures/first.png\" width=\"100%\">\n</p>\nTraditional crop-based methods (a) focus on learning crop templates for better composition. However, when scenes contain chaotic arrangements of subjects, cropping alone rarely yields satisfactory results. Perspective transformation (b) addresses these challenges by adjusting spatial relationships between subjects (e.g., person and tree, red arrow) and scene orientation.\n\n## Perspective Dataset Construction\n\n<p ali",
+        "keyword_hits": [
+          {
+            "kw": "weight",
+            "ctx": "Reward pip install flash-attn==2.5.8 --no-build-isolation ```  ### 2. Download Pretrained Weights  Please download the pretrained checkpoints from [Huggingface](https://huggingface.co/KwaiVGI/VideoReward) a"
+          },
+          {
+            "kw": "checkpoint",
+            "ctx": "nux-64/pytorch3d-0.7.5-py39_cu117_pyt1131.tar.bz2 ``` **Geometry Prior** ```bash mkdir -p checkpoints wget https://download.europe.naverlabs.com/ComputerVision/DUSt3R/DUSt3R_ViTLarge_BaseDecoder_512_dpt.pth -P"
+          },
+          {
+            "kw": "pretrain",
+            "ctx": "ivate VideoReward pip install flash-attn==2.5.8 --no-build-isolation ```  ### 2. Download Pretrained Weights  Please download the pretrained checkpoints from [Huggingface](https://huggingface.co/KwaiVGI/Video"
+          },
+          {
+            "kw": "huggingface",
+            "ctx": "dpt.pth -P checkpoints/ ```  **Model Checkpoints**   Download from [Hugging Face](https://huggingface.co/Drexubery/ViewCrafter_25) and place under `checkpoints/`, e.g.: ``` checkpoints/viewcrafter_model.ckpt ```"
+          },
+          {
+            "kw": "dataset",
+            "ctx": "etween subjects (e.g., person and tree, red arrow) and scene orientation.  ## Perspective Dataset Construction  <p align=\"center\">     <img src=\"figures/data_gen.png\" width=\"100%\"> </p>  Our dataset is const"
+          },
+          {
+            "kw": "download",
+            "ctx": "you must request access from [Unsplash](https://unsplash.com/data). Once you have access, download the dataset and extract the files.   We generate **viewpoint transition sequences** from each professional ph"
+          },
+          {
+            "kw": "cuda",
+            "ctx": "pip install -r requirements.txt ``` **Dependencies** Install PyTorch3D according to your CUDA and PyTorch versions, e.g.: ```bash conda install https://anaconda.org/pytorch3d/pytorch3d/0.7.5/download/lin"
+          },
+          {
+            "kw": "vram",
+            "ctx": "oberta-large-vit-huge-14.pth\"`.  For LoRA training, the Wan-14B-I2V model requires 60G of VRAM for processing 81 frames at 480P. To further reduce VRAM requirements by 20%-30%, you can include the paramet"
+          },
+          {
+            "kw": "requirement",
+            "ctx": "bash git clone https://github.com/Drexubery/ViewCrafter.git cd ViewCrafter pip install -r requirements.txt ``` **Dependencies** Install PyTorch3D according to your CUDA and PyTorch versions, e.g.: ```bash conda"
+          },
+          {
+            "kw": "install",
+            "ctx": "Setup** ```bash git clone https://github.com/Drexubery/ViewCrafter.git cd ViewCrafter pip install -r requirements.txt ``` **Dependencies** Install PyTorch3D according to your CUDA and PyTorch versions, e.g.:"
+          },
+          {
+            "kw": "inference",
+            "ctx": "r_25) and place under `checkpoints/`, e.g.: ``` checkpoints/viewcrafter_model.ckpt ```  **Inference Example** ```bash sh run.sh ```  We provide four simple directions in `utils/perspective_template`   **Revers"
+          },
+          {
+            "kw": "demo",
+            "ctx": "ng\" width=\"100%\"> </p> Given an input suboptimal image, our system generates a video that demonstrates how the camera should move to achieve a more aesthetically pleasing viewpoint. This task can be natur"
+          },
+          {
+            "kw": "python",
+            "ctx": "al setup enhances temporal consistency and motion diversity for training.   ```bash cd .. python utils/reverse_video.py  ```   ## Perspective Recommendation Model <p align=\"center\">     <img src=\"figures/pi"
+          },
+          {
+            "kw": "torch",
+            "ctx": "datasets, including [GAIC](https://github.com/HuiZeng/Grid-Anchor-based-Image-Cropping-Pytorch), [SACD](https://cg.cs.tsinghua.edu.cn/SACD/), [FLMS](https://dl.acm.org/doi/10.1145/2647868.2654979), [FCDB]"
+          }
+        ],
+        "links": [
+          "https://anaconda.org/pytorch3d/pytorch3d/0.7.5/download/linux-64/pytorch3d-0.7.5-py39_cu117_pyt1131.tar.bz2",
+          "https://arxiv.org/abs/2408.06072",
+          "https://arxiv.org/abs/2412.03603",
+          "https://arxiv.org/abs/2503.20314",
+          "https://arxiv.org/abs/2505.20655",
+          "https://cg.cs.tsinghua.edu.cn/SACD/",
+          "https://dl.acm.org/doi/10.1145/2647868.2654979",
+          "https://download.europe.naverlabs.com/ComputerVision/DUSt3R/DUSt3R_ViTLarge_BaseDecoder_512_dpt.pth",
+          "https://github.com/Dao-AILab/flash-attention",
+          "https://github.com/Drexubery/ViewCrafter",
+          "https://github.com/Drexubery/ViewCrafter.git",
+          "https://github.com/HuiZeng/Grid-Anchor-based-Image-Cropping-Pytorch",
+          "https://github.com/KlingTeam/VideoAlign",
+          "https://github.com/KwaiVGI/VideoAlign",
+          "https://github.com/Tencent-Hunyuan/HunyuanVideo-I2V",
+          "https://github.com/Wan-Video/Wan2.1",
+          "https://github.com/modelscope/DiffSynth-Studio",
+          "https://github.com/modelscope/DiffSynth-Studio.git",
+          "https://github.com/modelscope/DiffSynth-Studio/tree/main/examples/wanvideo",
+          "https://github.com/thu-ml/SageAttention",
+          "https://github.com/yiling-chen/flickr-cropping-dataset",
+          "https://github.com/zai-org/CogVideo",
+          "https://huggingface.co/Drexubery/ViewCrafter_25",
+          "https://huggingface.co/KwaiVGI/VideoReward",
+          "https://huggingface.co/LujianYao/PPC",
+          "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P",
+          "https://img.shields.io/badge/Project-Page-Green'",
+          "https://img.shields.io/badge/arXiv-2505.20655-red?style=flat&logo=arXiv&logoColor=red'",
+          "https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html",
+          "https://unsplash.com/data",
+          "https://vivocameraresearch.github.io/ppc/",
+          "https://www.modelscope.cn/models/Wan-AI/Wan2.1-I2V-14B-480P"
+        ]
+      },
+      "license_files": [],
+      "dependency_files": []
+    },
+    {
+      "repo": "zhiyuanyou/PhotoFramer-Code",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/zhiyuanyou/PhotoFramer-Code/main/README.md",
+        "bytes": 6000,
+        "head": "<div align=\"center\">\n\n  <h1>PhotoFramer: Multi-modal Image Composition Instruction</h1> \n\n<div>\n    <a href=\"https://zhiyuanyou.github.io/\" target=\"_blank\">Zhiyuan You</a>,\n    <a href=\"https://kewang0622.github.io/\" target=\"_blank\">Ke Wang</a>,\n    <a href=\"https://sites.google.com/site/hezhangsprinter\" target=\"_blank\">He Zhang</a>,\n    <a href=\"https://caixin98.github.io/\" target=\"_blank\">Xin Cai</a>,\n    <a href=\"https://www.jasongt.com/\" target=\"_blank\">Jinjin Gu</a>,\n    <a href=\"https://tianfan.info/\" target=\"_blank\">Tianfan Xue</a><sup>#</sup>,\n    <a href=\"https://xpixel.group/2010/01/20/chaodong.html\" target=\"_blank\">Chao Dong</a><sup>#</sup>,\n    <a href=\"https://ztzhang.info/\" target=\"_blank\">Zhoutong Zhang</a>\n</div>\n\n<div><sup>#</sup>Corresponding author</div>\n\n<div>\n  <a href=\"https://zhiyuanyou.github.io/photoframer/\" target=\"_blank\"><strong>Homepage</strong></a> | \n  <a h",
+        "keyword_hits": [
+          {
+            "kw": "weight",
+            "ctx": "ref=\"https://huggingface.co/zhiyuanyou/PhotoFramer-preview\" target=\"_blank\"><strong>Model Weights (preview)</strong></a> |    <a href=\"https://arxiv.org/abs/2512.00993\" target=\"_blank\"><strong>Paper</strong"
+          },
+          {
+            "kw": "checkpoint",
+            "ctx": "` | `results/shift_zoomin` | Directory for logs and the saved dataset configuration. | | `CHECKPOINT_DIR` | `$RESULTS_DIR/checkpoints` | Directory for saved checkpoints. | | `MASTER_PORT` | `29500` | Local rend"
+          },
+          {
+            "kw": "pretrain",
+            "ctx": "ll -r requirements.txt pip install flash_attn==2.5.8 --no-build-isolation ```  - Download pretrained Bagel weights from [BAGEL-7B-MoT](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT), then arrange the fol"
+          },
+          {
+            "kw": "huggingface",
+            "ctx": "thub.io/photoframer/\" target=\"_blank\"><strong>Homepage</strong></a> |    <a href=\"https://huggingface.co/zhiyuanyou/PhotoFramer-preview\" target=\"_blank\"><strong>Model Weights (preview)</strong></a> |    <a href="
+          },
+          {
+            "kw": "dataset",
+            "ctx": "follows.  ``` |-- PhotoFramer-Code   |-- ModelZoo     |-- PhotoFramer-preview ```   ## 📦 Datasets  See the dataset construction overview in [English](build_dataset/README.md) or [中文](build_dataset/README_ZN"
+          },
+          {
+            "kw": "download",
+            "ctx": "pip install -r requirements.txt pip install flash_attn==2.5.8 --no-build-isolation ```  - Download pretrained Bagel weights from [BAGEL-7B-MoT](https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT), then arrang"
+          },
+          {
+            "kw": "gpu",
+            "ctx": "Training & Inference  ### Training  The training setup requires **at least 8 NVIDIA A100 GPUs**. The [launcher](scripts/finetune_unified.sh) uses one node, one process per GPU, and a single FSDP replica"
+          },
+          {
+            "kw": "cuda",
+            "ctx": "each list aligned by dataset. 3. Launch training from the repository root.     ```bash    CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 \\      NUM_GPUS=8 \\      DATASET_CONFIG=data/configs/train_shift_zoomin.yaml"
+          },
+          {
+            "kw": "requirement",
+            "ctx": "Code conda create -n photoframer python=3.10 -y conda activate photoframer pip install -r requirements.txt pip install flash_attn==2.5.8 --no-build-isolation ```  - Download pretrained Bagel weights from [BAGEL-"
+          },
+          {
+            "kw": "install",
+            "ctx": "hotoFramer-Code conda create -n photoframer python=3.10 -y conda activate photoframer pip install -r requirements.txt pip install flash_attn==2.5.8 --no-build-isolation ```  - Download pretrained Bagel weigh"
+          },
+          {
+            "kw": "inference",
+            "ctx": "](build_dataset/REPRODUCE_VIEWCHANGE.md) for research and reproduction.  ## 💪🏻 Training & Inference  ### Training  The training setup requires **at least 8 NVIDIA A100 GPUs**. The [launcher](scripts/finetune_u"
+          },
+          {
+            "kw": "python",
+            "ctx": "ithub.com:zhiyuanyou/PhotoFramer-Code.git cd PhotoFramer-Code conda create -n photoframer python=3.10 -y conda activate photoframer pip install -r requirements.txt pip install flash_attn==2.5.8 --no-build-i"
+          }
+        ],
+        "links": [
+          "https://arxiv.org/abs/2512.00993",
+          "https://caixin98.github.io/",
+          "https://github.com/ByteDance-Seed/Bagel",
+          "https://huggingface.co/ByteDance-Seed/BAGEL-7B-MoT",
+          "https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer",
+          "https://huggingface.co/zhiyuanyou/PhotoFramer-preview",
+          "https://kewang0622.github.io/",
+          "https://sites.google.com/site/hezhangsprinter",
+          "https://tianfan.info/",
+          "https://www.jasongt.com/",
+          "https://xpixel.group/2010/01/20/chaodong.html",
+          "https://zhiyuanyou.github.io/",
+          "https://zhiyuanyou.github.io/photoframer/",
+          "https://ztzhang.info/"
+        ]
+      },
+      "license_files": [
+        {
+          "name": "LICENSE",
+          "url": "https://raw.githubusercontent.com/zhiyuanyou/PhotoFramer-Code/main/LICENSE",
+          "head": "MIT License  Copyright (c) 2026 You Zhiyuan  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, m"
+        }
+      ],
+      "dependency_files": [
+        {
+          "name": "requirements.txt",
+          "url": "https://raw.githubusercontent.com/zhiyuanyou/PhotoFramer-Code/main/requirements.txt",
+          "head": "decord==0.6.0\neinops==0.8.1\nhuggingface_hub==0.29.1\nmatplotlib==3.7.0\nnumpy==1.24.4\nopencv_python==4.7.0.72\npyarrow==11.0.0\nPyYAML==6.0.2\nRequests==2.32.3\nsafetensors==0.4.5\nscipy==1.10.1\nsentencepiece==0.1.99\ntorch==2.5.1\ntorchvision==0.20.1\ntransformers==4.49.0\n#flash_attn==2.5.8\naccelerate>=0.34.0\neasydict\nwandb\ngradio\nsetuptools\nwheel\nninja\nbitsandbytes\nxlsxwriter\ntriton ; sys_platform != 'win32'\ntriton-windows ; sys_platform == 'win32'"
+        }
+      ]
+    },
+    {
+      "repo": "zhiyuanyou/PhotoFramer-Assessment",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/zhiyuanyou/PhotoFramer-Assessment/main/README.md",
+        "bytes": 5129,
+        "head": "<div align=\"center\">\n\n  <h3> This Repository provides the source code of Composition Assessment Model in \n  <a href=\"https://zhiyuanyou.github.io/photoframer/\" target=\"_blank\">PhotoFramer</a>.</h3>\n\n  <h1>PhotoFramer: Multi-modal Image Composition Instruction</h1> \n\n<div>\n    <a href=\"https://zhiyuanyou.github.io/\" target=\"_blank\">Zhiyuan You</a>,\n    <a href=\"https://kewang0622.github.io/\" target=\"_blank\">Ke Wang</a>,\n    <a href=\"https://sites.google.com/site/hezhangsprinter\" target=\"_blank\">He Zhang</a>,\n    <a href=\"https://caixin98.github.io/\" target=\"_blank\">Xin Cai</a>,\n    <a href=\"https://www.jasongt.com/\" target=\"_blank\">Jinjin Gu</a>,\n    <a href=\"https://tianfan.info/\" target=\"_blank\">Tianfan Xue</a><sup>#</sup>,\n    <a href=\"https://xpixel.group/2010/01/20/chaodong.html\" target=\"_blank\">Chao Dong</a><sup>#</sup>,\n    <a href=\"https://ztzhang.info/\" target=\"_blank\">Zhoutong Z",
+        "keyword_hits": [
+          {
+            "kw": "weight",
+            "ctx": "nyou/Qwen2.5-VL-7B-GRPO-Composition-Score-Class\" target=\"_blank\"><strong>Assessment Model Weights</strong></a> |    <a href=\"https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer-Assessment\" targe"
+          },
+          {
+            "kw": "pretrain",
+            "ctx": "_img/*.jpg       |-- test_img_1024/*.jpg       |-- metas       |-- resize_img.py ```  ### Pretrained Weights   If you would like to **evaluate** the model, download assessment model weights ([Qwen2.5-VL-7B-GR"
+          },
+          {
+            "kw": "huggingface",
+            "ctx": "thub.io/photoframer/\" target=\"_blank\"><strong>Homepage</strong></a> |    <a href=\"https://huggingface.co/zhiyuanyou/Qwen2.5-VL-7B-GRPO-Composition-Score-Class\" target=\"_blank\"><strong>Assessment Model Weights</s"
+          },
+          {
+            "kw": "dataset",
+            "ctx": "blank\"><strong>Assessment Model Weights</strong></a> |    <a href=\"https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer-Assessment\" target=\"_blank\"><strong>Assessment Datasets</strong></a> |    <a"
+          },
+          {
+            "kw": "download",
+            "ctx": "ctivate vlm-r1 bash setup.sh ```  ## 💪🏻 Training, Inference & Evaluation  ### Datasets  - Download our meta files from [Huggingface Metas](https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer-Asses"
+          },
+          {
+            "kw": "gpu",
+            "ctx": "ring the datasets and base model weights, you can train the model.   - At least **8 A6000 GPUs** or **4 A100 GPUs** will be enough. Revise `--data_paths`, `--weights`, and `--tasks` in the training shell"
+          },
+          {
+            "kw": "inference",
+            "ctx": "nda create -n vlm-r1 python=3.10 conda activate vlm-r1 bash setup.sh ```  ## 💪🏻 Training, Inference & Evaluation  ### Datasets  - Download our meta files from [Huggingface Metas](https://huggingface.co/dataset"
+          },
+          {
+            "kw": "python",
+            "ctx": "\" src=\"assets/res_class.jpg\"> </div> </div>   ## 🛠️ Setup  ```bash conda create -n vlm-r1 python=3.10 conda activate vlm-r1 bash setup.sh ```  ## 💪🏻 Training, Inference & Evaluation  ### Datasets  - Downloa"
+          },
+          {
+            "kw": "torch",
+            "ctx": "` in the script to infer different datasets.  ```shell cd PhotoFramer-Assessment/src/eval torchrun --nproc_per_node=8 infer_r1.py ```  ### Evaluation  After inference, you can evaluate the inference result"
+          }
+        ],
+        "links": [
+          "https://arxiv.org/abs/2512.00993",
+          "https://caixin98.github.io/",
+          "https://github.com/om-ai-lab/VLM-R1",
+          "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+          "https://huggingface.co/datasets/zhiyuanyou/Datasets-PhotoFramer-Assessment",
+          "https://huggingface.co/zhiyuanyou/Qwen2.5-VL-7B-GRPO-Composition-Score-Class",
+          "https://kewang0622.github.io/",
+          "https://sites.google.com/site/hezhangsprinter",
+          "https://tianfan.info/",
+          "https://www.jasongt.com/",
+          "https://xpixel.group/2010/01/20/chaodong.html",
+          "https://zhiyuanyou.github.io/",
+          "https://zhiyuanyou.github.io/photoframer/",
+          "https://ztzhang.info/"
+        ]
+      },
+      "license_files": [
+        {
+          "name": "LICENSE",
+          "url": "https://raw.githubusercontent.com/zhiyuanyou/PhotoFramer-Assessment/main/LICENSE",
+          "head": "MIT License  Copyright (c) 2026 You Zhiyuan  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, m"
+        }
+      ],
+      "dependency_files": []
+    },
+    {
+      "repo": "zhiyuanyou/photoframer",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/zhiyuanyou/photoframer/main/README.md",
+        "bytes": 69,
+        "head": "# PhotoFramer\nPhotoFramer: Multi-modal Image Composition Instruction\n",
+        "keyword_hits": [],
+        "links": []
+      },
+      "license_files": [],
+      "dependency_files": []
+    },
+    {
+      "repo": "yzc-ippl/PortraitBench",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/yzc-ippl/PortraitBench/main/README.md",
+        "bytes": 15,
+        "head": "# PortraitBench",
+        "keyword_hits": [],
+        "links": []
+      },
+      "license_files": [],
+      "dependency_files": []
+    },
+    {
+      "repo": "anonymous1-submission/ViewRec3D",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/anonymous1-submission/ViewRec3D/main/README.md",
+        "bytes": 9420,
+        "head": "<div align=\"center\">\r\n<h1>📸 ViewRec3D: Learning to Recommend 3D Viewpoints for AI Photography</h1>\r\n<img src=\"./docs/fig/fig1.png\" alt=\"Overview\" width=\"95%\">\r\n</div>\r\n\r\n## 🔎 Overview\r\n\r\n> **Review-only notice.** This anonymous repository is provided solely to support the review of an ongoing academic submission. Please do not redistribute, mirror, or reuse this code outside the review process before the authors release the official public version.\r\n\r\nViewRec3D introduces a novel data generation pipeline for the 3D viewpoint recommendation task and releases a 100K-scale high-quality dataset built with this pipeline. Trained on this dataset, our model achieves strong quantitative and qualitative performance, supported by LLM-based viewpoint preference evaluation and human studies.\r\n\r\n## ✨ Highlights\r\n\r\n* 📦 Dataset and benchmark: large-scale 3D viewpoint recommendation dataset `ViewRecDB-1",
+        "keyword_hits": [
+          {
+            "kw": "weight",
+            "ctx": "t and clearly structured. The large foreground dune and open sky create a balanced visual weight and a natural viewing flow. Image2 is more expansive but weakens subject emphasis and compositional focus.\","
+          },
+          {
+            "kw": "checkpoint",
+            "ctx": "activate ViewRec3D\r pip install -r requirements.txt\r ```\r \r Manually download the `VGGT` checkpoint file from [here](https://huggingface.co/facebook/VGGT-1B/resolve/main/model.pt?download=true), rename the dow"
+          },
+          {
+            "kw": "huggingface",
+            "ctx": "requirements.txt\r ```\r \r Manually download the `VGGT` checkpoint file from [here](https://huggingface.co/facebook/VGGT-1B/resolve/main/model.pt?download=true), rename the downloaded `model.pt` file to `vggt.pt`,"
+          },
+          {
+            "kw": "dataset",
+            "ctx": "pipeline for the 3D viewpoint recommendation task and releases a 100K-scale high-quality dataset built with this pipeline. Trained on this dataset, our model achieves strong quantitative and qualitative per"
+          },
+          {
+            "kw": "download",
+            "ctx": "D python=3.12\r conda activate ViewRec3D\r pip install -r requirements.txt\r ```\r \r Manually download the `VGGT` checkpoint file from [here](https://huggingface.co/facebook/VGGT-1B/resolve/main/model.pt?download"
+          },
+          {
+            "kw": "gpu",
+            "ctx": "us-12314/ViewRecDB-100K) and decompress it.\r \r We train our model on `2 × NVIDIA RTX 5090 GPUs` using the following command:\r \r ```bash\r python -m torch.distributed.run \\\r   --master_port=29500 \\\r   --np"
+          },
+          {
+            "kw": "requirement",
+            "ctx": "iewRec3D\r conda create -n ViewRec3D python=3.12\r conda activate ViewRec3D\r pip install -r requirements.txt\r ```\r \r Manually download the `VGGT` checkpoint file from [here](https://huggingface.co/facebook/VGGT-1B"
+          },
+          {
+            "kw": "install",
+            "ctx": "## 🚀 Quick Start\r \r **🧩 Preparation**\r \r Clone this repository to your local machine, and install the dependencies:\r \r ```bash\r git clone git@github.com:anonymous1-submission/ViewRec3D.git\r cd ViewRec3D\r con"
+          },
+          {
+            "kw": "demo",
+            "ctx": "ch photo has the better composition based on image analysis.<br>\r Note:<br>\r Each example demonstrates a reasoning process rather than rigid rules. Do not mechanically follow the specific reasons used in"
+          },
+          {
+            "kw": "python",
+            "ctx": "t@github.com:anonymous1-submission/ViewRec3D.git\r cd ViewRec3D\r conda create -n ViewRec3D python=3.12\r conda activate ViewRec3D\r pip install -r requirements.txt\r ```\r \r Manually download the `VGGT` checkpoi"
+          },
+          {
+            "kw": "torch",
+            "ctx": "ur model on `2 × NVIDIA RTX 5090 GPUs` using the following command:\r \r ```bash\r python -m torch.distributed.run \\\r   --master_port=29500 \\\r   --nproc_per_node=2 \\\r   -m src.train \\\r   --train_dir your_dir/"
+          }
+        ],
+        "links": [
+          "https://github.com/facebookresearch/vggt",
+          "https://huggingface.co/datasets/anonymous-12314/ViewRecDB-100K",
+          "https://huggingface.co/facebook/VGGT-1B/resolve/main/model.pt?download=true"
+        ]
+      },
+      "license_files": [],
+      "dependency_files": [
+        {
+          "name": "requirements.txt",
+          "url": "https://raw.githubusercontent.com/anonymous1-submission/ViewRec3D/main/requirements.txt",
+          "head": "transformers\naccelerate>=1.1.0\ntensorboard\nnumpy\nPillow\nhuggingface_hub\neinops\nsafetensors"
+        }
+      ]
+    },
+    {
+      "repo": "czhang2026/ViewRec3D",
+      "branch": "master",
+      "readme": null
+    },
+    {
+      "repo": "alanspike/personalizedImageAesthetics",
+      "branch": "master",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/alanspike/personalizedImageAesthetics/master/README.md",
+        "bytes": 954,
+        "head": "# Personalized Image Aesthetics\n\n\n### Datasets\n\nThe FLICKR-AES and REAL-CUR are available at [google drive](https://drive.google.com/drive/folders/1LR6trJhN4XbgTtqZo1zfe272cAkXqA7e?usp=share_link)\n\n\n`FLICKR-AES_image_labeled_by_each_worker.csv` saves the images labeled by each worker. \n\n`FLICKR-AES_image_score.txt` saves the weighted average score for each image.\n\nAll the images are under Creative Commons license. The datasets are for research purpose only.\n\n### Model\n\nThe structure of the generic model is provided. \n\n### RUN Generic Aesthetics Model\n\n```\npython test.py --filename /path/to/imageList.txt\n```\n\nIf you find our work useful, please cite our paper:\n\n\t@InProceedings{Ren_2017_ICCV,\n\t  author = {Ren, Jian and Shen, Xiaohui and Lin, Zhe and Mech, Radomir and Foran, David J.},\n\t  title = {Personalized Image Aesthetics},\n\t  booktitle = {The IEEE International Conference on Computer ",
+        "keyword_hits": [
+          {
+            "kw": "license",
+            "ctx": "ves the weighted average score for each image.  All the images are under Creative Commons license. The datasets are for research purpose only.  ### Model  The structure of the generic model is provided.   ##"
+          },
+          {
+            "kw": "research purpose only",
+            "ctx": "for each image.  All the images are under Creative Commons license. The datasets are for research purpose only.  ### Model  The structure of the generic model is provided.   ### RUN Generic Aesthetics Model  ``` python t"
+          },
+          {
+            "kw": "weight",
+            "ctx": "er.csv` saves the images labeled by each worker.   `FLICKR-AES_image_score.txt` saves the weighted average score for each image.  All the images are under Creative Commons license. The datasets are for rese"
+          },
+          {
+            "kw": "dataset",
+            "ctx": "# Personalized Image Aesthetics   ### Datasets  The FLICKR-AES and REAL-CUR are available at [google drive](https://drive.google.com/drive/folders/1LR6trJh"
+          },
+          {
+            "kw": "python",
+            "ctx": "The structure of the generic model is provided.   ### RUN Generic Aesthetics Model  ``` python test.py --filename /path/to/imageList.txt ```  If you find our work useful, please cite our paper:  \t@InProce"
+          }
+        ],
+        "links": [
+          "https://drive.google.com/drive/folders/1LR6trJhN4XbgTtqZo1zfe272cAkXqA7e?usp=share_link"
+        ]
+      },
+      "license_files": [],
+      "dependency_files": []
+    },
+    {
+      "repo": "RandomAnass/personalizedImageAesthetics",
+      "branch": "master",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/RandomAnass/personalizedImageAesthetics/master/README.md",
+        "bytes": 954,
+        "head": "# Personalized Image Aesthetics\n\n\n### Datasets\n\nThe FLICKR-AES and REAL-CUR are available at [google drive](https://drive.google.com/drive/folders/1LR6trJhN4XbgTtqZo1zfe272cAkXqA7e?usp=share_link)\n\n\n`FLICKR-AES_image_labeled_by_each_worker.csv` saves the images labeled by each worker. \n\n`FLICKR-AES_image_score.txt` saves the weighted average score for each image.\n\nAll the images are under Creative Commons license. The datasets are for research purpose only.\n\n### Model\n\nThe structure of the generic model is provided. \n\n### RUN Generic Aesthetics Model\n\n```\npython test.py --filename /path/to/imageList.txt\n```\n\nIf you find our work useful, please cite our paper:\n\n\t@InProceedings{Ren_2017_ICCV,\n\t  author = {Ren, Jian and Shen, Xiaohui and Lin, Zhe and Mech, Radomir and Foran, David J.},\n\t  title = {Personalized Image Aesthetics},\n\t  booktitle = {The IEEE International Conference on Computer ",
+        "keyword_hits": [
+          {
+            "kw": "license",
+            "ctx": "ves the weighted average score for each image.  All the images are under Creative Commons license. The datasets are for research purpose only.  ### Model  The structure of the generic model is provided.   ##"
+          },
+          {
+            "kw": "research purpose only",
+            "ctx": "for each image.  All the images are under Creative Commons license. The datasets are for research purpose only.  ### Model  The structure of the generic model is provided.   ### RUN Generic Aesthetics Model  ``` python t"
+          },
+          {
+            "kw": "weight",
+            "ctx": "er.csv` saves the images labeled by each worker.   `FLICKR-AES_image_score.txt` saves the weighted average score for each image.  All the images are under Creative Commons license. The datasets are for rese"
+          },
+          {
+            "kw": "dataset",
+            "ctx": "# Personalized Image Aesthetics   ### Datasets  The FLICKR-AES and REAL-CUR are available at [google drive](https://drive.google.com/drive/folders/1LR6trJh"
+          },
+          {
+            "kw": "python",
+            "ctx": "The structure of the generic model is provided.   ### RUN Generic Aesthetics Model  ``` python test.py --filename /path/to/imageList.txt ```  If you find our work useful, please cite our paper:  \t@InProce"
+          }
+        ],
+        "links": [
+          "https://drive.google.com/drive/folders/1LR6trJhN4XbgTtqZo1zfe272cAkXqA7e?usp=share_link"
+        ]
+      },
+      "license_files": [],
+      "dependency_files": []
+    },
+    {
+      "repo": "yytang25/PortraitCraft",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/yytang25/PortraitCraft/main/README.md",
+        "bytes": 15968,
+        "head": "# PortraitCraft: A Benchmark for Portrait Composition Understanding and Generation\n\n**Paper:** This repository is the **official implementation** of [PortraitCraft: A Benchmark for Portrait Composition Understanding and Generation](https://arxiv.org/abs/2604.03611) (arXiv:2604.03611).\n\n---\n\nThis repository supports **Portrait Composition and Generation** competition-style training. It covers two tracks: training data layouts and scripts for each are in the matching subdirectory.\n\n| Track | Directory |\n|-------|-----------|\n| **Track 1: Portrait Composition Understanding** | [`qwen-vl-finetune/`](qwen-vl-finetune/) |\n| **Track 2: Portrait Composition Generation** | [`qwen-image-finetune/`](qwen-image-finetune/) |\n\nUse the subdirectory that matches your track for data prep, training, and evaluation.\n\n---\n\n## Data download\n\nThe **PortraitCraft** dataset is published on Hugging Face. Downloa",
+        "keyword_hits": [
+          {
+            "kw": "weight",
+            "ctx": "variant that matches your track).  | Use | URL | |-----|-----| | PortraitCraft pretrained weights (Track 1 & Track 2 as provided on the model card) | [https://huggingface.co/yytang225/PortraitCraft](https:/"
+          },
+          {
+            "kw": "checkpoint",
+            "ctx": "jielou/PortraitCraft) |  ---  ## Pretrained models  Released **PortraitCraft** base model checkpoints live on Hugging Face. After download, point `MODEL_PATH`, `model_name_or_path`, or YAML config fields to the"
+          },
+          {
+            "kw": "pretrain",
+            "ctx": "ijielou/PortraitCraft](https://huggingface.co/datasets/zijielou/PortraitCraft) |  ---  ## Pretrained models  Released **PortraitCraft** base model checkpoints live on Hugging Face. After download, point `MODE"
+          },
+          {
+            "kw": "huggingface",
+            "ctx": "| URL | |------|-----| | PortraitCraft dataset (train / test for both tracks) | [https://huggingface.co/datasets/zijielou/PortraitCraft](https://huggingface.co/datasets/zijielou/PortraitCraft) |  ---  ## Pretra"
+          },
+          {
+            "kw": "dataset",
+            "ctx": "ck for data prep, training, and evaluation.  ---  ## Data download  The **PortraitCraft** dataset is published on Hugging Face. Download, then set paths in each track’s configs and conversion scripts.  | Ite"
+          },
+          {
+            "kw": "download",
+            "ctx": "bdirectory that matches your track for data prep, training, and evaluation.  ---  ## Data download  The **PortraitCraft** dataset is published on Hugging Face. Download, then set paths in each track’s configs"
+          },
+          {
+            "kw": "gpu",
+            "ctx": "g225/PortraitCraft) |   Reference for Base Model Training Duration:  Track 1: Single L20x GPU — 0.5 epochs of training takes approximately 2 hours.  Track 2: Four L20x GPUs — 12,000 training steps take a"
+          },
+          {
+            "kw": "cuda",
+            "ctx": "inetune/ python convert_json_train.py ```  2. **Train**:  ```bash cd qwen-image-finetune/ CUDA_VISIBLE_DEVICES=7 accelerate launch train.py --config ./train_configs/train_lora.yaml ```  3. **Evaluation**:"
+          },
+          {
+            "kw": "memory",
+            "ctx": "\\            # [TrainingArguments] Model cache location                    # Precision & Memory          --bf16 \\                            # Use bfloat16 precision (Ampere+ GPUs)          --per_device_tr"
+          },
+          {
+            "kw": "requirement",
+            "ctx": "ours.  Track 2: Four L20x GPUs — 12,000 training steps take approximately 14 hours.   ### Requirements  You could use follow version of packages: ```bash cd qwen-vl-ft/ pip install -r requirements.txt ```   ## T"
+          },
+          {
+            "kw": "install",
+            "ctx": "### Requirements  You could use follow version of packages: ```bash cd qwen-vl-ft/ pip install -r requirements.txt ```   ## Track 1: `Portrait Composition Understanding` (qwen-vl-finetune)  Track 1 fine-t"
+          },
+          {
+            "kw": "inference",
+            "ctx": "n** below). 2. Edit model path, data, and hyperparameters in the training scripts. 3. Run inference after training and convert outputs to the required standard JSON submission format.  ### Repository structure"
+          },
+          {
+            "kw": "demo",
+            "ctx": "ts.\"         }       },       \"total_score\": 53     } ] ```   Some examples are shown in `demo/single_images.json` and these json files could be used for training.  #### Dataset config for training  To ad"
+          },
+          {
+            "kw": "python",
+            "ctx": "aining content.）** in the format in the file `qwen-vl-finetune/convert_json_train.py`: ```python cd qwen-vl-finetune/ python convert_json_train.py ```    2. **Create a dataset dictionary** in the format in"
+          },
+          {
+            "kw": "torch",
+            "ctx": "mpling rate  # ====================== # Training Hyperparameters # ====================== torchrun --nproc_per_node=$NPROC_PER_NODE \\          --master_addr=$MASTER_ADDR \\          --master_port=$MASTER_PO"
+          }
+        ],
+        "links": [
+          "https://arxiv.org/abs/2604.03611",
+          "https://github.com/FlyMyAI/flymyai-lora-trainer",
+          "https://github.com/QwenLM/Qwen3-VL",
+          "https://huggingface.co/datasets/zijielou/PortraitCraft",
+          "https://huggingface.co/yytang225/PortraitCraft"
+        ]
+      },
+      "license_files": [],
+      "dependency_files": [
+        {
+          "name": "requirements.txt",
+          "url": "https://raw.githubusercontent.com/yytang25/PortraitCraft/main/requirements.txt",
+          "head": "accelerate==1.13.0\naiohappyeyeballs==2.6.1\naiohttp==3.13.5\naiosignal==1.4.0\nantlr4-python3-runtime==4.9.3\nanyio==4.13.0\nasync-timeout==5.0.1\nattrs==26.1.0\ncertifi==2026.2.25\ncharset-normalizer==3.4.6\ncontourpy==1.3.2\ncycler==0.12.1\ndatasets==4.8.4\ndiffusers==0.37.1\ndill==0.4.1\neinops==0.8.2\nexceptiongroup==1.3.1\nfilelock==3.18.0\n# flash_attn @ file:///soft/flash_attn-2.8.1%2Bcu12torch2.7cxx11abiFALSE-cp310-cp310-linux_x86_64.whl#sha256=2b607ac503f5913f4aecd62408d0745ad5af6ecc59d4f96f90c30d3fe7a9"
+        }
+      ]
+    },
+    {
+      "repo": "Visionary-Laboratory/PhotoFlow",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/Visionary-Laboratory/PhotoFlow/main/README.md",
+        "bytes": 7733,
+        "head": "# [NeurIPS 2026] PhotoFlow: Agentic 3D Virtual Photography Missions\n\n<p align=\"left\">\n  <a href=\"https://arxiv.org/abs/2605.23771\"><img src=\"https://img.shields.io/badge/arXiv-2605.23771-b31b1b.svg\" alt=\"arXiv\"></a>\n  <a href=\"https://visionary-laboratory.github.io/PhotoFlow/\"><img src=\"https://img.shields.io/badge/Website-Project-blue\" alt=\"Website\"></a>\n  <a href=\"https://huggingface.co/papers/2605.23771\"><img src=\"https://img.shields.io/badge/HF-Paper-orange\" alt=\"Hugging Face paper\"></a>\n  <a href=\"https://huggingface.co/datasets/sjijs/VPhotoBench\"><img src=\"https://img.shields.io/badge/Dataset-VPhotoBench-yellow\" alt=\"VPhotoBench\"></a>\n</p>\n\n**PhotoFlow** is an agentic framework for language-conditioned virtual photography in controllable 3D scenes. Given a Blender scene and a natural-language photography intent, PhotoFlow searches for an executable camera state—camera position, loo",
+        "keyword_hits": [
+          {
+            "kw": "license",
+            "ctx": "g Face](https://huggingface.co/datasets/sjijs/VPhotoBench) contains **47 Creative-Commons-licensed Blender scenes** and **141 language-conditioned missions** across three task types: subject placement, relat"
+          },
+          {
+            "kw": "mit license",
+            "ctx": "l={https://arxiv.org/abs/2605.23771}, } ```  ## License  Agent code is released under the MIT License; see `LICENSE`. Blender and the OpenAI SDK remain subject to their own licenses. Third-party `.blend` scenes"
+          },
+          {
+            "kw": "huggingface",
+            "ctx": "\"https://img.shields.io/badge/Website-Project-blue\" alt=\"Website\"></a>   <a href=\"https://huggingface.co/papers/2605.23771\"><img src=\"https://img.shields.io/badge/HF-Paper-orange\" alt=\"Hugging Face paper\"></a>"
+          },
+          {
+            "kw": "dataset",
+            "ctx": "io/badge/HF-Paper-orange\" alt=\"Hugging Face paper\"></a>   <a href=\"https://huggingface.co/datasets/sjijs/VPhotoBench\"><img src=\"https://img.shields.io/badge/Dataset-VPhotoBench-yellow\" alt=\"VPhotoBench\"></a>"
+          },
+          {
+            "kw": "download",
+            "ctx": "s three task types: subject placement, relational composition, and atmosphere/style.  ### Download  Download through the dataset page, or use the Hugging Face SDK:  ```bash pip install huggingface_hub python"
+          },
+          {
+            "kw": "memory",
+            "ctx": "c blueprint and proposes diverse candidates from scene scouts, global anchors, and region memory. - **Reviewer** combines projection/rule indicators, visual critique, and pairwise incumbent selection. - **R"
+          },
+          {
+            "kw": "requirement",
+            "ctx": "w/main_pipeline.py   Compatibility wrapper for the same entry point ```  ## Installation  Requirements:  - Python 3.10+ - Blender 4.4.3 recommended - An OpenAI-compatible API endpoint and API key  Install the SD"
+          },
+          {
+            "kw": "install",
+            "ctx": "loop photoflow/main_pipeline.py   Compatibility wrapper for the same entry point ```  ## Installation  Requirements:  - Python 3.10+ - Blender 4.4.3 recommended - An OpenAI-compatible API endpoint and API k"
+          },
+          {
+            "kw": "python",
+            "ctx": "y   Compatibility wrapper for the same entry point ```  ## Installation  Requirements:  - Python 3.10+ - Blender 4.4.3 recommended - An OpenAI-compatible API endpoint and API key  Install the SDK in your no"
+          }
+        ],
+        "links": [
+          "https://api.openai.com/v1",
+          "https://arxiv.org/abs/2605.23771",
+          "https://arxiv.org/abs/2605.23771},",
+          "https://huggingface.co/datasets/sjijs/VPhotoBench",
+          "https://huggingface.co/papers/2605.23771",
+          "https://img.shields.io/badge/Dataset-VPhotoBench-yellow",
+          "https://img.shields.io/badge/HF-Paper-orange",
+          "https://img.shields.io/badge/Website-Project-blue",
+          "https://img.shields.io/badge/arXiv-2605.23771-b31b1b.svg",
+          "https://visionary-laboratory.github.io/PhotoFlow/"
+        ]
+      },
+      "license_files": [
+        {
+          "name": "LICENSE",
+          "url": "https://raw.githubusercontent.com/Visionary-Laboratory/PhotoFlow/main/LICENSE",
+          "head": "MIT License  Copyright (c) 2026 PhotoFlow Authors  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, mod"
+        }
+      ],
+      "dependency_files": [
+        {
+          "name": "requirements.txt",
+          "url": "https://raw.githubusercontent.com/Visionary-Laboratory/PhotoFlow/main/requirements.txt",
+          "head": "# Runner and Blender embedded Python.\nopenai>=1.0,<2\n"
+        }
+      ]
+    },
+    {
+      "repo": "image0202/PCARD-dataset",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/image0202/PCARD-dataset/main/README.md",
+        "bytes": 346,
+        "head": "# PCARD-dataset\nTowards Smart Point-and-Shoot Photography\n\nYou can download PCARD dataset in [PCARD](https://pan.baidu.com/s/1H_Fci5aX-XiS23p_WibDww) (assess code: cz1a).\nNotice: the link will be unavailable sometimes because the dataset can not pass through Baidudisk's review for illegal data. If the link dead again please leave me a message.\n",
+        "keyword_hits": [
+          {
+            "kw": "dataset",
+            "ctx": "# PCARD-dataset Towards Smart Point-and-Shoot Photography  You can download PCARD dataset in [PCARD](https://pan.baidu.com/s/"
+          },
+          {
+            "kw": "download",
+            "ctx": "# PCARD-dataset Towards Smart Point-and-Shoot Photography  You can download PCARD dataset in [PCARD](https://pan.baidu.com/s/1H_Fci5aX-XiS23p_WibDww) (assess code: cz1a). Notice: the li"
+          }
+        ],
+        "links": [
+          "https://pan.baidu.com/s/1H_Fci5aX-XiS23p_WibDww"
+        ]
+      },
+      "license_files": [],
+      "dependency_files": []
+    },
+    {
+      "repo": "MoYvSu/SmartCrop",
+      "branch": "main",
+      "readme": {
+        "url": "https://raw.githubusercontent.com/MoYvSu/SmartCrop/main/README.md",
+        "bytes": 4838,
+        "head": "# SmartCrop\n\nSmartCrop 是把 CVPR 2026 研究成果 Venus 落成可演示产品的摄影工作室：登录演示账号、导入照片后直接精修取景、保存草稿、归档和下载成片，也可按需获取三种构图偏好的 AI 参考。报告可由 DeepSeek 只翻译文本；翻译不可用时保留英文原文，不影响裁剪结果。\n\n本仓库仅用于研究、内部展示和受控演示，不用于发布或商业化。数据集已获得使用授权，但数据、模型权重和用户上传均不进入 Git。\n\n## 摄影工作室 V2（分阶段实现）\n\n已接入五页宽屏导航、真实演示账号、独立作品库、自动草稿与不可变归档版本。刷新或重新登录后可继续编辑，不依赖一小时临时任务。新照片无需运行模型即可完成保存、归档与下载。\n\n演示账号共用作品库和偏好：使用相同账号的人能查看、修改和删除其中作品，请勿上传敏感照片。草稿及归档作品保留至主动删除；固定使用样例不进入作品库。工作台支持浏览器端亮度、色相与主色分析，摄影洞察展示每项目最新归档成片的真实统计。摄影档案可保存常用用途、裁剪比例与辅助线，新建自动采用，已有作品保持原设置；主色卡提供预设色彩描述。这些功能不调用模型；拍摄参数与设备档案仍待接入。范围见 [V2 产品记录](docs/product/photography-workspace-v2.md)、[第二阶段](docs/design/desktop-workspace-v2-phase-2.md)、[第三阶段](docs/design/desktop-workspace-v2-phase-3.md)与[第四阶段交付](docs/design/desktop-workspace-v2-phase-4.md)。\n\n像素图表采用缩小采样，透明度加权、灰阶不强归色相，主色为近似聚类；作品集按每件可见成片等权，不用图像尺寸、下载次数或历史版本重复加权。只描述画面，不给审美分或判断曝光正确性。新增计算不将图像发送给模型或第三方，也不改变原有照片服务器保存策略；口径见 [ADR-0011](docs/decisions/0011-browser-pixel-an",
+        "keyword_hits": [
+          {
+            "kw": "gpu",
+            "ctx": "工作台，适配电脑、平板和手机浏览器； - FastAPI 上传、任务轮询、访问码保护和图片制品接口； - SQLite + 文件系统任务存储，最多 5 个排队任务； - 独立串行 GPU worker，长驻加载 Venus； - 可选的 DeepSeek 结构化报告翻译，不向第三方发送用户图片； - 120 秒进程级硬超时，超时后终止并重建模型进程； - JPEG / PNG / WebP，单图最大 2"
+          },
+          {
+            "kw": "cuda",
+            "ctx": "nal-translation-failure-isolation.md)。  ## GPU 主机运行  在 Linux / AutoDL 主机使用 Python 3.10，安装 CUDA 对应的 PyTorch 和项目 Venus 依赖，设置：  ```bash export SMARTCROP_WORKER_BACKEND=venus export SMARTCROP_MODEL_PATH=/abso"
+          },
+          {
+            "kw": "install",
+            "ctx": "e.js 20+ 和 pnpm 9+。  ```powershell python -m venv .venv .\\.venv\\Scripts\\python.exe -m pip install -e \".[dev]\" pnpm --dir apps/web install --force pnpm --dir apps/web build Copy-Item .env.example .env .\\.venv"
+          },
+          {
+            "kw": "demo",
+            "ctx": "清理。  打开 `http://127.0.0.1:8000`。默认 Mock 后端只用于 UI、契约和部署冒烟测试，不能作为真实 Venus 模型验收证据。  演示账号默认为 `demo / 123456`，仅用于受控展示。非空的 `SMARTCROP_DEMO_PASSWORD` 可覆盖默认密码；修改配置后重启 API 会更新同一账号的密码、撤销旧会话，但保留作品和偏好。普通重启不撤销会话。若显式设为"
+          },
+          {
+            "kw": "python",
+            "ctx": "FastAPI HTTP 服务 workers/venus/     Venus 模型适配、串行 worker 与超时看门狗 packages/          Python 契约、图像处理、任务运行时 tests/             单元、集成和 30 图回归清单 deploy/            AutoDL / Linux GPU 主机部署说明 docs/"
+          },
+          {
+            "kw": "torch",
+            "ctx": "tion-failure-isolation.md)。  ## GPU 主机运行  在 Linux / AutoDL 主机使用 Python 3.10，安装 CUDA 对应的 PyTorch 和项目 Venus 依赖，设置：  ```bash export SMARTCROP_WORKER_BACKEND=venus export SMARTCROP_MODEL_PATH=/absolute/path/to"
+          }
+        ],
+        "links": [
+          "http://127.0.0.1:8000`。默认",
+          "https://your-host"
+        ]
+      },
+      "license_files": [],
+      "dependency_files": [
+        {
+          "name": "pyproject.toml",
+          "url": "https://raw.githubusercontent.com/MoYvSu/SmartCrop/main/pyproject.toml",
+          "head": "[build-system]\nrequires = [\"setuptools>=75\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"smartcrop\"\nversion = \"0.1.0\"\ndescription = \"Desktop-first AI aesthetic cropping demo powered by Venus\"\nreadme = \"README.md\"\nrequires-python = \">=3.10\"\ndependencies = [\n  \"fastapi>=0.115,<1\",\n  \"httpx>=0.27,<1\",\n  \"pillow>=10.4,<13\",\n  \"pydantic>=2.9,<3\",\n  \"python-multipart>=0.0.12,<1\",\n  \"uvicorn[standard]>=0.30,<1\",\n]\n\n[project.optional-dependencies]\ndev = [\n  \"pytest>=8.3,<9\",\n  \"pytest-cov"
+        }
+      ]
+    }
+  ],
+  "hf_searches": [
+    {
+      "kind": "models",
+      "query": "ShutterMuse",
+      "status": 200,
+      "items": [
+        {
+          "id": "ShutterMuse/ShutterMuse",
+          "downloads": 122,
+          "likes": 4,
+          "lastModified": null,
+          "tags": [
+            "arxiv:2606.25763"
+          ],
+          "gated": null,
+          "private": false
+        },
+        {
+          "id": "prithivMLmods/ShutterMuse-GGUF",
+          "downloads": 9011,
+          "likes": 1,
+          "lastModified": null,
+          "tags": [
+            "arxiv:2606.25763",
+            "license:other"
+          ],
+          "gated": null,
+          "private": false
+        }
+      ]
+    },
+    {
+      "kind": "datasets",
+      "query": "ShutterMuse",
+      "status": 200,
+      "items": [
+        {
+          "id": "ShutterMuse/CaptureGuide-Bench",
+          "downloads": 2036,
+          "likes": 0,
+          "lastModified": "2026-09-21T13:05:17.000Z",
+          "tags": [
+            "license:other",
+            "arxiv:2606.25763",
+            "arxiv:2606.25763"
+          ],
+          "gated": false,
+          "private": false
+        }
+      ]
+    },
+    {
+      "kind": "datasets",
+      "query": "CaptureGuide",
+      "status": 200,
+      "items": [
+        {
+          "id": "ShutterMuse/CaptureGuide-Bench",
+          "downloads": 2036,
+          "likes": 0,
+          "lastModified": "2026-09-21T13:05:17.000Z",
+          "tags": [
+            "license:other",
+            "arxiv:2606.25763",
+            "arxiv:2606.25763"
+          ],
+          "gated": false,
+          "private": false
+        }
+      ]
+    },
+    {
+      "kind": "models",
+      "query": "Venus aesthetic",
+      "status": 200,
+      "items": []
+    },
+    {
+      "kind": "datasets",
+      "query": "PARA aesthetics",
+      "status": 200,
+      "items": []
+    },
+    {
+      "kind": "datasets",
+      "query": "FLICKR-AES",
+      "status": 200,
+      "items": [
+        {
+          "id": "somadisingh/aesthetic_hub_flickr",
+          "downloads": 5,
+          "likes": 0,
+          "lastModified": "2026-04-02T17:50:52.000Z",
+          "tags": [],
+          "gated": false,
+          "private": false
+        }
+      ]
+    },
+    {
+      "kind": "datasets",
+      "query": "REAL-CUR",
+      "status": 200,
+      "items": [
+        {
+          "id": "CursedRock17/so101-teleop-vials-to-rack-real",
+          "downloads": 95,
+          "likes": 0,
+          "lastModified": "2026-06-01T18:49:44.000Z",
+          "tags": [
+            "license:apache-2.0"
+          ],
+          "gated": false,
+          "private": false
+        },
+        {
+          "id": "CursedRock17/so101-teleop-vials-real",
+          "downloads": 126,
+          "likes": 0,
+          "lastModified": "2026-06-03T21:16:46.000Z",
+          "tags": [],
+          "gated": false,
+          "private": false
+        },
+        {
+          "id": "CursedRock17/so101-teleop-vials-real_v2.1",
+          "downloads": 169,
+          "likes": 0,
+          "lastModified": "2026-06-03T21:45:49.000Z",
+          "tags": [],
+          "gated": false,
+          "private": false
+        },
+        {
+          "id": "CursedRock17/so101_teleop_vials_rack_real",
+          "downloads": 212,
+          "likes": 0,
+          "lastModified": "2026-06-05T13:09:07.000Z",
+          "tags": [
+            "license:apache-2.0"
+          ],
+          "gated": false,
+          "private": false
+        },
+        {
+          "id": "CursedRock17/so101_teleop_vials_sim_and_real",
+          "downloads": 156,
+          "likes": 0,
+          "lastModified": "2026-06-05T13:17:56.000Z",
+          "tags": [
+            "license:apache-2.0"
+          ],
+          "gated": false,
+          "private": false
+        },
+        {
+          "id": "CursedRock17/so101_teleop_vials_sim_and_real_v21",
+          "downloads": 216,
+          "likes": 0,
+          "lastModified": "2026-06-05T14:00:49.000Z",
+          "tags": [],
+          "gated": false,
+          "private": false
+        },
+        {
+          "id": "DylanSh/so101_real_grey_cylinder_to_blue_cup_50ep_curated_20260714",
+          "downloads": 68,
+          "likes": 0,
+          "lastModified": "2026-07-14T03:56:25.000Z",
+          "tags": [],
+          "gated": false,
+          "private": false
+        },
+        {
+          "id": "CursedRock17/so101-teleop-box-isaac-real",
+          "downloads": 141,
+          "likes": 0,
+          "lastModified": "2026-08-13T21:43:00.000Z",
+          "tags": [
+            "license:apache-2.0"
+          ],
+          "gated": false,
+          "private": false
+        }
+      ]
+    },
+    {
+      "kind": "datasets",
+      "query": "aesthetic guidance",
+      "status": 200,
+      "items": []
+    },
+    {
+      "kind": "datasets",
+      "query": "composition guidance",
+      "status": 200,
+      "items": []
+    },
+    {
+      "kind": "models",
+      "query": "aesthetic cropping",
+      "status": 200,
+      "items": []
+    }
+  ]
+}

@@ -3,9 +3,57 @@
 品牌：真真 ｜ 主广告语：拍出真实的世界 ｜ 产品定位：你的私人摄影 Agent
 产品最高宪法：**真实人物不可篡改，真实景观不可篡改。**
 
-本仓库包含两轮研发工单的全部交付物。两轮都**不开发完整 APP**，不做产品级验收。
+本仓库包含三轮研发工单的全部交付物。三轮都**不开发完整 APP**，不做产品级验收。
 
-## ZZ-P2-002 · 专业摄影推理引擎技术验证（当前轮）
+## ZZ-P2-003 · 专业摄影行为研究与视觉能力验证（当前轮）
+
+阶段裁决：ZZ-P2-002 实验交付 PASS；当前摄影决策模型 FAIL；知识注入路线 STOP；
+专业摄影行为研究 GO；摄影决策数据建设 GO；完整 APP 开发 HOLD；商业部署 DENIED。
+
+冻结 `cb15588`（标签 `zz-p2-002-freeze`），保留全部正面及负面实验结果。
+
+本轮纪律：不开发 APP、不做大规模 CPU 推理、不训练自研大模型、不产生外部费用；
+**本轮未产生任何模型推理调用，未调用任何收费 API，未采集任何真实摄影数据。**
+
+### 本轮结论
+
+1. **全球专业摄影技术研究**：九个方向都有论文，但没有任何开源项目提供真实摄影师的摄影行为数据
+   （机位选择过程、放弃的机位、姿态指导过程、光线判断）。可获取数据全部是「结果态」：
+   好坏成对图、美学评分、裁切框、合成退化图、虚拟 3D 场景。「让 AI 学习摄影师」目前没有公开可复现的先例。
+2. **授权是硬门槛**：核查 15 个仓库，只有 3 个带 LICENSE 文件（均为 MIT）。
+   可进入产品的第三方摄影数据为零。详见 `docs/23_license_inventory.md`。
+3. **资源门槛全部超出本机**：可运行方案分别要求 8×A100、60GB 显存、2×RTX 5090、4×L20。
+4. **评测方法已修复**：格子位置与编号用两个独立随机排列赋值，可分别估计位置偏置与编号偏置；
+   工具自检 4/4 通过，能分别检出位置偏置、编号偏置与置信度失准。
+5. **数据合同与采集工具就绪，但未采集任何真实数据**：真实拍摄需负责人安排摄影师、场地与人物授权。
+6. **强模型验证未启动**：适配器与运行器就绪；本机没有可用的强模型候选，远程需授权与预算。
+
+### 本轮交付物索引
+
+| 交付物 | 位置 |
+|---|---|
+| 工单原文 | `docs/00_work_order_zz_p2_003.md` |
+| 专业摄影行为技术研究报告（任务 A） | `docs/22_pro_photography_research.md` |
+| 开源项目及数据集授权清单（任务 A） | `docs/23_license_inventory.md` |
+| 一手来源核验脚本与原始结果 | `scripts/fetch_source_audit.py`、`scripts/fetch_readme_audit.py`、`scripts/fetch_hf_cards.py`、`work/audit/` |
+| 修订后的视觉能力评测协议（任务 B） | `protocol/visual_capability_eval_protocol_v0.1.md`、`src/eval_kit.py` |
+| PhotographerTrace V0.1 数据合同（任务 C） | `schema/photographer_trace_v0.1.schema.json`、`src/validate_trace.py`、`docs/21_photographer_trace.md` |
+| 专业摄影师实拍实验协议（任务 D） | `protocol/field_experiment_protocol.md` |
+| 轻量级数据采集工具（任务 D） | `src/collect_trace.py`（演示记录 `work/trace_tool_demo.json`，合成数据，非真实） |
+| 强模型对照实验计划（任务 E） | `docs/24_strong_model_plan.md`、`src/model_adapters.py`、`src/run_eval_adapter.py` |
+| 真实性架构修订说明（任务 F） | `docs/20_truthfulness_architecture.md` |
+
+### 本轮自检（不产生任何模型推理）
+
+```powershell
+.\.venv\Scripts\python.exe src\validate_trace.py --selftest   # 13/13
+.\.venv\Scripts\python.exe src\eval_kit.py --selftest         # 4/4
+.\.venv\Scripts\python.exe src\model_adapters.py --selftest   # 含两条拒绝用例
+.\.venv\Scripts\python.exe src\run_eval_adapter.py --adapter stub --out-dir work\eval_runs\stub_smoke
+.\.venv\Scripts\python.exe -m pytest tests -q                 # 20 passed
+```
+
+## ZZ-P2-002 · 专业摄影推理引擎技术验证（上一轮）
 
 阶段裁决：ZZ-P2-001 实验交付通过；通用美学模型作为核心决策引擎 DENIED；
 专业摄影推理技术研究 GO。本轮核心假设是「多模态模型 + 结构化摄影知识
@@ -110,11 +158,12 @@
 ```
 docs/      报告
 knowledge/ 摄影知识库与来源
-schema/    PhotographyPlan 数据合同
-protocol/  人工盲测协议与盲测包
-src/       实验源码
+schema/    PhotographyPlan 与 PhotographerTrace 数据合同
+protocol/  人工盲测协议、视觉能力评测协议、实拍实验协议
+src/       实验源码（src/diagnostics/ 为诊断脚本）
 tests/     流程自检
-scripts/   一键复现
+scripts/   一键复现与来源核验脚本
+work/      工具演示、评测运行与核验结果（含 work/audit/ 一手来源证据）
 samples/   真实照片样本与清单
 logs/      运行日志（含 superseded/ 作废记录）
 results/   实验结果、指标、失败案例（含 superseded/ 作废记录）
