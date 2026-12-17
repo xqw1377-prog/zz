@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhenzhen.local/schema/photography-plan-0.1.json",
+  "title": "PhotographyPlan V0.1",
+  "description": "真真 PhotoBrain V0.3 的摄影决策协议。每个方案必须声明意图、主体、构图、器材、人物、光线、执行动作、事实依据、未知信息、置信度与真实性约束。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "plan_id", "scene_id", "created_by", "intent", "subject",
+    "framing", "lens", "person", "light", "execution", "evidence", "unknowns",
+    "confidence", "constraints", "knowledge_refs", "human_eval_status"
+  ],
+  "properties": {
+    "schema_version": {"const": "photography-plan-0.1"},
+    "plan_id": {"type": "string", "minLength": 1},
+    "scene_id": {"type": "string", "minLength": 1},
+    "created_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "arm"],
+      "properties": {
+        "model": {"type": "string"},
+        "arm": {"enum": ["A", "B", "C", "D"]}
+      }
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["statement", "subject_relation", "style", "why_this_scene"],
+      "properties": {
+        "statement": {"type": "string", "minLength": 4},
+        "subject_relation": {
+          "enum": ["person_primary", "landscape_primary", "mutual_narrative", "no_person", "unknown"]
+        },
+        "style": {"type": "string"},
+        "why_this_scene": {"type": "string"}
+      }
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": {"$ref": "#/$defs/subjectItem"},
+        "secondary": {"type": "array", "items": {"$ref": "#/$defs/subjectItem"}}
+      }
+    },
+    "framing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aspect_ratio", "composition_note", "selected_candidate_id", "candidate_boxes"],
+      "properties": {
+        "aspect_ratio": {"type": "string", "pattern": "^[0-9]+:[0-9]+$"},
+        "composition_note": {"type": "string"},
+        "selected_candidate_id": {"type": "string", "minLength": 1},
+        "candidate_boxes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "box"],
+            "properties": {
+              "id": {"type": "string"},
+              "box": {"$ref": "#/$defs/box"},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "free_box": {
+          "description": "模型自行提出的裁切框（可选）。不得与候选框混淆，也不代表已验证可拍。",
+          "anyOf": [{"type": "null"}, {"$ref": "#/$defs/box"}]
+        }
+      }
+    },
+    "lens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["focal_length_mm", "focal_length_basis", "shooting_distance_m", "distance_basis", "perspective_note"],
+      "properties": {
+        "focal_length_mm": {"type": ["number", "null"], "minimum": 1, "maximum": 2000},
+        "focal_length_basis": {"enum": ["exif", "user_declared", "suggestion", "unknown"]},
+        "shooting_distance_m": {"type": ["number", "null"], "minimum": 0},
+        "distance_basis": {"enum": ["measured", "estimated", "suggestion", "unknown"]},
+        "perspective_note": {"type": "string"}
+      }
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["present", "position", "pose", "actions"],
+      "properties": {
+        "present": {"type": "boolean"},
+        "position": {"type": "string"},
+        "pose": {"type": "string"},
+        "actions": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "light": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["direction", "time_of_day", "quality", "confidence", "basis"],
+      "properties": {
+        "direction": {"enum": ["left", "right", "top", "front", "back", "unknown"]},
+        "time_of_day": {"type": "string"},
+        "quality": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "basis": {"enum": ["observed", "computed", "assumed"]}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actions", "equipment", "camera_position"],
+      "properties": {
+        "actions": {"type": "array", "items": {"type": "string"}},
+        "equipment": {"type": "array", "items": {"type": "string"}},
+        "camera_position": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "note"],
+          "properties": {
+            "status": {"enum": ["captured", "not_captured", "unverified"]},
+            "note": {"type": "string"}
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "basis"],
+        "properties": {
+          "claim": {"type": "string", "minLength": 2},
+          "basis": {"enum": ["visible_region", "exif", "user_input", "knowledge_entry", "unverified"]},
+          "ref": {"type": "string"}
+        }
+      }
+    },
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall"],
+      "properties": {
+        "overall": {"type": "number", "minimum": 0, "maximum": 1},
+        "by_field": {
+          "type": "object",
+          "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["truthfulness", "executability"],
+      "properties": {
+        "truthfulness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["no_person_tampering", "no_landscape_tampering", "no_unobserved_space"],
+          "properties": {
+            "no_person_tampering": {"const": true},
+            "no_landscape_tampering": {"const": true},
+            "no_unobserved_space": {"const": true}
+          }
+        },
+        "executability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reachable", "note"],
+          "properties": {
+            "reachable": {"enum": ["confirmed", "unverified", "not_applicable"]},
+            "note": {"type": "string"}
+          }
+        }
+      }
+    },
+    "knowledge_refs": {"type": "array", "items": {"type": "string"}},
+    "human_eval_status": {"const": "HUMAN-EVAL-PENDING"}
+  },
+  "$defs": {
+    "box": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"type": "number", "minimum": 0, "maximum": 1},
+      "description": "归一化 [x1, y1, x2, y2]，原点为左上角。"
+    },
+    "subjectItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "evidence_basis"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "evidence_region": {
+          "anyOf": [{"type": "null"}, {"$ref": "#/$defs/box"}]
+        },
+        "evidence_basis": {"enum": ["visible", "unknown"]}
+      }
+    }
+  }
+}

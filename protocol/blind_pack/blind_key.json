@@ -1,0 +1,1602 @@
+[
+  {
+    "scene_id": "S001",
+    "image": "protocol/blind_pack/S001.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "B",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "A",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S002",
+    "image": "protocol/blind_pack/S002.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "B",
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S003",
+    "image": "protocol/blind_pack/S003.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "E",
+        "arms": [
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S004",
+    "image": "protocol/blind_pack/S004.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "E",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "B",
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S005",
+    "image": "protocol/blind_pack/S005.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "E",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "B2",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S006",
+    "image": "protocol/blind_pack/S006.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S007",
+    "image": "protocol/blind_pack/S007.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "D",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "B2",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S008",
+    "image": "protocol/blind_pack/S008.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "A",
+          "B",
+          "B2",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "C",
+        "arms": [
+          "C"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S009",
+    "image": "protocol/blind_pack/S009.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "D",
+        "arms": [
+          "B2",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S010",
+    "image": "protocol/blind_pack/S010.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "D",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "B2",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S011",
+    "image": "protocol/blind_pack/S011.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "E",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P4": {
+        "candidate_id": "B",
+        "arms": [
+          "A"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S012",
+    "image": "protocol/blind_pack/S012.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B2",
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S013",
+    "image": "protocol/blind_pack/S013.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "D",
+        "arms": [
+          "A",
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "E",
+        "arms": [
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S014",
+    "image": "protocol/blind_pack/S014.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "C",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P4": {
+        "candidate_id": "B",
+        "arms": [
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S015",
+    "image": "protocol/blind_pack/S015.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "B",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P4": {
+        "candidate_id": "D",
+        "arms": [
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S016",
+    "image": "protocol/blind_pack/S016.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "C",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S017",
+    "image": "protocol/blind_pack/S017.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "E",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P4": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S018",
+    "image": "protocol/blind_pack/S018.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "A",
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "C",
+        "arms": [
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S019",
+    "image": "protocol/blind_pack/S019.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "B2",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "E",
+        "arms": [
+          "C"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S020",
+    "image": "protocol/blind_pack/S020.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "E",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "D"
+        ]
+      },
+      "P4": {
+        "candidate_id": "C",
+        "arms": [
+          "B2",
+          "C"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S021",
+    "image": "protocol/blind_pack/S021.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "B",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "D",
+        "arms": [
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S022",
+    "image": "protocol/blind_pack/S022.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "C",
+        "arms": [
+          "C"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P4": {
+        "candidate_id": "E",
+        "arms": [
+          "A",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S023",
+    "image": "protocol/blind_pack/S023.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B",
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "C",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "B",
+        "arms": [
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S024",
+    "image": "protocol/blind_pack/S024.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "E",
+        "arms": [
+          "C"
+        ]
+      },
+      "P3": {
+        "candidate_id": "B",
+        "arms": [
+          "A"
+        ]
+      },
+      "P4": {
+        "candidate_id": "F",
+        "arms": [
+          "B",
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S025",
+    "image": "protocol/blind_pack/S025.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "D",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S026",
+    "image": "protocol/blind_pack/S026.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "D",
+        "arms": [
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "B2",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S027",
+    "image": "protocol/blind_pack/S027.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "D",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "A"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S028",
+    "image": "protocol/blind_pack/S028.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "A",
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "E",
+        "arms": [
+          "C"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S029",
+    "image": "protocol/blind_pack/S029.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "C",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "B",
+        "arms": [
+          "B2",
+          "C"
+        ]
+      },
+      "P4": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S030",
+    "image": "protocol/blind_pack/S030.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "A",
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S031",
+    "image": "protocol/blind_pack/S031.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "C",
+        "arms": [
+          "B2",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S032",
+    "image": "protocol/blind_pack/S032.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "B",
+        "arms": [
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "C",
+        "arms": [
+          "A",
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S033",
+    "image": "protocol/blind_pack/S033.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B2",
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S034",
+    "image": "protocol/blind_pack/S034.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "C",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "E",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P4": {
+        "candidate_id": "D",
+        "arms": [
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S035",
+    "image": "protocol/blind_pack/S035.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "C",
+        "arms": [
+          "A",
+          "C"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S036",
+    "image": "protocol/blind_pack/S036.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "A",
+          "B2"
+        ]
+      },
+      "P3": {
+        "candidate_id": "E",
+        "arms": [
+          "C"
+        ]
+      },
+      "P4": {
+        "candidate_id": "D",
+        "arms": [
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S037",
+    "image": "protocol/blind_pack/S037.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "B",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "C",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P4": {
+        "candidate_id": "E",
+        "arms": [
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S038",
+    "image": "protocol/blind_pack/S038.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P3": {
+        "candidate_id": "D",
+        "arms": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S039",
+    "image": "protocol/blind_pack/S039.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "C",
+        "arms": [
+          "A",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S040",
+    "image": "protocol/blind_pack/S040.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "D",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "C",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P4": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S041",
+    "image": "protocol/blind_pack/S041.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "C",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S042",
+    "image": "protocol/blind_pack/S042.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "B",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "E",
+        "arms": [
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S043",
+    "image": "protocol/blind_pack/S043.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B",
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "D",
+        "arms": [
+          "C"
+        ]
+      },
+      "P4": {
+        "candidate_id": "E",
+        "arms": [
+          "A"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S044",
+    "image": "protocol/blind_pack/S044.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "C",
+        "arms": [
+          "A",
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "E",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P4": {
+        "candidate_id": "B",
+        "arms": [
+          "C"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S045",
+    "image": "protocol/blind_pack/S045.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "D",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "B",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P4": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S046",
+    "image": "protocol/blind_pack/S046.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S047",
+    "image": "protocol/blind_pack/S047.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "E",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "A",
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S048",
+    "image": "protocol/blind_pack/S048.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "E",
+        "arms": [
+          "A",
+          "C"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "D"
+        ]
+      },
+      "P4": {
+        "candidate_id": "B",
+        "arms": [
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S049",
+    "image": "protocol/blind_pack/S049.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "B",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "A",
+        "arms": [
+          "B",
+          "B2",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S050",
+    "image": "protocol/blind_pack/S050.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "E",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "A",
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S051",
+    "image": "protocol/blind_pack/S051.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B",
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "E",
+        "arms": [
+          "A",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S052",
+    "image": "protocol/blind_pack/S052.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "E",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S053",
+    "image": "protocol/blind_pack/S053.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "E",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "D",
+        "arms": [
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P4": {
+        "candidate_id": "C",
+        "arms": [
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S054",
+    "image": "protocol/blind_pack/S054.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B2"
+        ]
+      },
+      "P2": {
+        "candidate_id": "E",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "F",
+        "arms": [
+          "A",
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S055",
+    "image": "protocol/blind_pack/S055.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "B2",
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "D",
+        "arms": [
+          "B"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S056",
+    "image": "protocol/blind_pack/S056.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "D",
+        "arms": [
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "E",
+        "arms": [
+          "B2",
+          "C",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "C",
+        "arms": [
+          "A"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S057",
+    "image": "protocol/blind_pack/S057.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "B",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "A",
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S058",
+    "image": "protocol/blind_pack/S058.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P2": {
+        "candidate_id": "B",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "B2",
+          "C",
+          "D"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S059",
+    "image": "protocol/blind_pack/S059.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P2": {
+        "candidate_id": "B",
+        "arms": [
+          "A"
+        ]
+      },
+      "P3": {
+        "candidate_id": "D",
+        "arms": [
+          "B",
+          "B2"
+        ]
+      }
+    }
+  },
+  {
+    "scene_id": "S060",
+    "image": "protocol/blind_pack/S060.jpg",
+    "options": {
+      "P1": {
+        "candidate_id": "E",
+        "arms": [
+          "A"
+        ]
+      },
+      "P2": {
+        "candidate_id": "F",
+        "arms": [
+          "B"
+        ]
+      },
+      "P3": {
+        "candidate_id": "A",
+        "arms": [
+          "C",
+          "D"
+        ]
+      },
+      "P4": {
+        "candidate_id": "B",
+        "arms": [
+          "B2"
+        ]
+      }
+    }
+  }
+]
