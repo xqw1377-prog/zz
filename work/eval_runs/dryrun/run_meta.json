@@ -1,0 +1,17 @@
+{
+  "generated_by": "src/run_eval_adapter.py",
+  "git_head": "cb15588",
+  "adapter_name": "llamacpp",
+  "item_seed": 20261217,
+  "n_scene": 4,
+  "variants": 3,
+  "n_items": 24,
+  "n_planned_calls": 72,
+  "max_calls": 0,
+  "allow_inference": false,
+  "dry_run": true,
+  "started_at": "2026-12-17T18:45:03",
+  "note": "真值来自合成场景几何；适配器不读取 kit.registry",
+  "adapter_info": null,
+  "finished_at": "2026-12-17T18:45:03"
+}

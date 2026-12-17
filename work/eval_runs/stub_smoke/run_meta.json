@@ -1,0 +1,25 @@
+{
+  "generated_by": "src/run_eval_adapter.py",
+  "git_head": "cb15588",
+  "adapter_name": "stub",
+  "item_seed": 20261217,
+  "n_scene": 4,
+  "variants": 3,
+  "n_items": 24,
+  "n_planned_calls": 72,
+  "max_calls": 0,
+  "allow_inference": false,
+  "dry_run": false,
+  "started_at": "2026-12-17T18:44:58",
+  "note": "真值来自合成场景几何；适配器不读取 kit.registry",
+  "adapter_info": {
+    "adapter": "stub",
+    "remote": false,
+    "note": "离线假适配器"
+  },
+  "n_calls": 72,
+  "n_parse_fail": 0,
+  "n_error": 0,
+  "stopped_reason": null,
+  "finished_at": "2026-12-17T18:44:58"
+}
