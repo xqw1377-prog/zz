@@ -1,0 +1,19 @@
+{
+  "status": "PENDING",
+  "approved_by": null,
+  "approved_at": null,
+  "hard_limit_cny": 30,
+  "formal_calls": 72,
+  "max_requests": 80,
+  "max_concurrency": 1,
+  "models_allowed": [
+    "gemini-3.1-pro-preview"
+  ],
+  "synthetic_images_only": true,
+  "real_person_images_allowed": false,
+  "auto_topup_allowed": false,
+  "reserve_extra_budget_allowed": false,
+  "reserve_extra_budget_cny": 0,
+  "reserve_extra_budget_approved_by": null,
+  "note": "ZZ-P2-004R1 建议额度，等待 Star 明确批准。status 必须由 Star 改为 APPROVED 并填写 approved_by / approved_at 后，预算控制器才会放行；执行器不得修改本文件。"
+}

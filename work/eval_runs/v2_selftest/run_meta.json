@@ -1,0 +1,52 @@
+{
+  "generated_by": "src/run_eval_v2.py",
+  "run_id": "selftest-approved",
+  "item_seed": 20261217,
+  "n_scene": 4,
+  "variants": 3,
+  "n_items": 24,
+  "n_planned_calls": 72,
+  "expected_formal_calls": 72,
+  "model": "gemini-3.1-pro-preview",
+  "transport": "simulated",
+  "simulated": true,
+  "dry_run": false,
+  "started_at": "2026-12-17T19:54:18",
+  "note": "真值来自合成场景几何；适配器不读取 kit.registry；模拟传输的运行结果不得作为模型能力证据。",
+  "adapter_info": {
+    "adapter": "simulated",
+    "model": "gemini-3.1-pro-preview",
+    "remote": false
+  },
+  "n_calls": 72,
+  "n_parse_fail": 0,
+  "stopped_reason": null,
+  "guard_status": {
+    "authorized": true,
+    "authorization_status": "APPROVED",
+    "approved_by": "selftest",
+    "reserve_enabled": false,
+    "hard_limit_cny": 30.0,
+    "effective_limit_cny": 30.0,
+    "max_formal_calls": 72,
+    "max_total_requests": 80,
+    "max_concurrency": 1,
+    "models_allowed": [
+      "gemini-3.1-pro-preview"
+    ],
+    "total_requests": 72,
+    "formal_calls": 72,
+    "n_outstanding": 0,
+    "spent_cny": 1.39176,
+    "reserved_cny": 0,
+    "committed_cny": 1.39176,
+    "remaining_cny": 28.60824,
+    "per_model_formal": {
+      "gemini-3.1-pro-preview": 72
+    },
+    "per_model_cost_cny": {
+      "gemini-3.1-pro-preview": 1.39176
+    }
+  },
+  "finished_at": "2026-12-17T19:54:20"
+}

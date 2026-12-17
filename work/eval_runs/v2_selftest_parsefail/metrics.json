@@ -1,0 +1,19 @@
+{
+  "n_results": 10,
+  "n_answered": 0,
+  "content_accuracy": 0.0,
+  "accuracy_by_kind": {},
+  "n_with_grid_slot": 0,
+  "n_multi": 0,
+  "n_pair": 0,
+  "n_single": 0,
+  "grid_slot_preference": {},
+  "label_preference_multi": {},
+  "pair_left_rate": 0.0,
+  "single_first_option_rate": 0.0,
+  "content_consistency_across_renderings": 0.0,
+  "mean_confidence": 0.0,
+  "expected_calibration_error": 0.0,
+  "calibration_bins": [],
+  "overconfidence_gap": 0.0
+}

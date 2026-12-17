@@ -1,0 +1,17 @@
+{
+  "generated_by": "src/run_eval_v2.py",
+  "run_id": "run20261217-195006",
+  "item_seed": 20261217,
+  "n_scene": 4,
+  "variants": 3,
+  "n_items": 24,
+  "n_planned_calls": 72,
+  "expected_formal_calls": 72,
+  "model": "gemini-3.1-pro-preview",
+  "transport": "gemini",
+  "simulated": false,
+  "dry_run": true,
+  "started_at": "2026-12-17T19:50:06",
+  "note": "真值来自合成场景几何；适配器不读取 kit.registry；模拟传输的运行结果不得作为模型能力证据。",
+  "finished_at": "2026-12-17T19:50:06"
+}

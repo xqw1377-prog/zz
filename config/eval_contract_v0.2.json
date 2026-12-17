@@ -1,0 +1,46 @@
+{
+  "contract": "ZZ-P2-004 任务 B 冻结评测合同 V0.2（草案，未生效，等待审查）",
+  "status": "DRAFT_PENDING_REVIEW",
+  "based_on": "config/eval_contract_frozen.json (V0.1)",
+  "prepared_on": "2026-12-17",
+  "reason": "工单要求「禁止未经预算控制器直接调用远程模型」。原 src/run_eval_adapter.py 直接调用适配器，预算控制器不在请求路径上。新增 src/run_eval_v2.py 使每次调用都经过预留-传输-结算。",
+  "unchanged": {
+    "questions": "题目种子、场景数、排列数、题目总数、每模型正式调用数全部不变",
+    "metrics": "指标与评分方法不变（仍由 src/eval_kit.py 的 score() 计算）",
+    "thresholds": "五项门槛数值不变"
+  },
+  "proposed_changes": [
+    {
+      "id": "C1",
+      "change": "实验执行路径改为 src/run_eval_v2.py（新增文件），不再使用 src/run_eval_adapter.py 发起远程调用。",
+      "rationale": "预算控制器必须位于实际网络请求路径上。",
+      "impact": "不改变题目、指标、评分与阈值。"
+    },
+    {
+      "id": "C2",
+      "change": "新增判定规则：run_meta.simulated=true 的运行一律 INVALID，不得参与门槛判定。",
+      "rationale": "离线自检会产生完整的 72 次运行产物；若无此规则，模拟运行可能被误当作模型结果提交。",
+      "impact": "属于判定逻辑变更，需审查。当前 src/eval_gate.py 未包含该规则，本轮未修改该文件。"
+    },
+    {
+      "id": "C3",
+      "change": "冻结对象清单增加 src/run_eval_v2.py、src/budget_guard.py、src/remote_executor.py 的哈希。",
+      "rationale": "执行链路本身也必须冻结。",
+      "impact": "仅增加校验对象，不改变既有对象。"
+    },
+    {
+      "id": "C4",
+      "change": "停止条件的额度口径对齐 ZZ-P2-004R1：预算硬上限 30 元、单模型正式调用 72 次、全部远程请求上限 80 次、并发 1、仅 gemini-3.1-pro-preview。删除 V0.1 中「三个模型合计 216 次」「总请求 240 次」「第一批上限 300 元、剩余 200 元不得自动启用」等旧口径。",
+      "rationale": "V0.1 冻结于 R1 工单之前，仍保留 300 元 / 216 次 / 240 次的旧额度，与 config/budget_authorization.json 冲突。执行时预算控制器（30/72/80）更严格、会先停止，因此当前不存在超支风险，但文档口径必须一致以免审查时误判。",
+      "impact": "仅收紧停止条件；不改变题目、指标、评分方法与五项门槛。"
+    }
+  ],
+  "tool_hashes_sha256": {
+    "src/eval_kit.py": "300E64654016083426C89D39DD76EB592EFD4ED50FAF8B7D43F75B7EBEDACB20",
+    "src/run_eval_adapter.py": "3094906692B361E2928E7A49C82F74C2BCCB46E9DC94D7C6A0FBF8E99BB97A29",
+    "src/run_eval_v2.py": "3FF56430FA41A47E382BF97D3AE4845CBEC215A83DEB64E81A26D0459D113FC4",
+    "src/budget_guard.py": "D83B7F830A115978ED6F05C9A92119E0BA442BEC1FF1BB4A5496C792EB44220C",
+    "src/remote_executor.py": "181E6661D9009B713D64AE1DBE5BF6D412905F97F8B7964FEEECF46641F72B59"
+  },
+  "note": "V0.1 仍是当前生效合同。本草案未经审查不得用于正式实验。"
+}
