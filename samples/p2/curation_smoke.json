@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "title": "File:Cliffed coast with resting man near sunset.JPG",
+      "file": "samples/p2/raw/Cliffed_coast_with_resting_man_near_sunset.JPG.jpg",
+      "license": "CC0",
+      "scene_type": "landscape",
+      "decision": "keep",
+      "reason": "smoke"
+    },
+    {
+      "title": "File:Drone view of cliffs on coast (Unsplash).jpg",
+      "file": "samples/p2/raw/Drone_view_of_cliffs_on_coast_Unsplash_.jpg.jpg",
+      "license": "CC0",
+      "scene_type": "landscape",
+      "decision": "keep",
+      "reason": "smoke"
+    }
+  ]
+}

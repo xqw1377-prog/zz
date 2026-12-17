@@ -1,0 +1,1649 @@
+{
+  "summary": {
+    "model_plans_total": 120,
+    "model_plans_valid": 120,
+    "baseline_plans_total": 180,
+    "baseline_note": "基线组不产生摄影意图与主体，不参与方案结构校验",
+    "inference_log": {
+      "records_total": 506,
+      "unique_calls": 120,
+      "duplicate_attempts": 386,
+      "failed_records": 385,
+      "failed_unique_calls": 0
+    },
+    "failure_counts": {
+      "model_output": 0,
+      "subject_hallucination": 1,
+      "subject_localization": 75,
+      "light_inconsistency": 3,
+      "unexecutable_actions": 0,
+      "schema_or_semantic": 0
+    },
+    "free_box_count": 0,
+    "assembly_notes_model": {},
+    "assembly_notes_baseline": {
+      "模型未给出主体名称": 180,
+      "模型声明有人物但未给出站位与姿态": 180,
+      "模型未给出摄影意图": 180,
+      "rule_source=rules": 60,
+      "rule_source=feasible-random": 57,
+      "rule_source=feasible-empty-random": 3,
+      "所有候选均切断主体，约束无可行解，退化为随机": 3
+    },
+    "human_eval_status": "HUMAN-EVAL-PENDING"
+  },
+  "failures": {
+    "model_output": [],
+    "subject_hallucination": [
+      {
+        "scene_id": "S019",
+        "arm": "D",
+        "type": "person-claimed-without-detection",
+        "detail": "person_primary"
+      }
+    ],
+    "subject_localization": [
+      {
+        "scene_id": "S001",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.06,
+            0.28,
+            0.14,
+            0.48
+          ],
+          "detector_box": [
+            0.18107,
+            0.47852,
+            0.28329,
+            0.79273
+          ],
+          "detector_label": "person",
+          "primary_subject": "徒步者",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S001",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.06,
+            0.25,
+            0.15,
+            0.45
+          ],
+          "detector_box": [
+            0.18107,
+            0.47852,
+            0.28329,
+            0.79273
+          ],
+          "detector_label": "person",
+          "primary_subject": "登山者",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S002",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ],
+          "detector_box": [
+            0.66544,
+            0.69889,
+            0.74353,
+            0.77459
+          ],
+          "detector_label": "person",
+          "primary_subject": "悬崖",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S002",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.22,
+            0.37,
+            0.3,
+            0.45
+          ],
+          "detector_box": [
+            0.66544,
+            0.69889,
+            0.74353,
+            0.77459
+          ],
+          "detector_label": "person",
+          "primary_subject": "人物",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S003",
+        "arm": "C",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "徒步者"
+        }
+      },
+      {
+        "scene_id": "S003",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.1,
+            0.2,
+            0.3,
+            0.5
+          ],
+          "detector_box": [
+            0.68319,
+            0.55105,
+            0.85672,
+            0.84761
+          ],
+          "detector_label": "person",
+          "primary_subject": "徒步者",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S004",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.009,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.1091,
+            0.21669,
+            0.17457,
+            0.28443
+          ],
+          "detector_label": "kite",
+          "primary_subject": "海岸线",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S004",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "海岸悬崖"
+        }
+      },
+      {
+        "scene_id": "S005",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "岩石"
+        }
+      },
+      {
+        "scene_id": "S006",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.15,
+            0.33,
+            0.18,
+            0.45
+          ],
+          "detector_box": [
+            0.4746,
+            0.62801,
+            0.52107,
+            0.79703
+          ],
+          "detector_label": "person",
+          "primary_subject": "徒步者",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S006",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.15,
+            0.33,
+            0.2,
+            0.45
+          ],
+          "detector_box": [
+            0.4746,
+            0.62801,
+            0.52107,
+            0.79703
+          ],
+          "detector_label": "person",
+          "primary_subject": "徒步者",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S007",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.002,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.80347,
+            0.40558,
+            0.81854,
+            0.48066
+          ],
+          "detector_label": "person",
+          "primary_subject": "岩石",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S007",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "岩石"
+        }
+      },
+      {
+        "scene_id": "S008",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.052,
+          "model_box": [
+            0.85,
+            0.3,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.5746,
+            0.3575,
+            0.94111,
+            0.99529
+          ],
+          "detector_label": "person",
+          "primary_subject": "登山者",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S009",
+        "arm": "C",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "海岸线"
+        }
+      },
+      {
+        "scene_id": "S009",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "海岸线"
+        }
+      },
+      {
+        "scene_id": "S010",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.053,
+          "model_box": [
+            0.044,
+            0.12,
+            0.2,
+            0.42
+          ],
+          "detector_box": [
+            0.1401,
+            0.13034,
+            0.51538,
+            0.92304
+          ],
+          "detector_label": "person",
+          "primary_subject": "孩子",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S010",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.005,
+          "model_box": [
+            0.05,
+            0.1,
+            0.15,
+            0.3
+          ],
+          "detector_box": [
+            0.1401,
+            0.13034,
+            0.51538,
+            0.92304
+          ],
+          "detector_label": "person",
+          "primary_subject": "孩子",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S011",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.34,
+            0.48,
+            0.66,
+            0.72
+          ],
+          "detector_box": [
+            0.58865,
+            0.35059,
+            0.95541,
+            0.4209
+          ],
+          "detector_label": "boat",
+          "primary_subject": "湖面",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S011",
+        "arm": "D",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.35,
+            0.45,
+            0.65,
+            0.7
+          ],
+          "detector_box": [
+            0.58865,
+            0.35059,
+            0.95541,
+            0.4209
+          ],
+          "detector_label": "boat",
+          "primary_subject": "城市建筑",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S012",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.18,
+            0.2,
+            0.3,
+            0.4
+          ],
+          "detector_box": [
+            0.38801,
+            0.3894,
+            0.57402,
+            0.91224
+          ],
+          "detector_label": "person",
+          "primary_subject": "男子",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S012",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.15,
+            0.2,
+            0.25,
+            0.4
+          ],
+          "detector_box": [
+            0.38801,
+            0.3894,
+            0.57402,
+            0.91224
+          ],
+          "detector_label": "person",
+          "primary_subject": "男子",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S014",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.68972,
+            0.62534,
+            0.77761,
+            0.74248
+          ],
+          "detector_label": "person",
+          "primary_subject": "风景",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S014",
+        "arm": "D",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.68972,
+            0.62534,
+            0.77761,
+            0.74248
+          ],
+          "detector_label": "person",
+          "primary_subject": "山崖",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S015",
+        "arm": "C",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "悬崖"
+        }
+      },
+      {
+        "scene_id": "S015",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "悬崖"
+        }
+      },
+      {
+        "scene_id": "S016",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.027,
+          "model_box": [
+            0.712,
+            0.589,
+            0.972,
+            0.842
+          ],
+          "detector_box": [
+            0.27036,
+            0.05823,
+            0.76342,
+            0.94136
+          ],
+          "detector_label": "person",
+          "primary_subject": "人",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S016",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.027,
+          "model_box": [
+            0.7,
+            0.4,
+            0.9,
+            0.6
+          ],
+          "detector_box": [
+            0.27036,
+            0.05823,
+            0.76342,
+            0.94136
+          ],
+          "detector_label": "person",
+          "primary_subject": "人物",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S017",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.58003,
+            0.45119,
+            0.59218,
+            0.45768
+          ],
+          "detector_label": "boat",
+          "primary_subject": "岩石",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S017",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "岩石"
+        }
+      },
+      {
+        "scene_id": "S018",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.834,
+            0.187,
+            0.9,
+            0.464
+          ],
+          "detector_box": [
+            0.44308,
+            0.24352,
+            0.52676,
+            0.74175
+          ],
+          "detector_label": "person",
+          "primary_subject": "人",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S018",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.834,
+            0.187,
+            0.9,
+            0.465
+          ],
+          "detector_box": [
+            0.44308,
+            0.24352,
+            0.52676,
+            0.74175
+          ],
+          "detector_label": "person",
+          "primary_subject": "人物",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S020",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.774,
+            0.319,
+            0.944,
+            0.474
+          ],
+          "detector_box": [
+            0.28562,
+            0.47403,
+            0.53178,
+            0.80374
+          ],
+          "detector_label": "person",
+          "primary_subject": "人",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S020",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.1,
+            0.28,
+            0.25,
+            0.4
+          ],
+          "detector_box": [
+            0.28562,
+            0.47403,
+            0.53178,
+            0.80374
+          ],
+          "detector_label": "person",
+          "primary_subject": "人",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S022",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.7,
+            0.28,
+            0.9,
+            0.48
+          ],
+          "detector_box": [
+            0.50713,
+            0.43912,
+            0.55771,
+            0.58644
+          ],
+          "detector_label": "person",
+          "primary_subject": "船",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S022",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.049,
+          "model_box": [
+            0.34,
+            0.48,
+            0.68,
+            0.8
+          ],
+          "detector_box": [
+            0.50713,
+            0.43912,
+            0.55771,
+            0.58644
+          ],
+          "detector_label": "person",
+          "primary_subject": "船只",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S024",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.008,
+          "model_box": [
+            0.334,
+            0.684,
+            0.544,
+            0.984
+          ],
+          "detector_box": [
+            0.21544,
+            0.40223,
+            0.35306,
+            0.72846
+          ],
+          "detector_label": "person",
+          "primary_subject": "骑马者",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S024",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.058,
+            0.144,
+            0.17,
+            0.484
+          ],
+          "detector_box": [
+            0.21544,
+            0.40223,
+            0.35306,
+            0.72846
+          ],
+          "detector_label": "person",
+          "primary_subject": "骑马者",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S026",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.77,
+            0.75,
+            0.999,
+            0.999
+          ],
+          "detector_box": [
+            0.8577,
+            0.56424,
+            0.91639,
+            0.74599
+          ],
+          "detector_label": "person",
+          "primary_subject": "人",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S026",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.75,
+            0.75,
+            0.95,
+            0.95
+          ],
+          "detector_box": [
+            0.8577,
+            0.56424,
+            0.91639,
+            0.74599
+          ],
+          "detector_label": "person",
+          "primary_subject": "人物",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S027",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.002,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.7414,
+            0.48273,
+            0.79626,
+            0.49961
+          ],
+          "detector_label": "boat",
+          "primary_subject": "海岸",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S027",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "悬崖和海湾"
+        }
+      },
+      {
+        "scene_id": "S028",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.085,
+            0.32,
+            0.25,
+            0.5
+          ],
+          "detector_box": [
+            0.23805,
+            0.53246,
+            0.82954,
+            0.90815
+          ],
+          "detector_label": "person",
+          "primary_subject": "男子",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S029",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.1,
+            0.1,
+            0.9,
+            0.5
+          ],
+          "detector_box": [
+            0.40091,
+            0.6082,
+            0.4163,
+            0.67115
+          ],
+          "detector_label": "person",
+          "primary_subject": "海岸线",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S029",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "岩石"
+        }
+      },
+      {
+        "scene_id": "S030",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.52103,
+            0.72949,
+            0.54953,
+            0.84895
+          ],
+          "detector_label": "person",
+          "primary_subject": "雪山",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S030",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "雪山"
+        }
+      },
+      {
+        "scene_id": "S031",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.6,
+            0.2,
+            0.9,
+            0.5
+          ],
+          "detector_box": [
+            0.1728,
+            0.0014,
+            0.20211,
+            0.06531
+          ],
+          "detector_label": "person",
+          "primary_subject": "悬崖和水流",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S031",
+        "arm": "D",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.6,
+            0.2,
+            0.9,
+            0.5
+          ],
+          "detector_box": [
+            0.1728,
+            0.0014,
+            0.20211,
+            0.06531
+          ],
+          "detector_label": "person",
+          "primary_subject": "悬崖",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S032",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.5123,
+            0.54757,
+            0.55343,
+            0.55913
+          ],
+          "detector_label": "bird",
+          "primary_subject": "海岸线",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S032",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "岩石"
+        }
+      },
+      {
+        "scene_id": "S033",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.06099,
+            0.71644,
+            0.15434,
+            0.75067
+          ],
+          "detector_label": "boat",
+          "primary_subject": "湖泊",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S033",
+        "arm": "D",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.1,
+            0.2,
+            0.3,
+            0.4
+          ],
+          "detector_box": [
+            0.06099,
+            0.71644,
+            0.15434,
+            0.75067
+          ],
+          "detector_label": "boat",
+          "primary_subject": "建筑",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S034",
+        "arm": "C",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.225,
+            0.35,
+            0.275,
+            0.45
+          ],
+          "detector_box": [
+            0.73667,
+            0.69921,
+            0.76832,
+            0.81279
+          ],
+          "detector_label": "person",
+          "primary_subject": "徒步者",
+          "subject_relation": "person_primary"
+        }
+      },
+      {
+        "scene_id": "S034",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.22,
+            0.3,
+            0.3,
+            0.4
+          ],
+          "detector_box": [
+            0.73667,
+            0.69921,
+            0.76832,
+            0.81279
+          ],
+          "detector_label": "person",
+          "primary_subject": "人物",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S035",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.6,
+            0.4,
+            0.9,
+            0.7
+          ],
+          "detector_box": [
+            0.40305,
+            0.71048,
+            0.47214,
+            0.7821
+          ],
+          "detector_label": "person",
+          "primary_subject": "滑雪者",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S035",
+        "arm": "D",
+        "type": "person-box-mismatch",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.68,
+            0.8,
+            0.9,
+            0.98
+          ],
+          "detector_box": [
+            0.40305,
+            0.71048,
+            0.47214,
+            0.7821
+          ],
+          "detector_label": "person",
+          "primary_subject": "滑雪者",
+          "subject_relation": "mutual_narrative"
+        }
+      },
+      {
+        "scene_id": "S036",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.3,
+            0.4,
+            0.7,
+            0.8
+          ],
+          "detector_box": [
+            0.66358,
+            0.35351,
+            0.71404,
+            0.36331
+          ],
+          "detector_label": "frisbee",
+          "primary_subject": "湖泊",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S036",
+        "arm": "D",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.3
+          ],
+          "detector_box": [
+            0.66358,
+            0.35351,
+            0.71404,
+            0.36331
+          ],
+          "detector_label": "frisbee",
+          "primary_subject": "湖泊与山脉",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S039",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.499,
+            0.289,
+            0.999,
+            0.499
+          ],
+          "detector_box": [
+            0.87174,
+            0.5544,
+            0.88577,
+            0.58895
+          ],
+          "detector_label": "person",
+          "primary_subject": "山丘",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S039",
+        "arm": "D",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.499,
+            0.25,
+            0.999,
+            0.5
+          ],
+          "detector_box": [
+            0.87174,
+            0.5544,
+            0.88577,
+            0.58895
+          ],
+          "detector_label": "person",
+          "primary_subject": "山丘",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S040",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.77046,
+            0.78813,
+            0.79051,
+            0.86355
+          ],
+          "detector_label": "person",
+          "primary_subject": "山脉",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S040",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "雪山"
+        }
+      },
+      {
+        "scene_id": "S041",
+        "arm": "C",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "森林景观"
+        }
+      },
+      {
+        "scene_id": "S041",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "森林"
+        }
+      },
+      {
+        "scene_id": "S043",
+        "arm": "C",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "海岸线"
+        }
+      },
+      {
+        "scene_id": "S043",
+        "arm": "D",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.91798,
+            0.64235,
+            0.93819,
+            0.71852
+          ],
+          "detector_label": "person",
+          "primary_subject": "悬崖",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S044",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.002,
+          "model_box": [
+            0.3,
+            0.1,
+            0.7,
+            0.4
+          ],
+          "detector_box": [
+            0.43531,
+            0.39609,
+            0.49121,
+            0.41204
+          ],
+          "detector_label": "bird",
+          "primary_subject": "海岸线",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S044",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "海湾"
+        }
+      },
+      {
+        "scene_id": "S045",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.002,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.97097,
+            0.29845,
+            0.99003,
+            0.3525
+          ],
+          "detector_label": "person",
+          "primary_subject": "悬崖",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S045",
+        "arm": "D",
+        "type": "subject-box-degenerate",
+        "detail": {
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "area": 1.0,
+          "primary_subject": "悬崖"
+        }
+      },
+      {
+        "scene_id": "S046",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.83546,
+            0.56309,
+            0.84906,
+            0.5733
+          ],
+          "detector_label": "boat",
+          "primary_subject": "湖岸",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S046",
+        "arm": "D",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.0,
+            0.0,
+            1.0,
+            0.5
+          ],
+          "detector_box": [
+            0.83546,
+            0.56309,
+            0.84906,
+            0.5733
+          ],
+          "detector_label": "boat",
+          "primary_subject": "山丘",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S055",
+        "arm": "C",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.15,
+            0.15,
+            0.3,
+            0.5
+          ],
+          "detector_box": [
+            0.42011,
+            0.20367,
+            0.62693,
+            0.98155
+          ],
+          "detector_label": "fire hydrant",
+          "primary_subject": "气象站",
+          "subject_relation": "landscape_primary"
+        }
+      },
+      {
+        "scene_id": "S055",
+        "arm": "D",
+        "type": "subject-differs-from-detector",
+        "detail": {
+          "iou": 0.0,
+          "model_box": [
+            0.15,
+            0.15,
+            0.3,
+            0.45
+          ],
+          "detector_box": [
+            0.42011,
+            0.20367,
+            0.62693,
+            0.98155
+          ],
+          "detector_label": "fire hydrant",
+          "primary_subject": "白色设备",
+          "subject_relation": "landscape_primary"
+        }
+      }
+    ],
+    "light_inconsistency": [
+      {
+        "scene_id": "S002",
+        "type": "arms-disagree",
+        "detail": {
+          "C": "top",
+          "D": "front"
+        }
+      },
+      {
+        "scene_id": "S040",
+        "type": "arms-disagree",
+        "detail": {
+          "C": "top",
+          "D": "front"
+        }
+      },
+      {
+        "scene_id": "S057",
+        "type": "arms-disagree",
+        "detail": {
+          "C": "top",
+          "D": "front"
+        }
+      }
+    ],
+    "unexecutable_actions": [],
+    "schema_or_semantic": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel i5-12400T (6C/12T)",
+    "gpu": "无独立 GPU，无 CUDA",
+    "ram_total_gb": 16.0,
+    "note": "实验期间可用物理内存长期低于 1.5 GB，依赖 36 GB 页面文件，耗时因此偏高"
+  },
+  "runtime": {
+    "engine": "llama.cpp b13372 (Windows CPU 预编译)",
+    "model": "Qwen3-VL-2B-Instruct Q4_K_M",
+    "mmproj": "mmproj-Qwen3VL-2B-Instruct-Q8_0",
+    "threads": 12,
+    "image_max_tokens": 1024,
+    "server_working_set_mb": 1991
+  },
+  "experiment": {
+    "C": {
+      "calls": 60,
+      "total_wall_s": 10274.7,
+      "mean_wall_s": 171.24,
+      "max_wall_s": 360.69,
+      "total_prompt_tokens": 44340,
+      "total_completion_tokens": 16128
+    },
+    "D": {
+      "calls": 60,
+      "total_wall_s": 12960.4,
+      "mean_wall_s": 216.01,
+      "max_wall_s": 877.7,
+      "total_prompt_tokens": 83324,
+      "total_completion_tokens": 19348
+    }
+  },
+  "experiment_log": {
+    "records_total": 506,
+    "unique_calls": 120,
+    "duplicate_attempts": 386,
+    "failed_records": 385,
+    "failed_unique_calls": 0
+  },
+  "experiment_log_note": "统计按 (scene_id, arm) 取最后一次尝试；失败重试记录全部保留在原始日志中",
+  "probes": {
+    "calls": 45,
+    "total_wall_s": 609.8,
+    "mean_wall_s": 13.55,
+    "max_wall_s": 75.91,
+    "total_prompt_tokens": 24117,
+    "total_completion_tokens": 918
+  },
+  "total_inference_wall_s": 23844.9,
+  "paid_api_calls": 0,
+  "api_cost_cny": 0.0,
+  "estimated_electricity_kwh": 0.563,
+  "estimated_electricity_cost_cny": 0.3378,
+  "estimate_basis": "整机约 85 W，电价 0.60 元/kWh，均为估算值"
+}

@@ -1,0 +1,325 @@
+{
+  "seed": 20261217,
+  "scenes": {
+    "S001": {
+      "letter_to_candidate": {
+        "A": "F",
+        "B": "E",
+        "C": "B",
+        "D": "C",
+        "E": "A",
+        "F": "D"
+      },
+      "order": [
+        "F",
+        "E",
+        "B",
+        "C",
+        "A",
+        "D"
+      ],
+      "original_c_choice": "A",
+      "sheet": "samples/p2/sheets_shuffled/S001.jpg"
+    },
+    "S002": {
+      "letter_to_candidate": {
+        "A": "B",
+        "B": "A",
+        "C": "D",
+        "D": "F",
+        "E": "C",
+        "F": "E"
+      },
+      "order": [
+        "B",
+        "A",
+        "D",
+        "F",
+        "C",
+        "E"
+      ],
+      "original_c_choice": "A",
+      "sheet": "samples/p2/sheets_shuffled/S002.jpg"
+    },
+    "S003": {
+      "letter_to_candidate": {
+        "A": "D",
+        "B": "C",
+        "C": "B",
+        "D": "F",
+        "E": "A",
+        "F": "E"
+      },
+      "order": [
+        "D",
+        "C",
+        "B",
+        "F",
+        "A",
+        "E"
+      ],
+      "original_c_choice": "A",
+      "sheet": "samples/p2/sheets_shuffled/S003.jpg"
+    },
+    "S004": {
+      "letter_to_candidate": {
+        "A": "B",
+        "B": "E",
+        "C": "C",
+        "D": "D",
+        "E": "F",
+        "F": "A"
+      },
+      "order": [
+        "B",
+        "E",
+        "C",
+        "D",
+        "F",
+        "A"
+      ],
+      "original_c_choice": "A",
+      "sheet": "samples/p2/sheets_shuffled/S004.jpg"
+    },
+    "S005": {
+      "letter_to_candidate": {
+        "A": "E",
+        "B": "F",
+        "C": "C",
+        "D": "A",
+        "E": "B",
+        "F": "D"
+      },
+      "order": [
+        "E",
+        "F",
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "original_c_choice": "A",
+      "sheet": "samples/p2/sheets_shuffled/S005.jpg"
+    },
+    "S006": {
+      "letter_to_candidate": {
+        "A": "B",
+        "B": "D",
+        "C": "C",
+        "D": "A",
+        "E": "E",
+        "F": "F"
+      },
+      "order": [
+        "B",
+        "D",
+        "C",
+        "A",
+        "E",
+        "F"
+      ],
+      "original_c_choice": "A",
+      "sheet": "samples/p2/sheets_shuffled/S006.jpg"
+    },
+    "S007": {
+      "letter_to_candidate": {
+        "A": "F",
+        "B": "B",
+        "C": "C",
+        "D": "E",
+        "E": "D",
+        "F": "A"
+      },
+      "order": [
+        "F",
+        "B",
+        "C",
+        "E",
+        "D",
+        "A"
+      ],
+      "original_c_choice": "A",
+      "sheet": "samples/p2/sheets_shuffled/S007.jpg"
+    },
+    "S010": {
+      "letter_to_candidate": {
+        "A": "D",
+        "B": "B",
+        "C": "C",
+        "D": "E",
+        "E": "A",
+        "F": "F"
+      },
+      "order": [
+        "D",
+        "B",
+        "C",
+        "E",
+        "A",
+        "F"
+      ],
+      "original_c_choice": "A",
+      "sheet": "samples/p2/sheets_shuffled/S010.jpg"
+    },
+    "S008": {
+      "letter_to_candidate": {
+        "A": "F",
+        "B": "B",
+        "C": "E",
+        "D": "C",
+        "E": "A",
+        "F": "D"
+      },
+      "order": [
+        "F",
+        "B",
+        "E",
+        "C",
+        "A",
+        "D"
+      ],
+      "original_c_choice": "C",
+      "sheet": "samples/p2/sheets_shuffled/S008.jpg"
+    },
+    "S009": {
+      "letter_to_candidate": {
+        "A": "E",
+        "B": "C",
+        "C": "F",
+        "D": "D",
+        "E": "A",
+        "F": "B"
+      },
+      "order": [
+        "E",
+        "C",
+        "F",
+        "D",
+        "A",
+        "B"
+      ],
+      "original_c_choice": "D",
+      "sheet": "samples/p2/sheets_shuffled/S009.jpg"
+    },
+    "S011": {
+      "letter_to_candidate": {
+        "A": "E",
+        "B": "B",
+        "C": "C",
+        "D": "A",
+        "E": "F",
+        "F": "D"
+      },
+      "order": [
+        "E",
+        "B",
+        "C",
+        "A",
+        "F",
+        "D"
+      ],
+      "original_c_choice": "E",
+      "sheet": "samples/p2/sheets_shuffled/S011.jpg"
+    },
+    "S015": {
+      "letter_to_candidate": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "F",
+        "E": "D",
+        "F": "E"
+      },
+      "order": [
+        "A",
+        "B",
+        "C",
+        "F",
+        "D",
+        "E"
+      ],
+      "original_c_choice": "D",
+      "sheet": "samples/p2/sheets_shuffled/S015.jpg"
+    },
+    "S016": {
+      "letter_to_candidate": {
+        "A": "C",
+        "B": "B",
+        "C": "E",
+        "D": "D",
+        "E": "F",
+        "F": "A"
+      },
+      "order": [
+        "C",
+        "B",
+        "E",
+        "D",
+        "F",
+        "A"
+      ],
+      "original_c_choice": "F",
+      "sheet": "samples/p2/sheets_shuffled/S016.jpg"
+    },
+    "S018": {
+      "letter_to_candidate": {
+        "A": "A",
+        "B": "D",
+        "C": "B",
+        "D": "F",
+        "E": "C",
+        "F": "E"
+      },
+      "order": [
+        "A",
+        "D",
+        "B",
+        "F",
+        "C",
+        "E"
+      ],
+      "original_c_choice": "C",
+      "sheet": "samples/p2/sheets_shuffled/S018.jpg"
+    },
+    "S019": {
+      "letter_to_candidate": {
+        "A": "F",
+        "B": "C",
+        "C": "E",
+        "D": "D",
+        "E": "A",
+        "F": "B"
+      },
+      "order": [
+        "F",
+        "C",
+        "E",
+        "D",
+        "A",
+        "B"
+      ],
+      "original_c_choice": "E",
+      "sheet": "samples/p2/sheets_shuffled/S019.jpg"
+    },
+    "S020": {
+      "letter_to_candidate": {
+        "A": "A",
+        "B": "B",
+        "C": "F",
+        "D": "C",
+        "E": "D",
+        "F": "E"
+      },
+      "order": [
+        "A",
+        "B",
+        "F",
+        "C",
+        "D",
+        "E"
+      ],
+      "original_c_choice": "C",
+      "sheet": "samples/p2/sheets_shuffled/S020.jpg"
+    }
+  }
+}

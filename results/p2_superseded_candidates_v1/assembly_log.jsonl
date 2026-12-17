@@ -1,0 +1,3 @@
+{"scene_id": "S001", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 99.32, "prompt_tokens": 739, "completion_tokens": 269, "ok": true, "error": ""}}
+{"scene_id": "S001", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 141.55, "prompt_tokens": 1385, "completion_tokens": 324, "ok": true, "error": ""}}
+{"scene_id": "S002", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 122.2, "prompt_tokens": 739, "completion_tokens": 296, "ok": true, "error": ""}}

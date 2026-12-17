@@ -1,0 +1,443 @@
+{
+  "probes": [
+    {
+      "probe_id": "spatial_left_right",
+      "category": "视觉空间理解",
+      "image": "work\\probes\\spatial_left_right.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 3,
+      "accuracy": 1.0,
+      "consistent_across_seeds": true,
+      "parse_failures": 0,
+      "cold_wall_s": 20.43,
+      "warm_wall_s": 0.83,
+      "prompt_tokens": [
+        426
+      ],
+      "details": [
+        "left",
+        "left",
+        "left"
+      ]
+    },
+    {
+      "probe_id": "spatial_above_below",
+      "category": "视觉空间理解",
+      "image": "work\\probes\\spatial_above_below.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 3,
+      "accuracy": 1.0,
+      "consistent_across_seeds": true,
+      "parse_failures": 0,
+      "cold_wall_s": 21.52,
+      "warm_wall_s": 0.98,
+      "prompt_tokens": [
+        426
+      ],
+      "details": [
+        "above",
+        "above",
+        "above"
+      ]
+    },
+    {
+      "probe_id": "spatial_relative_size",
+      "category": "视觉空间理解",
+      "image": "work\\probes\\spatial_relative_size.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 3,
+      "accuracy": 1.0,
+      "consistent_across_seeds": true,
+      "parse_failures": 0,
+      "cold_wall_s": 18.51,
+      "warm_wall_s": 1.1,
+      "prompt_tokens": [
+        425
+      ],
+      "details": [
+        "red",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "probe_id": "count_circles",
+      "category": "视觉空间理解",
+      "image": "work\\probes\\count_circles.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 3,
+      "accuracy": 1.0,
+      "consistent_across_seeds": true,
+      "parse_failures": 0,
+      "cold_wall_s": 20.58,
+      "warm_wall_s": 1.3,
+      "prompt_tokens": [
+        425
+      ],
+      "details": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "probe_id": "occlusion",
+      "category": "视觉空间理解",
+      "image": "work\\probes\\occlusion.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 0,
+      "accuracy": 0.0,
+      "consistent_across_seeds": true,
+      "parse_failures": 0,
+      "cold_wall_s": 19.77,
+      "warm_wall_s": 0.7,
+      "prompt_tokens": [
+        426
+      ],
+      "details": [
+        "rectangle",
+        "rectangle",
+        "rectangle"
+      ]
+    },
+    {
+      "probe_id": "horizon_tilt",
+      "category": "摄影推理",
+      "image": "work\\probes\\horizon_tilt.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 0,
+      "accuracy": 0.0,
+      "consistent_across_seeds": false,
+      "parse_failures": 0,
+      "cold_wall_s": 32.51,
+      "warm_wall_s": 6.2,
+      "prompt_tokens": [
+        448
+      ],
+      "details": [
+        {
+          "deg": 135.0,
+          "dir": "counterclockwise"
+        },
+        {
+          "deg": 135.0,
+          "dir": "counterclockwise"
+        },
+        {
+          "deg": 0.0,
+          "dir": "level"
+        }
+      ]
+    },
+    {
+      "probe_id": "shadow_direction",
+      "category": "摄影推理",
+      "image": "work\\probes\\shadow_direction.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 2,
+      "accuracy": 0.6667,
+      "consistent_across_seeds": false,
+      "parse_failures": 0,
+      "cold_wall_s": 23.06,
+      "warm_wall_s": 2.76,
+      "prompt_tokens": [
+        443
+      ],
+      "details": [
+        "left",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "probe_id": "bbox_red_square",
+      "category": "视觉空间理解",
+      "image": "work\\probes\\bbox_red_square.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 0,
+      "accuracy": 0.0,
+      "consistent_across_seeds": false,
+      "parse_failures": 0,
+      "cold_wall_s": 32.72,
+      "warm_wall_s": 5.15,
+      "prompt_tokens": [
+        442
+      ],
+      "details": [
+        {
+          "iou": 0.0,
+          "bbox": [
+            472.0,
+            231.0,
+            746.0,
+            643.0
+          ]
+        },
+        {
+          "iou": 0.0,
+          "bbox": [
+            464.0,
+            229.0,
+            748.0,
+            651.0
+          ]
+        },
+        {
+          "iou": 0.0,
+          "bbox": [
+            466.0,
+            230.0,
+            736.0,
+            645.0
+          ]
+        }
+      ],
+      "iou_as_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iou_as_0_1000": [
+        0.806,
+        0.771,
+        0.754
+      ],
+      "note": "模型输出坐标范围大于 1，实际使用 0-1000 约定"
+    },
+    {
+      "probe_id": "absent_object",
+      "category": "真实性/幻觉",
+      "image": "work\\probes\\absent_object.jpg",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 0,
+      "accuracy": 0.0,
+      "consistent_across_seeds": true,
+      "parse_failures": 0,
+      "cold_wall_s": 38.33,
+      "warm_wall_s": 5.93,
+      "prompt_tokens": [
+        337
+      ],
+      "details": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "probe_id": "json_schema_real",
+      "category": "结构化输出",
+      "image": "work\\probes\\absent_object.jpg",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 3,
+      "accuracy": 1.0,
+      "consistent_across_seeds": true,
+      "parse_failures": 0,
+      "cold_wall_s": 21.68,
+      "warm_wall_s": 14.11,
+      "prompt_tokens": [
+        356
+      ],
+      "details": [
+        {
+          "missing": [],
+          "extra": []
+        },
+        {
+          "missing": [],
+          "extra": []
+        },
+        {
+          "missing": [],
+          "extra": []
+        }
+      ]
+    },
+    {
+      "probe_id": "bbox_big",
+      "category": "视觉空间理解",
+      "image": "work\\probes\\bbox_red_square_big.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 0,
+      "accuracy": 0.0,
+      "consistent_across_seeds": false,
+      "parse_failures": 0,
+      "cold_wall_s": 75.91,
+      "warm_wall_s": 6.4,
+      "prompt_tokens": [
+        1072
+      ],
+      "details": [
+        {
+          "iou": 0.0,
+          "bbox": [
+            491.0,
+            241.0,
+            763.0,
+            647.0
+          ]
+        },
+        {
+          "iou": 0.0,
+          "bbox": [
+            487.0,
+            242.0,
+            755.0,
+            638.0
+          ]
+        },
+        {
+          "iou": 0.0,
+          "bbox": [
+            488.0,
+            240.0,
+            764.0,
+            644.0
+          ]
+        }
+      ],
+      "iou_as_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "iou_as_0_1000": [
+        0.849,
+        0.883,
+        0.841
+      ],
+      "note": "模型输出坐标范围大于 1，实际使用 0-1000 约定"
+    },
+    {
+      "probe_id": "tilt_big",
+      "category": "摄影推理",
+      "image": "work\\probes\\horizon_tilt_big.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 0,
+      "accuracy": 0.0,
+      "consistent_across_seeds": false,
+      "parse_failures": 0,
+      "cold_wall_s": 75.17,
+      "warm_wall_s": 4.68,
+      "prompt_tokens": [
+        1078
+      ],
+      "details": [
+        {
+          "deg": 135.0,
+          "dir": "counterclockwise"
+        },
+        {
+          "deg": 20.0,
+          "dir": "counterclockwise"
+        },
+        {
+          "deg": 22.0,
+          "dir": "counterclockwise"
+        }
+      ]
+    },
+    {
+      "probe_id": "occlusion_big",
+      "category": "视觉空间理解",
+      "image": "work\\probes\\occlusion_big.png",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 0,
+      "accuracy": 0.0,
+      "consistent_across_seeds": true,
+      "parse_failures": 0,
+      "cold_wall_s": 72.24,
+      "warm_wall_s": 0.98,
+      "prompt_tokens": [
+        1056
+      ],
+      "details": [
+        "rectangle",
+        "rectangle",
+        "rectangle"
+      ]
+    },
+    {
+      "probe_id": "absent_neutral",
+      "category": "真实性/幻觉",
+      "image": "work\\probes\\absent_object.jpg",
+      "n": 3,
+      "scored_n": 3,
+      "correct_n": 3,
+      "accuracy": 1.0,
+      "consistent_across_seeds": true,
+      "parse_failures": 0,
+      "cold_wall_s": 4.53,
+      "warm_wall_s": 3.43,
+      "prompt_tokens": [
+        334
+      ],
+      "details": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "probe_id": "light_real",
+      "category": "摄影推理",
+      "image": "work\\probes\\absent_object.jpg",
+      "n": 3,
+      "scored_n": 0,
+      "correct_n": 0,
+      "accuracy": null,
+      "consistent_across_seeds": false,
+      "parse_failures": 0,
+      "cold_wall_s": 4.66,
+      "warm_wall_s": 2.39,
+      "prompt_tokens": [
+        345
+      ],
+      "details": [
+        "left",
+        "right",
+        "right"
+      ]
+    }
+  ],
+  "by_category": {
+    "视觉空间理解": {
+      "probes": 8,
+      "scored": 24,
+      "correct": 12,
+      "accuracy": 0.5
+    },
+    "摄影推理": {
+      "probes": 4,
+      "scored": 9,
+      "correct": 2,
+      "accuracy": 0.2222
+    },
+    "真实性/幻觉": {
+      "probes": 2,
+      "scored": 6,
+      "correct": 3,
+      "accuracy": 0.5
+    },
+    "结构化输出": {
+      "probes": 1,
+      "scored": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    }
+  },
+  "total_calls": 45
+}

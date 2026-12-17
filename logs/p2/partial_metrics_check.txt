@@ -1,0 +1,188 @@
+{
+  "scenes_total": 81,
+  "scenes_with_all_arms": 5,
+  "human_eval_status": "HUMAN-EVAL-PENDING",
+  "choice_distribution": {
+    "A": {
+      "A": 2,
+      "D": 1,
+      "E": 2
+    },
+    "B": {
+      "F": 3,
+      "D": 1,
+      "A": 1
+    },
+    "B2": {
+      "B": 1,
+      "D": 1,
+      "E": 1,
+      "F": 1,
+      "A": 1
+    },
+    "C": {
+      "A": 5
+    },
+    "D": {
+      "A": 5
+    }
+  },
+  "full_frame_choice_rate": {
+    "A": 0.4,
+    "B": 0.2,
+    "B2": 0.2,
+    "C": 1.0,
+    "D": 1.0
+  },
+  "pairwise_agreement": {
+    "A-B": 0.0,
+    "A-B2": 0.0,
+    "A-C": 0.4,
+    "A-D": 0.4,
+    "B-B2": 0.4,
+    "B-C": 0.2,
+    "B-D": 0.2,
+    "B2-C": 0.2,
+    "B2-D": 0.2,
+    "C-D": 1.0
+  },
+  "chosen_candidate_integrity": {
+    "A": {
+      "mean_subject_retained": 0.673,
+      "subject_cut_rate": 0.6,
+      "mean_scale": 0.812,
+      "n_with_subject": 5
+    },
+    "B": {
+      "mean_subject_retained": 0.9154,
+      "subject_cut_rate": 0.2,
+      "mean_scale": 0.784,
+      "n_with_subject": 5
+    },
+    "B2": {
+      "mean_subject_retained": 0.8427,
+      "subject_cut_rate": 0.2,
+      "mean_scale": 0.792,
+      "n_with_subject": 5
+    },
+    "C": {
+      "mean_subject_retained": 0.9154,
+      "subject_cut_rate": 0.2,
+      "mean_scale": 1.0,
+      "n_with_subject": 5
+    },
+    "D": {
+      "mean_subject_retained": 0.9154,
+      "subject_cut_rate": 0.2,
+      "mean_scale": 1.0,
+      "n_with_subject": 5
+    }
+  },
+  "model_output_quality": {
+    "C": {
+      "calls": 6,
+      "json_parse_rate": 1.0,
+      "valid_selection_rate": 1.0,
+      "field_fill_rate": {
+        "intent": 1.0,
+        "why": 1.0,
+        "style": 1.0,
+        "subject_relation": 1.0,
+        "primary_subject": 1.0,
+        "subject_box": 1.0,
+        "light_direction": 1.0,
+        "light_time": 1.0,
+        "person_position": 0.6667,
+        "person_pose": 0.6667,
+        "actions": 1.0,
+        "focal_length_mm": 0.1667,
+        "unknowns": 1.0,
+        "confidence": 1.0,
+        "own_box": 0.0
+      },
+      "mean_wall_s": 102.5633,
+      "max_wall_s": 129.87,
+      "mean_prompt_tokens": 739.0,
+      "mean_completion_tokens": 267.6667
+    },
+    "D": {
+      "calls": 5,
+      "json_parse_rate": 1.0,
+      "valid_selection_rate": 1.0,
+      "field_fill_rate": {
+        "intent": 1.0,
+        "why": 1.0,
+        "style": 1.0,
+        "subject_relation": 1.0,
+        "primary_subject": 1.0,
+        "subject_box": 1.0,
+        "light_direction": 1.0,
+        "light_time": 1.0,
+        "person_position": 0.8,
+        "person_pose": 0.8,
+        "actions": 1.0,
+        "focal_length_mm": 0.0,
+        "unknowns": 1.0,
+        "confidence": 1.0,
+        "own_box": 0.0
+      },
+      "mean_wall_s": 129.774,
+      "max_wall_s": 204.7,
+      "mean_prompt_tokens": 1386.4,
+      "mean_completion_tokens": 329.2
+    }
+  },
+  "person_claim_checks": {
+    "C": {
+      "evaluated": 6,
+      "claims_person": 3,
+      "claims_person_without_detection": 0
+    },
+    "D": {
+      "evaluated": 5,
+      "claims_person": 3,
+      "claims_person_without_detection": 0
+    }
+  },
+  "plan_stats": {
+    "A": {
+      "n": 6,
+      "mean_unknowns": 7.0,
+      "mean_confidence": 0.0,
+      "free_box_rate": 0.0
+    },
+    "B": {
+      "n": 6,
+      "mean_unknowns": 7.0,
+      "mean_confidence": 0.0,
+      "free_box_rate": 0.0
+    },
+    "B2": {
+      "n": 6,
+      "mean_unknowns": 7.0,
+      "mean_confidence": 0.0,
+      "free_box_rate": 0.0
+    },
+    "C": {
+      "n": 6,
+      "mean_unknowns": 3.5,
+      "mean_confidence": 0.965,
+      "free_box_rate": 0.0
+    },
+    "D": {
+      "n": 5,
+      "mean_unknowns": 3.4,
+      "mean_confidence": 0.88,
+      "free_box_rate": 0.0
+    }
+  },
+  "assembly_note_counts": {
+    "模型未给出主体名称": 18,
+    "模型声明有人物但未给出站位与姿态": 21,
+    "模型未给出摄影意图": 18,
+    "rule_source=rules": 6,
+    "rule_source=feasible-random": 5,
+    "rule_source=feasible-empty-random": 1,
+    "所有候选均切断主体，约束无可行解，退化为随机": 1
+  }
+}

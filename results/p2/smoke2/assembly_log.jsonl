@@ -1,0 +1,4 @@
+{"scene_id": "S001", "arm": "C", "selected": "F", "notes": [], "timing": {"wall_s": 162.23, "prompt_tokens": 739, "completion_tokens": 311, "ok": true, "error": ""}}
+{"scene_id": "S001", "arm": "D", "selected": "F", "notes": [], "timing": {"wall_s": 122.41, "prompt_tokens": 2425, "completion_tokens": 412, "ok": true, "error": ""}}
+{"scene_id": "S002", "arm": "C", "selected": "A", "notes": ["模型声明有人物但未给出站位与姿态"], "timing": {"wall_s": 60.12, "prompt_tokens": 739, "completion_tokens": 245, "ok": true, "error": ""}}
+{"scene_id": "S002", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 79.46, "prompt_tokens": 2425, "completion_tokens": 372, "ok": true, "error": ""}}

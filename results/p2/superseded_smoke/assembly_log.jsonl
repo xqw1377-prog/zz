@@ -1,0 +1,8 @@
+{"scene_id": "S001", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}}
+{"scene_id": "S001", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}}
+{"scene_id": "S001", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 93.06, "prompt_tokens": 1009, "completion_tokens": 314, "ok": true, "error": ""}}
+{"scene_id": "S001", "arm": "D", "selected": "C", "notes": [], "timing": {"wall_s": 96.58, "prompt_tokens": 2306, "completion_tokens": 349, "ok": true, "error": ""}}
+{"scene_id": "S002", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}}
+{"scene_id": "S002", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}}
+{"scene_id": "S002", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 86.97, "prompt_tokens": 1009, "completion_tokens": 270, "ok": true, "error": ""}}
+{"scene_id": "S002", "arm": "D", "selected": "A", "notes": ["模型声明有人物但未给出站位与姿态"], "timing": {"wall_s": 102.74, "prompt_tokens": 2306, "completion_tokens": 365, "ok": true, "error": ""}}

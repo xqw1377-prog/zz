@@ -1,0 +1,212 @@
+{
+  "scenes_total": 81,
+  "scenes_with_all_arms": 60,
+  "human_eval_status": "HUMAN-EVAL-PENDING",
+  "inference_log": {
+    "records_total": 506,
+    "unique_calls": 120,
+    "duplicate_attempts": 386,
+    "failed_records": 385,
+    "failed_unique_calls": 0
+  },
+  "choice_distribution": {
+    "A": {
+      "A": 9,
+      "D": 9,
+      "E": 11,
+      "F": 13,
+      "B": 9,
+      "C": 9
+    },
+    "B": {
+      "F": 26,
+      "D": 12,
+      "A": 19,
+      "B": 2,
+      "C": 1
+    },
+    "B2": {
+      "B": 5,
+      "D": 10,
+      "E": 5,
+      "F": 18,
+      "A": 15,
+      "C": 7
+    },
+    "C": {
+      "A": 30,
+      "C": 8,
+      "D": 3,
+      "E": 13,
+      "F": 2,
+      "B": 4
+    },
+    "D": {
+      "A": 39,
+      "F": 4,
+      "D": 2,
+      "E": 9,
+      "C": 4,
+      "B": 2
+    }
+  },
+  "full_frame_choice_rate": {
+    "A": 0.15,
+    "B": 0.3167,
+    "B2": 0.25,
+    "C": 0.5,
+    "D": 0.65
+  },
+  "pairwise_agreement": {
+    "A-B": 0.2,
+    "A-B2": 0.1167,
+    "A-C": 0.1333,
+    "A-D": 0.1333,
+    "B-B2": 0.2333,
+    "B-C": 0.1833,
+    "B-D": 0.2333,
+    "B2-C": 0.2333,
+    "B2-D": 0.2333,
+    "C-D": 0.8
+  },
+  "chosen_candidate_integrity": {
+    "A": {
+      "mean_subject_retained": 0.867,
+      "subject_cut_rate": 0.3167,
+      "mean_scale": 0.7843,
+      "n_with_subject": 60
+    },
+    "B": {
+      "mean_subject_retained": 0.9705,
+      "subject_cut_rate": 0.05,
+      "mean_scale": 0.825,
+      "n_with_subject": 60
+    },
+    "B2": {
+      "mean_subject_retained": 0.9644,
+      "subject_cut_rate": 0.05,
+      "mean_scale": 0.8123,
+      "n_with_subject": 60
+    },
+    "C": {
+      "mean_subject_retained": 0.921,
+      "subject_cut_rate": 0.2,
+      "mean_scale": 0.8627,
+      "n_with_subject": 60
+    },
+    "D": {
+      "mean_subject_retained": 0.9385,
+      "subject_cut_rate": 0.15,
+      "mean_scale": 0.899,
+      "n_with_subject": 60
+    }
+  },
+  "model_output_quality": {
+    "C": {
+      "calls": 60,
+      "json_parse_rate": 1.0,
+      "valid_selection_rate": 1.0,
+      "field_fill_rate": {
+        "intent": 1.0,
+        "why": 1.0,
+        "style": 1.0,
+        "subject_relation": 1.0,
+        "primary_subject": 1.0,
+        "subject_box": 1.0,
+        "light_direction": 1.0,
+        "light_time": 1.0,
+        "person_position": 0.3333,
+        "person_pose": 0.3333,
+        "actions": 1.0,
+        "focal_length_mm": 0.2,
+        "unknowns": 1.0,
+        "confidence": 1.0,
+        "own_box": 0.0
+      },
+      "mean_wall_s": 171.2443,
+      "max_wall_s": 360.69,
+      "mean_prompt_tokens": 739.0,
+      "mean_completion_tokens": 268.8
+    },
+    "D": {
+      "calls": 60,
+      "json_parse_rate": 1.0,
+      "valid_selection_rate": 1.0,
+      "field_fill_rate": {
+        "intent": 1.0,
+        "why": 1.0,
+        "style": 1.0,
+        "subject_relation": 1.0,
+        "primary_subject": 1.0,
+        "subject_box": 1.0,
+        "light_direction": 1.0,
+        "light_time": 1.0,
+        "person_position": 0.3667,
+        "person_pose": 0.3667,
+        "actions": 1.0,
+        "focal_length_mm": 0.05,
+        "unknowns": 1.0,
+        "confidence": 1.0,
+        "own_box": 0.0
+      },
+      "mean_wall_s": 216.0072,
+      "max_wall_s": 877.7,
+      "mean_prompt_tokens": 1388.7333,
+      "mean_completion_tokens": 322.4667
+    }
+  },
+  "person_claim_checks": {
+    "C": {
+      "evaluated": 60,
+      "claims_person": 14,
+      "claims_person_without_detection": 0
+    },
+    "D": {
+      "evaluated": 60,
+      "claims_person": 20,
+      "claims_person_without_detection": 1
+    }
+  },
+  "plan_stats": {
+    "A": {
+      "n": 60,
+      "mean_unknowns": 6.0,
+      "mean_confidence": 0.0,
+      "free_box_rate": 0.0
+    },
+    "B": {
+      "n": 60,
+      "mean_unknowns": 6.0,
+      "mean_confidence": 0.0,
+      "free_box_rate": 0.0
+    },
+    "B2": {
+      "n": 60,
+      "mean_unknowns": 6.0,
+      "mean_confidence": 0.0,
+      "free_box_rate": 0.0
+    },
+    "C": {
+      "n": 60,
+      "mean_unknowns": 3.4833,
+      "mean_confidence": 0.9608,
+      "free_box_rate": 0.0
+    },
+    "D": {
+      "n": 60,
+      "mean_unknowns": 3.25,
+      "mean_confidence": 0.9025,
+      "free_box_rate": 0.0
+    }
+  },
+  "assembly_note_counts_model": {},
+  "assembly_note_counts_baseline": {
+    "模型未给出主体名称": 180,
+    "模型声明有人物但未给出站位与姿态": 180,
+    "模型未给出摄影意图": 180,
+    "rule_source=rules": 60,
+    "rule_source=feasible-random": 57,
+    "rule_source=feasible-empty-random": 3,
+    "所有候选均切断主体，约束无可行解，退化为随机": 3
+  }
+}

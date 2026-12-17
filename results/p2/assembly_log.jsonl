@@ -1,0 +1,300 @@
+{"scene_id": "S001", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S001", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S001", "arm": "B2", "selected": "B", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S001", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 102.54, "prompt_tokens": 739, "completion_tokens": 259, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S001", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 80.57, "prompt_tokens": 1385, "completion_tokens": 314, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S002", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S002", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S002", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S002", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 109.67, "prompt_tokens": 739, "completion_tokens": 262, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S002", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 204.7, "prompt_tokens": 1385, "completion_tokens": 342, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S003", "arm": "A", "selected": "D", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S003", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S003", "arm": "B2", "selected": "E", "notes": ["rule_source=feasible-empty-random", "所有候选均切断主体，约束无可行解，退化为随机", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S003", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 129.87, "prompt_tokens": 739, "completion_tokens": 281, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S003", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 138.81, "prompt_tokens": 1385, "completion_tokens": 307, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S004", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S004", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S004", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S004", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 75.67, "prompt_tokens": 739, "completion_tokens": 252, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S004", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 100.75, "prompt_tokens": 1385, "completion_tokens": 323, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S005", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S005", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S005", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S005", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 87.35, "prompt_tokens": 739, "completion_tokens": 269, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S005", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 124.04, "prompt_tokens": 1392, "completion_tokens": 360, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S006", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S006", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S006", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S006", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 110.28, "prompt_tokens": 739, "completion_tokens": 283, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S006", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 108.33, "prompt_tokens": 1385, "completion_tokens": 366, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S007", "arm": "A", "selected": "D", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S007", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S007", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S007", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 88.4, "prompt_tokens": 739, "completion_tokens": 258, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S007", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 117.67, "prompt_tokens": 1385, "completion_tokens": 327, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S008", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S008", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S008", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S008", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 66.31, "prompt_tokens": 739, "completion_tokens": 289, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S008", "arm": "D", "selected": "F", "notes": [], "timing": {"wall_s": 49.2, "prompt_tokens": 1385, "completion_tokens": 338, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S009", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S009", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S009", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S009", "arm": "C", "selected": "D", "notes": [], "timing": {"wall_s": 92.6, "prompt_tokens": 739, "completion_tokens": 255, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S009", "arm": "D", "selected": "D", "notes": [], "timing": {"wall_s": 60.13, "prompt_tokens": 1392, "completion_tokens": 294, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S010", "arm": "A", "selected": "D", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S010", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S010", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S010", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 52.64, "prompt_tokens": 739, "completion_tokens": 281, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S010", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 88.32, "prompt_tokens": 1385, "completion_tokens": 370, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S011", "arm": "A", "selected": "B", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S011", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S011", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S011", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 53.95, "prompt_tokens": 739, "completion_tokens": 284, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S011", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 85.11, "prompt_tokens": 1392, "completion_tokens": 309, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S012", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S012", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S012", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S012", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 149.53, "prompt_tokens": 739, "completion_tokens": 282, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S012", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 55.93, "prompt_tokens": 1385, "completion_tokens": 326, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S013", "arm": "A", "selected": "D", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S013", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S013", "arm": "B2", "selected": "E", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S013", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 45.76, "prompt_tokens": 739, "completion_tokens": 250, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S013", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 57.16, "prompt_tokens": 1392, "completion_tokens": 292, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S014", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S014", "arm": "B", "selected": "B", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S014", "arm": "B2", "selected": "C", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S014", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 47.72, "prompt_tokens": 739, "completion_tokens": 270, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S014", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 52.11, "prompt_tokens": 1385, "completion_tokens": 307, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S015", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S015", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S015", "arm": "B2", "selected": "B", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S015", "arm": "C", "selected": "D", "notes": [], "timing": {"wall_s": 52.45, "prompt_tokens": 739, "completion_tokens": 258, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S015", "arm": "D", "selected": "D", "notes": [], "timing": {"wall_s": 42.11, "prompt_tokens": 1392, "completion_tokens": 296, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S016", "arm": "A", "selected": "C", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S016", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S016", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S016", "arm": "C", "selected": "F", "notes": [], "timing": {"wall_s": 58.33, "prompt_tokens": 739, "completion_tokens": 295, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S016", "arm": "D", "selected": "F", "notes": [], "timing": {"wall_s": 112.75, "prompt_tokens": 1385, "completion_tokens": 304, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S017", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S017", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S017", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S017", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 99.79, "prompt_tokens": 739, "completion_tokens": 251, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S017", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 287.97, "prompt_tokens": 1392, "completion_tokens": 277, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S018", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S018", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S018", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S018", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 284.8, "prompt_tokens": 739, "completion_tokens": 324, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S018", "arm": "D", "selected": "C", "notes": [], "timing": {"wall_s": 110.73, "prompt_tokens": 1385, "completion_tokens": 323, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S019", "arm": "A", "selected": "D", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S019", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S019", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S019", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 70.72, "prompt_tokens": 739, "completion_tokens": 273, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S019", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 209.33, "prompt_tokens": 1392, "completion_tokens": 291, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S020", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S020", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S020", "arm": "B2", "selected": "C", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S020", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 180.16, "prompt_tokens": 739, "completion_tokens": 296, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S020", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 877.7, "prompt_tokens": 1385, "completion_tokens": 355, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S021", "arm": "A", "selected": "B", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S021", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S021", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S021", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 134.48, "prompt_tokens": 739, "completion_tokens": 246, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S021", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 129.66, "prompt_tokens": 1392, "completion_tokens": 310, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S022", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S022", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S022", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S022", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 244.86, "prompt_tokens": 739, "completion_tokens": 276, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S022", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 98.41, "prompt_tokens": 1385, "completion_tokens": 316, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S023", "arm": "A", "selected": "C", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S023", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S023", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S023", "arm": "C", "selected": "B", "notes": [], "timing": {"wall_s": 84.47, "prompt_tokens": 739, "completion_tokens": 292, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S023", "arm": "D", "selected": "B", "notes": [], "timing": {"wall_s": 90.56, "prompt_tokens": 1392, "completion_tokens": 359, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S024", "arm": "A", "selected": "B", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S024", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S024", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S024", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 77.85, "prompt_tokens": 739, "completion_tokens": 284, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S024", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 120.82, "prompt_tokens": 1385, "completion_tokens": 375, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S025", "arm": "A", "selected": "D", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S025", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S025", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S025", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 89.62, "prompt_tokens": 739, "completion_tokens": 252, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S025", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 309.19, "prompt_tokens": 1392, "completion_tokens": 323, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S026", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S026", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S026", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S026", "arm": "C", "selected": "F", "notes": [], "timing": {"wall_s": 205.45, "prompt_tokens": 739, "completion_tokens": 269, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S026", "arm": "D", "selected": "F", "notes": [], "timing": {"wall_s": 159.0, "prompt_tokens": 1385, "completion_tokens": 265, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S027", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S027", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S027", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S027", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 124.9, "prompt_tokens": 739, "completion_tokens": 228, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S027", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 231.66, "prompt_tokens": 1392, "completion_tokens": 315, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S028", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S028", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S028", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-empty-random", "所有候选均切断主体，约束无可行解，退化为随机", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S028", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 235.62, "prompt_tokens": 739, "completion_tokens": 301, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S028", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 363.86, "prompt_tokens": 1385, "completion_tokens": 387, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S029", "arm": "A", "selected": "C", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S029", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S029", "arm": "B2", "selected": "B", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S029", "arm": "C", "selected": "B", "notes": [], "timing": {"wall_s": 152.1, "prompt_tokens": 739, "completion_tokens": 273, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S029", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 285.45, "prompt_tokens": 1385, "completion_tokens": 331, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S030", "arm": "A", "selected": "D", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S030", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S030", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S030", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 178.4, "prompt_tokens": 739, "completion_tokens": 294, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S030", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 171.6, "prompt_tokens": 1385, "completion_tokens": 307, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S031", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S031", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S031", "arm": "B2", "selected": "C", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S031", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 207.65, "prompt_tokens": 739, "completion_tokens": 265, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S031", "arm": "D", "selected": "C", "notes": [], "timing": {"wall_s": 177.64, "prompt_tokens": 1385, "completion_tokens": 290, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S032", "arm": "A", "selected": "C", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S032", "arm": "B", "selected": "B", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S032", "arm": "B2", "selected": "C", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S032", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 179.96, "prompt_tokens": 739, "completion_tokens": 262, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S032", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 235.06, "prompt_tokens": 1392, "completion_tokens": 355, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S033", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S033", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S033", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S033", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 132.52, "prompt_tokens": 739, "completion_tokens": 246, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S033", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 203.62, "prompt_tokens": 1385, "completion_tokens": 321, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S034", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S034", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S034", "arm": "B2", "selected": "C", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S034", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 200.78, "prompt_tokens": 739, "completion_tokens": 270, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S034", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 324.94, "prompt_tokens": 1385, "completion_tokens": 301, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S035", "arm": "A", "selected": "C", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S035", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S035", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-empty-random", "所有候选均切断主体，约束无可行解，退化为随机", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S035", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 267.89, "prompt_tokens": 739, "completion_tokens": 296, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S035", "arm": "D", "selected": "F", "notes": [], "timing": {"wall_s": 177.29, "prompt_tokens": 1385, "completion_tokens": 301, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S036", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S036", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S036", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S036", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 203.77, "prompt_tokens": 739, "completion_tokens": 271, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S036", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 261.83, "prompt_tokens": 1392, "completion_tokens": 339, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S037", "arm": "A", "selected": "B", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S037", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S037", "arm": "B2", "selected": "C", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S037", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 156.5, "prompt_tokens": 739, "completion_tokens": 290, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S037", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 343.44, "prompt_tokens": 1392, "completion_tokens": 376, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S038", "arm": "A", "selected": "D", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S038", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S038", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S038", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 208.47, "prompt_tokens": 739, "completion_tokens": 243, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S038", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 290.05, "prompt_tokens": 1392, "completion_tokens": 349, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S039", "arm": "A", "selected": "C", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S039", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S039", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S039", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 228.49, "prompt_tokens": 739, "completion_tokens": 259, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S039", "arm": "D", "selected": "C", "notes": [], "timing": {"wall_s": 198.93, "prompt_tokens": 1385, "completion_tokens": 301, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S040", "arm": "A", "selected": "C", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S040", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S040", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S040", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 269.99, "prompt_tokens": 739, "completion_tokens": 248, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S040", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 192.4, "prompt_tokens": 1385, "completion_tokens": 306, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S041", "arm": "A", "selected": "D", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S041", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S041", "arm": "B2", "selected": "C", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S041", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 180.77, "prompt_tokens": 739, "completion_tokens": 254, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S041", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 270.27, "prompt_tokens": 1392, "completion_tokens": 324, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S042", "arm": "A", "selected": "B", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S042", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S042", "arm": "B2", "selected": "E", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S042", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 175.7, "prompt_tokens": 739, "completion_tokens": 253, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S042", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 244.39, "prompt_tokens": 1392, "completion_tokens": 312, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S043", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S043", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S043", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S043", "arm": "C", "selected": "D", "notes": [], "timing": {"wall_s": 203.02, "prompt_tokens": 739, "completion_tokens": 275, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S043", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 219.49, "prompt_tokens": 1385, "completion_tokens": 288, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S044", "arm": "A", "selected": "C", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S044", "arm": "B", "selected": "C", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S044", "arm": "B2", "selected": "E", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S044", "arm": "C", "selected": "B", "notes": [], "timing": {"wall_s": 237.68, "prompt_tokens": 739, "completion_tokens": 291, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S044", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 239.41, "prompt_tokens": 1385, "completion_tokens": 308, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S045", "arm": "A", "selected": "B", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S045", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S045", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S045", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 288.6, "prompt_tokens": 739, "completion_tokens": 250, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S045", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 277.44, "prompt_tokens": 1385, "completion_tokens": 308, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S046", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S046", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S046", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S046", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 169.56, "prompt_tokens": 739, "completion_tokens": 257, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S046", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 204.77, "prompt_tokens": 1392, "completion_tokens": 332, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S047", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S047", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S047", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S047", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 276.62, "prompt_tokens": 739, "completion_tokens": 284, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S047", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 391.77, "prompt_tokens": 1392, "completion_tokens": 326, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S048", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S048", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S048", "arm": "B2", "selected": "B", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S048", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 334.18, "prompt_tokens": 739, "completion_tokens": 267, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S048", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 253.38, "prompt_tokens": 1392, "completion_tokens": 295, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S049", "arm": "A", "selected": "B", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S049", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S049", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S049", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 206.63, "prompt_tokens": 739, "completion_tokens": 255, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S049", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 256.11, "prompt_tokens": 1392, "completion_tokens": 316, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S050", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S050", "arm": "B", "selected": "A", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S050", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S050", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 336.44, "prompt_tokens": 739, "completion_tokens": 255, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S050", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 338.12, "prompt_tokens": 1392, "completion_tokens": 332, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S051", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S051", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S051", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S051", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 255.64, "prompt_tokens": 739, "completion_tokens": 269, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S051", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 290.86, "prompt_tokens": 1392, "completion_tokens": 364, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S052", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S052", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S052", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S052", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 215.38, "prompt_tokens": 739, "completion_tokens": 290, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S052", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 335.15, "prompt_tokens": 1392, "completion_tokens": 324, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S053", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S053", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S053", "arm": "B2", "selected": "F", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S053", "arm": "C", "selected": "C", "notes": [], "timing": {"wall_s": 256.01, "prompt_tokens": 739, "completion_tokens": 273, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S053", "arm": "D", "selected": "C", "notes": [], "timing": {"wall_s": 278.0, "prompt_tokens": 1392, "completion_tokens": 352, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S054", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S054", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S054", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S054", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 177.19, "prompt_tokens": 739, "completion_tokens": 272, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S054", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 401.45, "prompt_tokens": 1392, "completion_tokens": 340, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S055", "arm": "A", "selected": "F", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S055", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S055", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S055", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 247.25, "prompt_tokens": 739, "completion_tokens": 257, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S055", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 225.33, "prompt_tokens": 1392, "completion_tokens": 278, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S056", "arm": "A", "selected": "C", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S056", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S056", "arm": "B2", "selected": "E", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S056", "arm": "C", "selected": "E", "notes": [], "timing": {"wall_s": 360.69, "prompt_tokens": 739, "completion_tokens": 271, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S056", "arm": "D", "selected": "E", "notes": [], "timing": {"wall_s": 310.55, "prompt_tokens": 1392, "completion_tokens": 307, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S057", "arm": "A", "selected": "A", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S057", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S057", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S057", "arm": "C", "selected": "B", "notes": [], "timing": {"wall_s": 227.18, "prompt_tokens": 739, "completion_tokens": 263, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S057", "arm": "D", "selected": "B", "notes": [], "timing": {"wall_s": 244.48, "prompt_tokens": 1392, "completion_tokens": 319, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S058", "arm": "A", "selected": "B", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S058", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S058", "arm": "B2", "selected": "A", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S058", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 185.04, "prompt_tokens": 739, "completion_tokens": 253, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S058", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 317.4, "prompt_tokens": 1392, "completion_tokens": 348, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S059", "arm": "A", "selected": "B", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S059", "arm": "B", "selected": "D", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S059", "arm": "B2", "selected": "D", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S059", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 132.87, "prompt_tokens": 739, "completion_tokens": 233, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S059", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 234.3, "prompt_tokens": 1392, "completion_tokens": 330, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S060", "arm": "A", "selected": "E", "notes": ["模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S060", "arm": "B", "selected": "F", "notes": ["rule_source=rules", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S060", "arm": "B2", "selected": "B", "notes": ["rule_source=feasible-random", "模型未给出主体名称", "模型声明有人物但未给出站位与姿态", "模型未给出摄影意图"], "timing": {}, "reassembled": true}
+{"scene_id": "S060", "arm": "C", "selected": "A", "notes": [], "timing": {"wall_s": 265.9, "prompt_tokens": 739, "completion_tokens": 269, "ok": true, "error": ""}, "reassembled": true}
+{"scene_id": "S060", "arm": "D", "selected": "A", "notes": [], "timing": {"wall_s": 298.93, "prompt_tokens": 1392, "completion_tokens": 297, "ok": true, "error": ""}, "reassembled": true}
