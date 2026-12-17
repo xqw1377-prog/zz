@@ -1,7 +1,7 @@
 {
-  "status": "PENDING",
-  "approved_by": null,
-  "approved_at": null,
+  "status": "APPROVED",
+  "approved_by": "Star",
+  "approved_at": "2026-12-17T21:47:38+08:00",
   "hard_limit_cny": 30,
   "formal_calls": 72,
   "max_requests": 80,
@@ -15,5 +15,13 @@
   "reserve_extra_budget_allowed": false,
   "reserve_extra_budget_cny": 0,
   "reserve_extra_budget_approved_by": null,
-  "note": "ZZ-P2-004R1 建议额度，等待 Star 明确批准。status 必须由 Star 改为 APPROVED 并填写 approved_by / approved_at 后，预算控制器才会放行；执行器不得修改本文件。"
+  "note": "ZZ-P2-004R1 建议额度，等待 Star 明确批准。status 必须由 Star 改为 APPROVED 并填写 approved_by / approved_at 后，预算控制器才会放行；执行器不得修改本文件。",
+  "record_provenance": {
+    "written_by": "MiniMax",
+    "written_under": "Star 工单 ZZ-P2-004R1 第二节第一步：批准后由 MiniMax 写入真实授权记录",
+    "approval_source": "本会话问卷回复「批准30元实验预算」",
+    "approved_at_source": "问卷提交时间戳 1797515258243 换算为本地时间，未提前填写",
+    "approver_identity_note": "approved_by 沿用本项目既有称谓 Star；若实际批准人署名不同，请由批准人本人更正本字段。",
+    "runtime_rule_unchanged": "运行期执行器仍不得修改本文件；预留预算仍为禁止状态。"
+  }
 }

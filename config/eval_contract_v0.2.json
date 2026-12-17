@@ -33,6 +33,12 @@
       "change": "停止条件的额度口径对齐 ZZ-P2-004R1：预算硬上限 30 元、单模型正式调用 72 次、全部远程请求上限 80 次、并发 1、仅 gemini-3.1-pro-preview。删除 V0.1 中「三个模型合计 216 次」「总请求 240 次」「第一批上限 300 元、剩余 200 元不得自动启用」等旧口径。",
       "rationale": "V0.1 冻结于 R1 工单之前，仍保留 300 元 / 216 次 / 240 次的旧额度，与 config/budget_authorization.json 冲突。执行时预算控制器（30/72/80）更严格、会先停止，因此当前不存在超支风险，但文档口径必须一致以免审查时误判。",
       "impact": "仅收紧停止条件；不改变题目、指标、评分方法与五项门槛。"
+    },
+    {
+      "id": "C5",
+      "change": "冻结对象清单再增加 src/gemini_http.py 与 src/run_eval_v2_real.py。",
+      "rationale": "Star 新增启动纪律：首次真实请求必须作为联调检查点。实现该纪律需要真实 HTTP 实现与检查点入口；两处均以新增文件实现，不修改任何已冻结文件，C1-C4 已登记的哈希全部不变。",
+      "impact": "仅增加校验对象。两个新文件负责：urllib 真实 POST（密钥脱敏、无自动重试）、1 次 probe 联调检查点（核对 modelVersion 与 finishReason）、检查点未通过时拒绝正式实验。"
     }
   ],
   "tool_hashes_sha256": {
@@ -40,14 +46,16 @@
     "src/run_eval_adapter.py": "3094906692B361E2928E7A49C82F74C2BCCB46E9DC94D7C6A0FBF8E99BB97A29",
     "src/run_eval_v2.py": "3FF56430FA41A47E382BF97D3AE4845CBEC215A83DEB64E81A26D0459D113FC4",
     "src/budget_guard.py": "D83B7F830A115978ED6F05C9A92119E0BA442BEC1FF1BB4A5496C792EB44220C",
-    "src/remote_executor.py": "181E6661D9009B713D64AE1DBE5BF6D412905F97F8B7964FEEECF46641F72B59"
+    "src/remote_executor.py": "181E6661D9009B713D64AE1DBE5BF6D412905F97F8B7964FEEECF46641F72B59",
+    "src/gemini_http.py": "DFD41A0EE711AC68AB608F44552B40C38EDE7ABC1C240FC208B0A71469EF810B",
+    "src/run_eval_v2_real.py": "8E43984E770E944CDFF5BAD05462A7FDB75548FF0BF736073EEDFD43310F85A5"
   },
   "review": {
     "reviewed_on": "2026-12-17",
     "reviewer": "Star",
-    "approved": ["C1", "C3", "C4"],
+    "approved": ["C1", "C3", "C4", "C5"],
     "pending": ["C2"],
-    "decision": "C1、C3、C4 批准；C2 单独再议，未批准。",
+    "decision": "C1、C3、C4 于 2026-12-17 批准；C5 于 2026-12-17T21:47:38+08:00 随「授权新增两个文件，不改冻结文件」一并批准；C2 单独再议，未批准。",
     "interim_control_for_C2": "C2 未批准期间，src/eval_gate.py 不修改，模拟运行不得参与门槛判定。任何结果提交前必须人工核对 run_meta.simulated 必须为 false，并在报告中写明。"
   },
   "note": "V0.1 仍是当前生效合同（题目、指标、评分方法、五项门槛均以 V0.1 为准）。经 Star 2026-12-17 审查：C1、C3、C4 已批准并可执行，C2 未批准。"

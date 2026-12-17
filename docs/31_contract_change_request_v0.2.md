@@ -8,10 +8,11 @@
 | C2 模拟运行一律 INVALID | **未批准，单独再议** |
 | C3 冻结对象增加三个新文件哈希 | **批准** |
 | C4 停止条件对齐 R1 额度 | **批准** |
+| C5 冻结对象再增加 `src/gemini_http.py`、`src/run_eval_v2_real.py` | **批准**（2026-12-17T21:47:38+08:00） |
 
 **当前生效规则**：题目、指标、评分方法与五项门槛以 V0.1（`config/eval_contract_frozen.json`）为准；
 执行路径按 C1 使用 `src/run_eval_v2.py`；停止条件按 C4 使用 30 元 / 72 次正式调用 / 80 次总请求 / 并发 1 / 仅 `gemini-3.1-pro-preview`；
-冻结校验对象按 C3 增加 `src/run_eval_v2.py`、`src/budget_guard.py`、`src/remote_executor.py`。
+冻结校验对象按 C3 增加 `src/run_eval_v2.py`、`src/budget_guard.py`、`src/remote_executor.py`，按 C5 再增加 `src/gemini_http.py`、`src/run_eval_v2_real.py`。
 
 **C2 未批准期间的临时控制**：不修改 `src/eval_gate.py`。模拟运行不得参与门槛判定；
 任何结果提交前必须人工核对 `run_meta.simulated` 为 `false`，并在报告中写明。
