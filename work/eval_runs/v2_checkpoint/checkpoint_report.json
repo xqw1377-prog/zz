@@ -1,0 +1,121 @@
+{
+  "generated_by": "src/run_eval_v2_real.py",
+  "kind": "checkpoint",
+  "attempt": 1,
+  "model_requested": "gemini-3.1-pro-preview",
+  "model_version_returned": null,
+  "finish_reason": null,
+  "request_id": "checkpoint-a1-20261218-152741",
+  "item_id": "M00",
+  "variant": 0,
+  "prompt": "你将看到一张图片和若干选项。请只输出一个 JSON 对象：\n{\"choice\": \"选项原文\", \"confidence\": 0 到 1 的小数}\n不要输出任何其他文字。\n\n问题：六个候选取景中，哪一个完整保留了画面主体？请只回答编号。\n选项：A、B、C、D、E、F",
+  "options": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "raw_text": "",
+  "parsed": {
+    "choice": "",
+    "confidence": 0.0,
+    "raw": "",
+    "parse": "unparsed",
+    "parse_error": "empty"
+  },
+  "usage": {},
+  "usage_metadata_raw": null,
+  "http_status": null,
+  "cost_cny": 0.024821,
+  "settled": "unknown",
+  "latency_sec": 1.129,
+  "started_at": "2026-12-18T15:27:41",
+  "finished_at": "2026-12-18T15:27:42",
+  "checks": [
+    {
+      "name": "请求成功发出并返回",
+      "ok": false,
+      "detail": "TransportError('HTTP 429：{\\n  \"error\": {\\n    \"code\": 429,\\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* ')"
+    },
+    {
+      "name": "按实际 usage 结算",
+      "ok": false,
+      "detail": "unknown"
+    },
+    {
+      "name": "usage 含输入与输出 token",
+      "ok": false,
+      "detail": "{}"
+    },
+    {
+      "name": "服务端返回模型标识",
+      "ok": false,
+      "detail": "None"
+    },
+    {
+      "name": "服务端模型与请求模型一致",
+      "ok": false,
+      "detail": "None"
+    },
+    {
+      "name": "响应含 finishReason",
+      "ok": false,
+      "detail": "None"
+    },
+    {
+      "name": "finishReason 为正常结束",
+      "ok": false,
+      "detail": "None"
+    },
+    {
+      "name": "返回文本非空",
+      "ok": false,
+      "detail": "0"
+    },
+    {
+      "name": "输出可解析为合法选项",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "结算费用为正且在硬上限内",
+      "ok": true,
+      "detail": "0.024821"
+    },
+    {
+      "name": "预留已结算无遗留",
+      "ok": true,
+      "detail": "0"
+    }
+  ],
+  "passed": false,
+  "guard_status": {
+    "authorized": true,
+    "authorization_status": "APPROVED",
+    "approved_by": "Star",
+    "reserve_enabled": false,
+    "hard_limit_cny": 30.0,
+    "effective_limit_cny": 30.0,
+    "max_formal_calls": 72,
+    "max_total_requests": 80,
+    "max_concurrency": 1,
+    "models_allowed": [
+      "gemini-3.1-pro-preview"
+    ],
+    "total_requests": 1,
+    "formal_calls": 0,
+    "n_outstanding": 0,
+    "spent_cny": 0.024821,
+    "reserved_cny": 0,
+    "committed_cny": 0.024821,
+    "remaining_cny": 29.975179,
+    "per_model_formal": {},
+    "per_model_cost_cny": {
+      "gemini-3.1-pro-preview": 0.024821
+    }
+  },
+  "simulated": false,
+  "note": "联调检查点：1 次 probe，计入 80 次总请求上限，不计入 72 次正式调用。"
+}
