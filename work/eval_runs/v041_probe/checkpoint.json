@@ -1,0 +1,60 @@
+{
+  "checkpoint": "ZZ-P2-005R 真实联调检查点",
+  "status": "FAILED",
+  "generated_by": "src/run_eval_v041.py --probe",
+  "created_at": "2026-12-18T20:59:24",
+  "model": "gemini-3.1-pro-preview",
+  "kind": "probe",
+  "request_id": "probe-v041-20261218-205919",
+  "simulated": false,
+  "selftest_fixture": false,
+  "adapter_info": {
+    "adapter": "gemini-generateContent",
+    "model": "gemini-3.1-pro-preview",
+    "remote": true
+  },
+  "contract_path": "config/eval_contract_v0.4.1_approved.json",
+  "contract_name": "ZZ-P2-004 任务 B 评测合同 V0.4.1（已批准）",
+  "contract_status": "APPROVED",
+  "contract_fingerprint": "FF513D172DBF1EEF8D8F44D5E88C14D2659AA45FBED4DD1BEC55B47BBF24B2BA",
+  "truth_table": "config/semantic_truth_table_v0.4.json",
+  "truth_fingerprint": "7953407B887478AC3B6DC5F11773EC08A42119609287716A854C9F760B5C1C0E",
+  "ledger": "C:\\Users\\xqw13\\zhenzhen\\work\\budget\\ledger.jsonl",
+  "evidence": {
+    "ok": false,
+    "settled": "unknown",
+    "cost_cny": 0.025008,
+    "usage": null,
+    "latency_sec": 3.854,
+    "text_sha256": "",
+    "text_preview": ""
+  },
+  "error": "Disconnected('网络错误：[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)')",
+  "error_diagnostics": null,
+  "guard_status": {
+    "authorized": true,
+    "authorization_status": "APPROVED",
+    "approved_by": "Star",
+    "reserve_enabled": false,
+    "hard_limit_cny": 30.0,
+    "effective_limit_cny": 30.0,
+    "max_formal_calls": 72,
+    "max_total_requests": 80,
+    "max_concurrency": 1,
+    "models_allowed": [
+      "gemini-3.1-pro-preview"
+    ],
+    "total_requests": 2,
+    "formal_calls": 0,
+    "n_outstanding": 0,
+    "spent_cny": 0.049829,
+    "reserved_cny": 0,
+    "committed_cny": 0.049829,
+    "remaining_cny": 29.950171,
+    "per_model_formal": {},
+    "per_model_cost_cny": {
+      "gemini-3.1-pro-preview": 0.049829
+    }
+  },
+  "note": "探针按 kind=probe 计入账本，不占用 72 次正式额度；单次调用，不自动重试。"
+}
