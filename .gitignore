@@ -12,3 +12,5 @@ work/eval_runs/v03/stubs/
 work/eval_runs/v04/stubs/
 work/eval_runs/v04/baselines/
 work/eval_runs/v04/property/
+# 全新检出验证用的临时克隆（不属于交付物）
+work/verify_fresh_checkout*/
