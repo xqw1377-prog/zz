@@ -184,11 +184,13 @@ class RemoteExecutor:
         except (TransportTimeout, Disconnected) as exc:
             settled = self.guard.settle_unknown(request_id, "%s: %s" % (type(exc).__name__, exc))
             return {"ok": False, "request_id": request_id, "error": repr(exc),
+                    "error_diagnostics": getattr(exc, "diagnostics", None),
                     "settled": "unknown", "cost_cny": settled["cost_cny"],
                     "latency_sec": round(time.time() - t0, 3), "text": "", "usage": None}
         except TransportError as exc:
             settled = self.guard.settle_unknown(request_id, "TransportError: %s" % exc)
             return {"ok": False, "request_id": request_id, "error": repr(exc),
+                    "error_diagnostics": getattr(exc, "diagnostics", None),
                     "settled": "unknown", "cost_cny": settled["cost_cny"],
                     "latency_sec": round(time.time() - t0, 3), "text": "", "usage": None}
         latency = round(time.time() - t0, 3)

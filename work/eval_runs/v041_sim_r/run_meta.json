@@ -1,0 +1,52 @@
+{
+  "generated_by": "src/run_eval_v041.py",
+  "contract": "ZZ-P2-004 任务 B 评测合同 V0.4.1（已批准）",
+  "contract_status": "APPROVED",
+  "contract_fingerprint": "FF513D172DBF1EEF8D8F44D5E88C14D2659AA45FBED4DD1BEC55B47BBF24B2BA",
+  "item_seed": 20261218,
+  "variants": 3,
+  "n_items": 24,
+  "n_calls": 72,
+  "n_parse_fail": 0,
+  "model": "gemini-3.1-pro-preview",
+  "run_id": "v041-20261218-184959",
+  "simulated": true,
+  "dry_run": false,
+  "adapter_info": {
+    "adapter": "simulated-transport",
+    "model": "gemini-3.1-pro-preview",
+    "remote": false
+  },
+  "checkpoint": null,
+  "stopped_reason": null,
+  "started_at": "2026-12-18T18:49:59",
+  "finished_at": "2026-12-18T18:50:00",
+  "guard_status": {
+    "authorized": true,
+    "authorization_status": "APPROVED",
+    "approved_by": "offline-simulation-fixture",
+    "reserve_enabled": false,
+    "hard_limit_cny": 30.0,
+    "effective_limit_cny": 30.0,
+    "max_formal_calls": 72,
+    "max_total_requests": 72,
+    "max_concurrency": 1,
+    "models_allowed": [
+      "gemini-3.1-pro-preview"
+    ],
+    "total_requests": 72,
+    "formal_calls": 72,
+    "n_outstanding": 0,
+    "spent_cny": 0.9504,
+    "reserved_cny": 0,
+    "committed_cny": 0.9504,
+    "remaining_cny": 29.0496,
+    "per_model_formal": {
+      "gemini-3.1-pro-preview": 72
+    },
+    "per_model_cost_cny": {
+      "gemini-3.1-pro-preview": 0.9504
+    }
+  },
+  "note": "模拟运行不是任何模型的实验结果；判定器按 C2 拒绝模拟产物。"
+}

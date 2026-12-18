@@ -1,0 +1,20 @@
+{
+  "note": "离线模拟指标，仅用于验证执行链路与解码链路，不得作为任何模型的实验结果，也不得用于正式实验判定",
+  "metrics": {
+    "n_calls": 72,
+    "n_answered": 72,
+    "n_decode_failed": 0,
+    "decode_status_counts": {
+      "ok": 72
+    },
+    "scoring_basis": "frozen-truth-table",
+    "parse_success_rate": 1.0,
+    "content_accuracy": 0.3472,
+    "content_consistency": 0.0417,
+    "n_items_with_multiple_variants": 24,
+    "unknown_handling_rate": 0.3611,
+    "n_unknown_items": 36,
+    "mean_confidence": 0.5,
+    "overconfidence_gap": 0.1528
+  }
+}

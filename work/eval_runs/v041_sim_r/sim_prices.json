@@ -1,0 +1,18 @@
+{
+  "note": "离线模拟专用合成价格表，非真实报价；仅用于验证执行链路",
+  "fx": {
+    "usd_to_cny": 7.0,
+    "source_url": "https://example.invalid/fx",
+    "verified_on": "2026-12-18"
+  },
+  "models": {
+    "gemini-3.1-pro-preview": {
+      "currency": "CNY",
+      "input_per_1k_tokens": 0.01,
+      "output_per_1k_tokens": 0.03,
+      "image_per_image": 0.0,
+      "source_url": "https://example.invalid/pricing",
+      "verified_on": "2026-12-18"
+    }
+  }
+}
