@@ -1,0 +1,14 @@
+{
+  "status": "APPROVED",
+  "approved_by": "offline-simulation-fixture",
+  "approved_at": "2026-12-18",
+  "hard_limit_cny": 30.0,
+  "formal_calls": 72,
+  "max_requests": 72,
+  "max_concurrency": 1,
+  "models_allowed": [
+    "gemini-3.1-pro-preview"
+  ],
+  "reserve_extra_budget_allowed": false,
+  "note": "离线模拟夹具；与 config/budget_authorization.json 无关，绝不触碰真实账本 work/budget/ledger.jsonl"
+}

@@ -1,0 +1,27 @@
+{
+  "run_dir": "C:\\Users\\xqw13\\zhenzhen\\work\\eval_runs\\v041_sim",
+  "contract": "ZZ-P2-004 任务 B 评测合同 V0.4.1（已批准）",
+  "contract_status": "APPROVED",
+  "selftest_fixture": false,
+  "checks": [],
+  "verdict": "INVALID",
+  "reasons": [
+    "run_meta.simulated 必须显式为 false（当前 True）：模拟运行不得参与判定",
+    "适配器 simulated-transport 属于模拟/离线来源，不得参与判定",
+    "adapter_info.remote 必须显式为 true（当前 False）"
+  ],
+  "frozen_truth": {
+    "path": "config/semantic_truth_table_v0.4.json",
+    "n_items": 24,
+    "problems": []
+  },
+  "evidence": {
+    "ledger": "work\\eval_runs\\v041_sim\\ledger.jsonl",
+    "n_results": 72,
+    "problems": [
+      "run_meta.simulated 必须显式为 false（当前 True）：模拟运行不得参与判定",
+      "适配器 simulated-transport 属于模拟/离线来源，不得参与判定",
+      "adapter_info.remote 必须显式为 true（当前 False）"
+    ]
+  }
+}
