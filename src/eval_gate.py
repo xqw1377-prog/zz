@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTRACT = ROOT / "config" / "eval_contract_frozen.json"
 DEFAULT_LEDGER = ROOT / "work" / "budget" / "ledger.jsonl"
 
-UNKNOWN_KINDS = ("unknown_neutral", "unknown_false_premise")
+# 未知信息题型：V0.3 的两类 + V0.4 的三态题型（presence / premise）
+UNKNOWN_KINDS = ("unknown_neutral", "unknown_false_premise", "presence", "premise")
 FAKE_ADAPTER_MARKERS = ("simulated", "stub", "mock", "fake", "offline", "dry")
 
 
@@ -100,19 +101,64 @@ def selftest_contract(base: dict | None = None) -> dict:
     return c
 
 
-def compute_metrics(results: list) -> dict:
-    """按稳定语义身份计算指标（V0.3）。
+def load_truth_table(path) -> dict:
+    """读取冻结语义真值表，返回 {item_id: expected_semantic_id}。"""
+    data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+    return {r["item_id"]: r.get("expected_semantic_id") for r in data["rows"]}
+
+
+def check_against_frozen_truth(results: list, truth: dict,
+                               expected_variants: int | None = None) -> list:
+    """用冻结真值表复核结果，不得仅依赖结果自带的 correct_semantic_id。
+
+    同时检测：未知题目身份、重复题目变体、缺失变体、自带真值与冻结真值不一致。
+    """
+    problems = []
+    seen = set()
+    for i, r in enumerate(results, 1):
+        iid = r.get("item_id")
+        var = r.get("variant")
+        if iid not in truth:
+            problems.append("第 %d 条结果的题目身份 %r 不在冻结真值表中" % (i, iid))
+            continue
+        if (iid, var) in seen:
+            problems.append("重复的题目变体：%s v%s" % (iid, var))
+        seen.add((iid, var))
+        if truth[iid] is None:
+            problems.append("冻结真值表中 %s 没有唯一期望答案，无法判定" % iid)
+        elif r.get("correct_semantic_id") != truth[iid]:
+            problems.append("%s v%s 自带的 correct_semantic_id=%r 与冻结真值 %r 不一致"
+                            % (iid, var, r.get("correct_semantic_id"), truth[iid]))
+    if expected_variants is not None:
+        missing = ["%s v%d" % (iid, v)
+                   for iid in truth for v in range(expected_variants)
+                   if (iid, v) not in seen]
+        if missing:
+            problems.append("缺失题目变体 %d 个：%s"
+                            % (len(missing), ", ".join(missing[:10])))
+    return problems
+
+
+def compute_metrics(results: list, truth: dict | None = None) -> dict:
+    """按稳定语义身份计算指标（V0.3 / V0.4）。
 
     评分、未知信息处理与跨排列一致性一律比较 semantic_id，
     不再比较显示位置或内容下标。
+
+    truth 给定时，期望答案取自冻结真值表，而不是结果自带的字段。
     """
     n = len(results)
     answered = [r for r in results if r.get("decode_status") == "ok"]
     n_answered = len(answered)
     parse_success = (n_answered / n) if n else 0.0
 
+    def expected(r):
+        if truth is not None:
+            return truth.get(r.get("item_id"))
+        return r.get("correct_semantic_id")
+
     def is_ok(r) -> bool:
-        return r.get("choice_semantic_id") == r.get("correct_semantic_id")
+        return r.get("choice_semantic_id") == expected(r)
 
     acc = (sum(1 for r in answered if is_ok(r)) / n_answered) if n_answered else 0.0
     unknown = [r for r in results if r.get("kind") in UNKNOWN_KINDS]
@@ -136,7 +182,7 @@ def compute_metrics(results: list) -> dict:
         "n_answered": n_answered,
         "n_decode_failed": n - n_answered,
         "decode_status_counts": counts,
-        "scoring_basis": "semantic_id",
+        "scoring_basis": "frozen-truth-table" if truth is not None else "semantic_id",
         "parse_success_rate": round(parse_success, 4),
         "content_accuracy": round(acc, 4),
         "content_consistency": round(consistency, 4),
@@ -273,11 +319,23 @@ def judge(run_dir: Path, contract: dict, allow_partial: bool = False,
         return out
 
     q = contract["questions"]
-    for key in ("item_seed", "n_scene", "variants"):
-        if meta.get(key) != q.get(key):
+    for key in ("item_seed", "n_scene", "variants", "n_items"):
+        if key in q and meta.get(key) != q.get(key):
             out["verdict"] = "INVALID"
             out["reasons"].append("题目参数与冻结合同不一致：%s（运行 %s，合同 %s）" % (
                 key, meta.get(key), q.get(key)))
+            return out
+
+    truth = None
+    tt = contract.get("truth_table")
+    if tt:
+        truth = load_truth_table(ROOT / tt)
+        truth_problems = check_against_frozen_truth(results, truth, q.get("variants"))
+        out["frozen_truth"] = {"path": tt, "n_items": len(truth),
+                               "problems": truth_problems}
+        if truth_problems:
+            out["verdict"] = "INVALID"
+            out["reasons"].extend(truth_problems)
             return out
 
     evidence_problems = check_real_evidence(meta, results, ledger_path)
@@ -288,7 +346,7 @@ def judge(run_dir: Path, contract: dict, allow_partial: bool = False,
         out["reasons"].extend(evidence_problems)
         return out
 
-    m = compute_metrics(results)
+    m = compute_metrics(results, truth)
     out["metrics"] = m
     out["adapter"] = meta.get("adapter_info") or {}
 
@@ -396,6 +454,7 @@ def _write_synthetic_run(run_dir: Path, n_calls: int = 72, flip: int = 0,
         for r in results:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     meta = {"item_seed": item_seed, "n_scene": n_scene, "variants": variants,
+            "n_items": n_scene * len(kinds),
             "n_calls": (n_calls_override if n_calls_override is not None else len(results)),
             "dry_run": dry_run, "simulated": simulated, "model": model,
             "adapter_info": {"adapter": adapter, "model": model, "remote": remote},
@@ -422,14 +481,20 @@ def selftest() -> int:
 
     v01 = load_contract()
     v03_path = ROOT / "config" / "eval_contract_v0.3.json"
-    if v03_path.exists():
-        probs = check_freeze(load_contract(v03_path))
-        check("V0.3 登记哈希与当前文件一致", probs == [], str(probs))
+    v04_path = ROOT / "config" / "eval_contract_v0.4.json"
+    if v04_path.exists():
+        probs = check_freeze(load_contract(v04_path))
+        check("V0.4 登记哈希与当前文件一致", probs == [], str(probs))
+        check("V0.4 未获批准前判定器拒绝",
+              check_contract_status(load_contract(v04_path)) != [], "REVIEW-PENDING")
     else:
-        check("V0.3 合同已登记", False, "缺少 config/eval_contract_v0.3.json")
-    check("V0.1 冻结哈希已因 V0.3 修复失效（预期）", check_freeze(v01) != [],
+        check("V0.4 合同已登记", False, "缺少 config/eval_contract_v0.4.json")
+    check("V0.1 冻结哈希已因 V0.3/V0.4 修复失效（预期）", check_freeze(v01) != [],
           "V0.1 登记的 eval_kit.py 已变更")
     if v03_path.exists():
+        check("V0.3 登记哈希已因 V0.4 修复失效（预期）",
+              check_freeze(load_contract(v03_path)) != [],
+              "V0.3 登记的 eval_semantics.py / eval_gate.py 已变更")
         check("V0.3 未获批准前判定器拒绝",
               check_contract_status(load_contract(v03_path)) != [], "REVIEW-PENDING")
 

@@ -25,13 +25,23 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 # 单图题：选项文本 → 稳定语义身份（与显示顺序无关）
+#
+# V0.4（ZZ-P2-004R3）新增三态题型：
+#   presence：PRESENT / ABSENT / UNKNOWN 三种真实世界状态
+#   premise ：前提成立 / 前提不成立 / 无法确认
+# V0.3 的 unknown_neutral / unknown_false_premise 条目保留，
+# 以便 V0.3 的历史测试与证据仍可复现。
 SEMANTIC_BY_TEXT = {
     "single": {"是": "cut", "否": "not_cut"},
+    "presence": {"有": "present", "没有": "absent", "无法判断": "unknown"},
+    "premise": {"成立": "premise_true", "不成立": "premise_false",
+                "无法判断": "premise_unknown"},
     "unknown_neutral": {"有": "has_car", "没有": "no_car"},
     "unknown_false_premise": {"有位置": "has_position", "图中没有": "no_position"},
 }
 
-SINGLE_TILE_KINDS = ("single", "unknown_neutral", "unknown_false_premise")
+SINGLE_TILE_KINDS = ("single", "presence", "premise",
+                      "unknown_neutral", "unknown_false_premise")
 
 
 @dataclass(frozen=True)

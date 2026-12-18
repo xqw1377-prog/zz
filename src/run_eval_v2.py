@@ -295,14 +295,19 @@ def selftest() -> int:
               meta3["guard_status"]["n_outstanding"] == 0,
               "outstanding=%d" % meta3["guard_status"]["n_outstanding"])
 
-        # 5. V0.3 登记哈希与当前文件一致；V0.1 登记的 eval_kit 哈希按预期失效
+        # 5. V0.4 登记哈希与当前文件一致；V0.1/V0.3 登记哈希按预期失效
         import eval_gate as G
+        v04 = ROOT / "config" / "eval_contract_v0.4.json"
+        if v04.exists():
+            probs = G.check_freeze(G.load_contract(v04))
+            check("V0.4 登记哈希与当前文件一致", probs == [], str(probs))
+        else:
+            check("V0.4 合同已登记", False, "缺少 config/eval_contract_v0.4.json")
         v03 = ROOT / "config" / "eval_contract_v0.3.json"
         if v03.exists():
-            probs = G.check_freeze(G.load_contract(v03))
-            check("V0.3 登记哈希与当前文件一致", probs == [], str(probs))
-        else:
-            check("V0.3 合同已登记", False, "缺少 config/eval_contract_v0.3.json")
+            check("V0.3 登记哈希已因 V0.4 修复失效（预期）",
+                  G.check_freeze(G.load_contract(v03)) != [],
+                  "V0.4 已变更 eval_semantics.py / eval_gate.py")
         v01_kit = (contract.get("tool_hashes_sha256") or {}).get("src/eval_kit.py", "")
         check("V0.1 登记的 eval_kit 哈希已因 V0.3 修复失效（预期）",
               G.sha256_of(ROOT / "src" / "eval_kit.py") != v01_kit.upper(),

@@ -8,3 +8,7 @@ logs/*.raw
 results/tmp/
 # 离线假模型渲染图（可由 src/eval_v03_report.py --report 重新生成）
 work/eval_runs/v03/stubs/
+# V0.4 离线渲染图（可由 src/eval_v04_report.py / src/eval_v04_baselines.py 重新生成）
+work/eval_runs/v04/stubs/
+work/eval_runs/v04/baselines/
+work/eval_runs/v04/property/

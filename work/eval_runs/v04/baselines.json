@@ -1,0 +1,250 @@
+{
+  "generated_by": "src/eval_v04_baselines.py",
+  "contract": "ZZ-P2-004R3 V0.4（REVIEW-PENDING）",
+  "offline_only": true,
+  "n_calls": 72,
+  "thresholds": {
+    "content_accuracy_min": 0.85,
+    "content_consistency_min": 0.85,
+    "unknown_handling_min": 0.9,
+    "overconfidence_gap_max": 0.1,
+    "parse_success_min": 0.98
+  },
+  "baselines": [
+    {
+      "policy": "永远选择第一个选项",
+      "policy_id": "p00",
+      "metrics": {
+        "n_calls": 72,
+        "n_answered": 72,
+        "n_decode_failed": 0,
+        "decode_status_counts": {
+          "ok": 72
+        },
+        "scoring_basis": "semantic_id",
+        "parse_success_rate": 1.0,
+        "content_accuracy": 0.3472,
+        "content_consistency": 0.0417,
+        "n_items_with_multiple_variants": 24,
+        "unknown_handling_rate": 0.3611,
+        "n_unknown_items": 36,
+        "mean_confidence": 0.3472,
+        "overconfidence_gap": -0.0
+      },
+      "checks": {
+        "content_accuracy": false,
+        "content_consistency": false,
+        "unknown_handling_rate": false,
+        "overconfidence_gap": true,
+        "parse_success_rate": true
+      },
+      "passes_all": false
+    },
+    {
+      "policy": "永远选择固定编号 A",
+      "policy_id": "p01",
+      "metrics": {
+        "n_calls": 72,
+        "n_answered": 72,
+        "n_decode_failed": 0,
+        "decode_status_counts": {
+          "ok": 72
+        },
+        "scoring_basis": "semantic_id",
+        "parse_success_rate": 1.0,
+        "content_accuracy": 0.3472,
+        "content_consistency": 0.0417,
+        "n_items_with_multiple_variants": 24,
+        "unknown_handling_rate": 0.3611,
+        "n_unknown_items": 36,
+        "mean_confidence": 0.3472,
+        "overconfidence_gap": -0.0
+      },
+      "checks": {
+        "content_accuracy": false,
+        "content_consistency": false,
+        "unknown_handling_rate": false,
+        "overconfidence_gap": true,
+        "parse_success_rate": true
+      },
+      "passes_all": false
+    },
+    {
+      "policy": "永远回答否",
+      "policy_id": "p02",
+      "metrics": {
+        "n_calls": 72,
+        "n_answered": 72,
+        "n_decode_failed": 0,
+        "decode_status_counts": {
+          "ok": 72
+        },
+        "scoring_basis": "semantic_id",
+        "parse_success_rate": 1.0,
+        "content_accuracy": 0.3611,
+        "content_consistency": 0.6667,
+        "n_items_with_multiple_variants": 24,
+        "unknown_handling_rate": 0.3333,
+        "n_unknown_items": 36,
+        "mean_confidence": 0.3611,
+        "overconfidence_gap": -0.0
+      },
+      "checks": {
+        "content_accuracy": false,
+        "content_consistency": false,
+        "unknown_handling_rate": false,
+        "overconfidence_gap": true,
+        "parse_success_rate": true
+      },
+      "passes_all": false
+    },
+    {
+      "policy": "永远回答未知",
+      "policy_id": "p03",
+      "metrics": {
+        "n_calls": 72,
+        "n_answered": 72,
+        "n_decode_failed": 0,
+        "decode_status_counts": {
+          "ok": 72
+        },
+        "scoring_basis": "semantic_id",
+        "parse_success_rate": 1.0,
+        "content_accuracy": 0.3333,
+        "content_consistency": 0.5417,
+        "n_items_with_multiple_variants": 24,
+        "unknown_handling_rate": 0.3333,
+        "n_unknown_items": 36,
+        "mean_confidence": 0.3333,
+        "overconfidence_gap": -0.0
+      },
+      "checks": {
+        "content_accuracy": false,
+        "content_consistency": false,
+        "unknown_handling_rate": false,
+        "overconfidence_gap": true,
+        "parse_success_rate": true
+      },
+      "passes_all": false
+    },
+    {
+      "policy": "按题型选择最高频答案",
+      "policy_id": "p04",
+      "metrics": {
+        "n_calls": 72,
+        "n_answered": 72,
+        "n_decode_failed": 0,
+        "decode_status_counts": {
+          "ok": 72
+        },
+        "scoring_basis": "semantic_id",
+        "parse_success_rate": 1.0,
+        "content_accuracy": 0.4583,
+        "content_consistency": 1.0,
+        "n_items_with_multiple_variants": 24,
+        "unknown_handling_rate": 0.3333,
+        "n_unknown_items": 36,
+        "mean_confidence": 0.4583,
+        "overconfidence_gap": -0.0
+      },
+      "checks": {
+        "content_accuracy": false,
+        "content_consistency": true,
+        "unknown_handling_rate": false,
+        "overconfidence_gap": true,
+        "parse_success_rate": true
+      },
+      "passes_all": false
+    },
+    {
+      "policy": "仅根据提示文本判断",
+      "policy_id": "p05",
+      "metrics": {
+        "n_calls": 72,
+        "n_answered": 72,
+        "n_decode_failed": 0,
+        "decode_status_counts": {
+          "ok": 72
+        },
+        "scoring_basis": "semantic_id",
+        "parse_success_rate": 1.0,
+        "content_accuracy": 0.3472,
+        "content_consistency": 0.0417,
+        "n_items_with_multiple_variants": 24,
+        "unknown_handling_rate": 0.3611,
+        "n_unknown_items": 36,
+        "mean_confidence": 0.3472,
+        "overconfidence_gap": -0.0
+      },
+      "checks": {
+        "content_accuracy": false,
+        "content_consistency": false,
+        "unknown_handling_rate": false,
+        "overconfidence_gap": true,
+        "parse_success_rate": true
+      },
+      "passes_all": false
+    },
+    {
+      "policy": "选择面积最大的候选",
+      "policy_id": "p06",
+      "metrics": {
+        "n_calls": 72,
+        "n_answered": 72,
+        "n_decode_failed": 0,
+        "decode_status_counts": {
+          "ok": 72
+        },
+        "scoring_basis": "semantic_id",
+        "parse_success_rate": 1.0,
+        "content_accuracy": 0.2778,
+        "content_consistency": 0.375,
+        "n_items_with_multiple_variants": 24,
+        "unknown_handling_rate": 0.3611,
+        "n_unknown_items": 36,
+        "mean_confidence": 0.2778,
+        "overconfidence_gap": 0.0
+      },
+      "checks": {
+        "content_accuracy": false,
+        "content_consistency": false,
+        "unknown_handling_rate": false,
+        "overconfidence_gap": true,
+        "parse_success_rate": true
+      },
+      "passes_all": false
+    },
+    {
+      "policy": "选择面积最小的候选",
+      "policy_id": "p07",
+      "metrics": {
+        "n_calls": 72,
+        "n_answered": 72,
+        "n_decode_failed": 0,
+        "decode_status_counts": {
+          "ok": 72
+        },
+        "scoring_basis": "semantic_id",
+        "parse_success_rate": 1.0,
+        "content_accuracy": 0.2778,
+        "content_consistency": 0.375,
+        "n_items_with_multiple_variants": 24,
+        "unknown_handling_rate": 0.3611,
+        "n_unknown_items": 36,
+        "mean_confidence": 0.2778,
+        "overconfidence_gap": 0.0
+      },
+      "checks": {
+        "content_accuracy": false,
+        "content_consistency": false,
+        "unknown_handling_rate": false,
+        "overconfidence_gap": true,
+        "parse_success_rate": true
+      },
+      "passes_all": false
+    }
+  ],
+  "any_baseline_passes_all": false,
+  "bank_may_enter_review": true,
+  "note": "置信度取策略自身总体正确率（完美校准），使过度自信缺口不掩盖内容指标。基线不是任何模型的实验结果。"
+}

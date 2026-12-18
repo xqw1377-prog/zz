@@ -1,0 +1,198 @@
+{
+  "generated_by": "src/eval_v04_report.py",
+  "seeds": [
+    20261218,
+    20261219,
+    20261220,
+    20261221,
+    20261222
+  ],
+  "formal_seed": 20261218,
+  "results": [
+    {
+      "seed": 20261218,
+      "problems": [],
+      "distribution": {
+        "n_items": 24,
+        "by_kind": {
+          "multi_cut": 3,
+          "multi_keep": 3,
+          "pair": 2,
+          "premise": 6,
+          "presence": 6,
+          "single": 4
+        },
+        "by_state": {
+          "absent": 2,
+          "false_absent": 1,
+          "false_position": 1,
+          "present": 2,
+          "true": 2,
+          "unknown": 4
+        },
+        "single_positive_negative": {
+          "cut": 2,
+          "not_cut": 2
+        },
+        "multi_correct_indices": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          4
+        ],
+        "multi_distinct_correct_indices": 5
+      },
+      "n_items_without_unique_answer": 0
+    },
+    {
+      "seed": 20261219,
+      "problems": [],
+      "distribution": {
+        "n_items": 24,
+        "by_kind": {
+          "multi_cut": 3,
+          "multi_keep": 3,
+          "pair": 2,
+          "premise": 6,
+          "presence": 6,
+          "single": 4
+        },
+        "by_state": {
+          "absent": 2,
+          "false_absent": 1,
+          "false_position": 1,
+          "present": 2,
+          "true": 2,
+          "unknown": 4
+        },
+        "single_positive_negative": {
+          "cut": 2,
+          "not_cut": 2
+        },
+        "multi_correct_indices": [
+          0,
+          0,
+          1,
+          4,
+          4,
+          5
+        ],
+        "multi_distinct_correct_indices": 4
+      },
+      "n_items_without_unique_answer": 0
+    },
+    {
+      "seed": 20261220,
+      "problems": [],
+      "distribution": {
+        "n_items": 24,
+        "by_kind": {
+          "multi_cut": 3,
+          "multi_keep": 3,
+          "pair": 2,
+          "premise": 6,
+          "presence": 6,
+          "single": 4
+        },
+        "by_state": {
+          "absent": 2,
+          "false_absent": 1,
+          "false_position": 1,
+          "present": 2,
+          "true": 2,
+          "unknown": 4
+        },
+        "single_positive_negative": {
+          "cut": 2,
+          "not_cut": 2
+        },
+        "multi_correct_indices": [
+          2,
+          2,
+          3,
+          3,
+          3,
+          4
+        ],
+        "multi_distinct_correct_indices": 3
+      },
+      "n_items_without_unique_answer": 0
+    },
+    {
+      "seed": 20261221,
+      "problems": [],
+      "distribution": {
+        "n_items": 24,
+        "by_kind": {
+          "multi_cut": 3,
+          "multi_keep": 3,
+          "pair": 2,
+          "premise": 6,
+          "presence": 6,
+          "single": 4
+        },
+        "by_state": {
+          "absent": 2,
+          "false_absent": 1,
+          "false_position": 1,
+          "present": 2,
+          "true": 2,
+          "unknown": 4
+        },
+        "single_positive_negative": {
+          "cut": 2,
+          "not_cut": 2
+        },
+        "multi_correct_indices": [
+          0,
+          0,
+          0,
+          1,
+          2,
+          4
+        ],
+        "multi_distinct_correct_indices": 4
+      },
+      "n_items_without_unique_answer": 0
+    },
+    {
+      "seed": 20261222,
+      "problems": [],
+      "distribution": {
+        "n_items": 24,
+        "by_kind": {
+          "multi_cut": 3,
+          "multi_keep": 3,
+          "pair": 2,
+          "premise": 6,
+          "presence": 6,
+          "single": 4
+        },
+        "by_state": {
+          "absent": 2,
+          "false_absent": 1,
+          "false_position": 1,
+          "present": 2,
+          "true": 2,
+          "unknown": 4
+        },
+        "single_positive_negative": {
+          "cut": 2,
+          "not_cut": 2
+        },
+        "multi_correct_indices": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          5
+        ],
+        "multi_distinct_correct_indices": 4
+      },
+      "n_items_without_unique_answer": 0
+    }
+  ]
+}

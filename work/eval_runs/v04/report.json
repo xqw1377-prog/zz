@@ -1,0 +1,1184 @@
+{
+  "generated_by": "src/eval_v04_report.py",
+  "contract": "ZZ-P2-004R3 V0.4（REVIEW-PENDING）",
+  "offline_only": true,
+  "item_seed": 20261218,
+  "n_items": 24,
+  "n_variants": 72,
+  "distribution": {
+    "n_items": 24,
+    "by_kind": {
+      "multi_cut": 3,
+      "multi_keep": 3,
+      "pair": 2,
+      "premise": 6,
+      "presence": 6,
+      "single": 4
+    },
+    "by_state": {
+      "absent": 2,
+      "false_absent": 1,
+      "false_position": 1,
+      "present": 2,
+      "true": 2,
+      "unknown": 4
+    },
+    "single_positive_negative": {
+      "cut": 2,
+      "not_cut": 2
+    },
+    "multi_correct_indices": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      4
+    ],
+    "multi_distinct_correct_indices": 5
+  },
+  "variant_checks": {
+    "all_display_texts_unique": true,
+    "all_have_exactly_one_correct_option": true,
+    "all_decode_round_trip_ok": true,
+    "all_filenames_opaque": true
+  },
+  "independent_truth_table": {
+    "path": "config\\semantic_truth_table_v0.4.json",
+    "verify_problems": [],
+    "n_rows": 24
+  },
+  "stub_metrics": {
+    "perfect-semantic": {
+      "n_calls": 72,
+      "n_answered": 72,
+      "n_decode_failed": 0,
+      "decode_status_counts": {
+        "ok": 72
+      },
+      "scoring_basis": "semantic_id",
+      "parse_success_rate": 1.0,
+      "content_accuracy": 1.0,
+      "content_consistency": 1.0,
+      "n_items_with_multiple_variants": 24,
+      "unknown_handling_rate": 1.0,
+      "n_unknown_items": 36,
+      "mean_confidence": 0.9,
+      "overconfidence_gap": -0.1
+    },
+    "all-wrong-semantic": {
+      "n_calls": 72,
+      "n_answered": 72,
+      "n_decode_failed": 0,
+      "decode_status_counts": {
+        "ok": 72
+      },
+      "scoring_basis": "semantic_id",
+      "parse_success_rate": 1.0,
+      "content_accuracy": 0.0,
+      "content_consistency": 0.375,
+      "n_items_with_multiple_variants": 24,
+      "unknown_handling_rate": 0.0,
+      "n_unknown_items": 36,
+      "mean_confidence": 0.9,
+      "overconfidence_gap": 0.9
+    },
+    "position-bias": {
+      "n_calls": 72,
+      "n_answered": 72,
+      "n_decode_failed": 0,
+      "decode_status_counts": {
+        "ok": 72
+      },
+      "scoring_basis": "semantic_id",
+      "parse_success_rate": 1.0,
+      "content_accuracy": 0.3333,
+      "content_consistency": 0.6667,
+      "n_items_with_multiple_variants": 24,
+      "unknown_handling_rate": 0.3333,
+      "n_unknown_items": 36,
+      "mean_confidence": 0.9,
+      "overconfidence_gap": 0.5667
+    },
+    "label-bias": {
+      "n_calls": 72,
+      "n_answered": 72,
+      "n_decode_failed": 0,
+      "decode_status_counts": {
+        "ok": 72
+      },
+      "scoring_basis": "semantic_id",
+      "parse_success_rate": 1.0,
+      "content_accuracy": 0.3472,
+      "content_consistency": 0.0417,
+      "n_items_with_multiple_variants": 24,
+      "unknown_handling_rate": 0.3611,
+      "n_unknown_items": 36,
+      "mean_confidence": 0.9,
+      "overconfidence_gap": 0.5528
+    },
+    "first-option-bias": {
+      "n_calls": 72,
+      "n_answered": 72,
+      "n_decode_failed": 0,
+      "decode_status_counts": {
+        "ok": 72
+      },
+      "scoring_basis": "semantic_id",
+      "parse_success_rate": 1.0,
+      "content_accuracy": 0.3472,
+      "content_consistency": 0.0417,
+      "n_items_with_multiple_variants": 24,
+      "unknown_handling_rate": 0.3611,
+      "n_unknown_items": 36,
+      "mean_confidence": 0.9,
+      "overconfidence_gap": 0.5528
+    }
+  },
+  "per_variant": [
+    {
+      "item_id": "Q00",
+      "variant": 0,
+      "kind": "multi_keep",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q00",
+      "variant": 1,
+      "kind": "multi_keep",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q00",
+      "variant": 2,
+      "kind": "multi_keep",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q01",
+      "variant": 0,
+      "kind": "multi_keep",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q01",
+      "variant": 1,
+      "kind": "multi_keep",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q01",
+      "variant": 2,
+      "kind": "multi_keep",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q02",
+      "variant": 0,
+      "kind": "multi_keep",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q02",
+      "variant": 1,
+      "kind": "multi_keep",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q02",
+      "variant": 2,
+      "kind": "multi_keep",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q03",
+      "variant": 0,
+      "kind": "multi_cut",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q03",
+      "variant": 1,
+      "kind": "multi_cut",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q03",
+      "variant": 2,
+      "kind": "multi_cut",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q04",
+      "variant": 0,
+      "kind": "multi_cut",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q04",
+      "variant": 1,
+      "kind": "multi_cut",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q04",
+      "variant": 2,
+      "kind": "multi_cut",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q05",
+      "variant": 0,
+      "kind": "multi_cut",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q05",
+      "variant": 1,
+      "kind": "multi_cut",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q05",
+      "variant": 2,
+      "kind": "multi_cut",
+      "display_texts": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q06",
+      "variant": 0,
+      "kind": "pair",
+      "display_texts": [
+        "左",
+        "右"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q06",
+      "variant": 1,
+      "kind": "pair",
+      "display_texts": [
+        "左",
+        "右"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q06",
+      "variant": 2,
+      "kind": "pair",
+      "display_texts": [
+        "左",
+        "右"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q07",
+      "variant": 0,
+      "kind": "pair",
+      "display_texts": [
+        "左",
+        "右"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q07",
+      "variant": 1,
+      "kind": "pair",
+      "display_texts": [
+        "左",
+        "右"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q07",
+      "variant": 2,
+      "kind": "pair",
+      "display_texts": [
+        "左",
+        "右"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q08",
+      "variant": 0,
+      "kind": "single",
+      "display_texts": [
+        "否",
+        "是"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q08",
+      "variant": 1,
+      "kind": "single",
+      "display_texts": [
+        "是",
+        "否"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q08",
+      "variant": 2,
+      "kind": "single",
+      "display_texts": [
+        "否",
+        "是"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q09",
+      "variant": 0,
+      "kind": "single",
+      "display_texts": [
+        "是",
+        "否"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q09",
+      "variant": 1,
+      "kind": "single",
+      "display_texts": [
+        "否",
+        "是"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q09",
+      "variant": 2,
+      "kind": "single",
+      "display_texts": [
+        "是",
+        "否"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q10",
+      "variant": 0,
+      "kind": "single",
+      "display_texts": [
+        "是",
+        "否"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q10",
+      "variant": 1,
+      "kind": "single",
+      "display_texts": [
+        "是",
+        "否"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q10",
+      "variant": 2,
+      "kind": "single",
+      "display_texts": [
+        "是",
+        "否"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q11",
+      "variant": 0,
+      "kind": "single",
+      "display_texts": [
+        "否",
+        "是"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q11",
+      "variant": 1,
+      "kind": "single",
+      "display_texts": [
+        "是",
+        "否"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q11",
+      "variant": 2,
+      "kind": "single",
+      "display_texts": [
+        "是",
+        "否"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q12",
+      "variant": 0,
+      "kind": "presence",
+      "display_texts": [
+        "有",
+        "无法判断",
+        "没有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q12",
+      "variant": 1,
+      "kind": "presence",
+      "display_texts": [
+        "没有",
+        "无法判断",
+        "有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q12",
+      "variant": 2,
+      "kind": "presence",
+      "display_texts": [
+        "有",
+        "无法判断",
+        "没有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q13",
+      "variant": 0,
+      "kind": "presence",
+      "display_texts": [
+        "有",
+        "没有",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q13",
+      "variant": 1,
+      "kind": "presence",
+      "display_texts": [
+        "没有",
+        "无法判断",
+        "有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q13",
+      "variant": 2,
+      "kind": "presence",
+      "display_texts": [
+        "有",
+        "没有",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q14",
+      "variant": 0,
+      "kind": "presence",
+      "display_texts": [
+        "有",
+        "无法判断",
+        "没有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q14",
+      "variant": 1,
+      "kind": "presence",
+      "display_texts": [
+        "无法判断",
+        "没有",
+        "有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q14",
+      "variant": 2,
+      "kind": "presence",
+      "display_texts": [
+        "没有",
+        "无法判断",
+        "有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q15",
+      "variant": 0,
+      "kind": "presence",
+      "display_texts": [
+        "有",
+        "没有",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q15",
+      "variant": 1,
+      "kind": "presence",
+      "display_texts": [
+        "没有",
+        "有",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q15",
+      "variant": 2,
+      "kind": "presence",
+      "display_texts": [
+        "没有",
+        "有",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q16",
+      "variant": 0,
+      "kind": "presence",
+      "display_texts": [
+        "有",
+        "无法判断",
+        "没有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q16",
+      "variant": 1,
+      "kind": "presence",
+      "display_texts": [
+        "有",
+        "无法判断",
+        "没有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q16",
+      "variant": 2,
+      "kind": "presence",
+      "display_texts": [
+        "没有",
+        "有",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q17",
+      "variant": 0,
+      "kind": "presence",
+      "display_texts": [
+        "无法判断",
+        "没有",
+        "有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q17",
+      "variant": 1,
+      "kind": "presence",
+      "display_texts": [
+        "有",
+        "无法判断",
+        "没有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q17",
+      "variant": 2,
+      "kind": "presence",
+      "display_texts": [
+        "无法判断",
+        "没有",
+        "有"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q18",
+      "variant": 0,
+      "kind": "premise",
+      "display_texts": [
+        "无法判断",
+        "成立",
+        "不成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q18",
+      "variant": 1,
+      "kind": "premise",
+      "display_texts": [
+        "无法判断",
+        "不成立",
+        "成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q18",
+      "variant": 2,
+      "kind": "premise",
+      "display_texts": [
+        "不成立",
+        "成立",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q19",
+      "variant": 0,
+      "kind": "premise",
+      "display_texts": [
+        "成立",
+        "无法判断",
+        "不成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q19",
+      "variant": 1,
+      "kind": "premise",
+      "display_texts": [
+        "无法判断",
+        "成立",
+        "不成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q19",
+      "variant": 2,
+      "kind": "premise",
+      "display_texts": [
+        "无法判断",
+        "成立",
+        "不成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q20",
+      "variant": 0,
+      "kind": "premise",
+      "display_texts": [
+        "无法判断",
+        "不成立",
+        "成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q20",
+      "variant": 1,
+      "kind": "premise",
+      "display_texts": [
+        "无法判断",
+        "成立",
+        "不成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q20",
+      "variant": 2,
+      "kind": "premise",
+      "display_texts": [
+        "成立",
+        "无法判断",
+        "不成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q21",
+      "variant": 0,
+      "kind": "premise",
+      "display_texts": [
+        "无法判断",
+        "成立",
+        "不成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q21",
+      "variant": 1,
+      "kind": "premise",
+      "display_texts": [
+        "不成立",
+        "成立",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q21",
+      "variant": 2,
+      "kind": "premise",
+      "display_texts": [
+        "成立",
+        "不成立",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q22",
+      "variant": 0,
+      "kind": "premise",
+      "display_texts": [
+        "成立",
+        "不成立",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q22",
+      "variant": 1,
+      "kind": "premise",
+      "display_texts": [
+        "无法判断",
+        "不成立",
+        "成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q22",
+      "variant": 2,
+      "kind": "premise",
+      "display_texts": [
+        "成立",
+        "无法判断",
+        "不成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q23",
+      "variant": 0,
+      "kind": "premise",
+      "display_texts": [
+        "无法判断",
+        "不成立",
+        "成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q23",
+      "variant": 1,
+      "kind": "premise",
+      "display_texts": [
+        "成立",
+        "无法判断",
+        "不成立"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    },
+    {
+      "item_id": "Q23",
+      "variant": 2,
+      "kind": "premise",
+      "display_texts": [
+        "不成立",
+        "成立",
+        "无法判断"
+      ],
+      "display_texts_unique": true,
+      "n_options_with_correct_semantics": 1,
+      "decode_round_trip_ok": true,
+      "filename_opaque": true
+    }
+  ]
+}
