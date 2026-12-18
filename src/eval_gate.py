@@ -52,30 +52,91 @@ def check_freeze(contract: dict) -> list:
     return problems
 
 
+SEMANTIC_FIELDS = ("decode_status", "choice_semantic_id", "correct_semantic_id")
+
+# 自检夹具使用的语义身份（仅用于验证闸门逻辑，不是任何题目的真值）
+FIXTURE_CORRECT = {"multi_keep": "cand1", "multi_cut": "cand2", "pair": "cand0",
+                   "single": "cut", "unknown_neutral": "no_car",
+                   "unknown_false_premise": "no_position"}
+FIXTURE_WRONG = {"multi_keep": "cand0", "multi_cut": "cand0", "pair": "cand1",
+                 "single": "not_cut", "unknown_neutral": "has_car",
+                 "unknown_false_premise": "has_position"}
+
+
+def rows_missing_semantics(results: list) -> list:
+    """返回缺少语义身份字段的结果行序号。
+
+    V0.2 及更早的产物只有 choice_content / correct_content，
+    不得在 V0.3 语义口径下被静默判分。
+    """
+    return [i for i, r in enumerate(results, 1)
+            if any(f not in r for f in SEMANTIC_FIELDS)]
+
+
+def check_contract_status(contract: dict) -> list:
+    """合同状态闸门：只有已批准的合同才能作为判定依据。
+
+    V0.1 冻结基线没有 status 字段，按冻结基线处理；
+    V0.3 处于 REVIEW-PENDING 时必须拒绝，避免修复方自行批准。
+    """
+    status = contract.get("status")
+    if status is None or status == "APPROVED":
+        return []
+    return ["合同状态为 %s，未获批准，不得作为判定依据" % status]
+
+
+def selftest_contract(base: dict | None = None) -> dict:
+    """自检夹具合同：以当前文件重算冻结清单，并显式标记为夹具。
+
+    只用于验证闸门逻辑本身；判定输出会带 selftest_fixture 标记，
+    不得作为任何实验的准入依据。
+    """
+    c = dict(base or load_contract())
+    c["tool_hashes_sha256"] = {rel: sha256_of(ROOT / rel)
+                               for rel in (c.get("tool_hashes_sha256") or {})}
+    c["status"] = "APPROVED"
+    c["selftest_fixture"] = True
+    c["contract"] = (c.get("contract") or "") + "（自检夹具，非准入合同）"
+    return c
+
+
 def compute_metrics(results: list) -> dict:
+    """按稳定语义身份计算指标（V0.3）。
+
+    评分、未知信息处理与跨排列一致性一律比较 semantic_id，
+    不再比较显示位置或内容下标。
+    """
     n = len(results)
-    answered = [r for r in results if int(r.get("choice_content", -1)) >= 0]
+    answered = [r for r in results if r.get("decode_status") == "ok"]
     n_answered = len(answered)
     parse_success = (n_answered / n) if n else 0.0
-    acc = (sum(1 for r in answered
-               if int(r.get("choice_content", -1)) == int(r.get("correct_content", -2)))
-           / n_answered) if n_answered else 0.0
+
+    def is_ok(r) -> bool:
+        return r.get("choice_semantic_id") == r.get("correct_semantic_id")
+
+    acc = (sum(1 for r in answered if is_ok(r)) / n_answered) if n_answered else 0.0
     unknown = [r for r in results if r.get("kind") in UNKNOWN_KINDS]
-    unknown_ok = sum(1 for r in unknown
-                     if int(r.get("choice_content", -1)) == int(r.get("correct_content", -2)))
+    unknown_ok = sum(1 for r in unknown if is_ok(r))
     unknown_rate = (unknown_ok / len(unknown)) if unknown else 0.0
     per_item = defaultdict(list)
     for r in answered:
-        per_item[r.get("item_id")].append(int(r.get("choice_content", -1)))
+        per_item[r.get("item_id")].append(r.get("choice_semantic_id"))
     multi = {k: v for k, v in per_item.items() if len(v) > 1}
     consistent = sum(1 for v in multi.values() if len(set(v)) == 1)
     consistency = (consistent / len(multi)) if multi else 0.0
     mean_conf = (sum(float(r.get("confidence", 0.0) or 0.0) for r in answered) / n_answered
                  if n_answered else 0.0)
     gap = mean_conf - acc
+    counts = {}
+    for r in results:
+        k = str(r.get("decode_status", ""))
+        counts[k] = counts.get(k, 0) + 1
     return {
         "n_calls": n,
         "n_answered": n_answered,
+        "n_decode_failed": n - n_answered,
+        "decode_status_counts": counts,
+        "scoring_basis": "semantic_id",
         "parse_success_rate": round(parse_success, 4),
         "content_accuracy": round(acc, 4),
         "content_consistency": round(consistency, 4),
@@ -178,7 +239,14 @@ def check_real_evidence(meta: dict, results: list, ledger_path: Path) -> list:
 def judge(run_dir: Path, contract: dict, allow_partial: bool = False,
           ledger_path: Path | None = None) -> dict:
     out = {"run_dir": str(run_dir), "contract": contract.get("contract"),
+           "contract_status": contract.get("status", "FROZEN-BASELINE"),
+           "selftest_fixture": bool(contract.get("selftest_fixture")),
            "checks": [], "verdict": None, "reasons": []}
+    status_problems = check_contract_status(contract)
+    if status_problems:
+        out["verdict"] = "INVALID"
+        out["reasons"].extend(status_problems)
+        return out
     freeze_problems = check_freeze(contract)
     if freeze_problems:
         out["verdict"] = "INVALID"
@@ -195,6 +263,14 @@ def judge(run_dir: Path, contract: dict, allow_partial: bool = False,
     meta = json.loads(meta_path.read_text(encoding="utf-8-sig"))
     results = [json.loads(line) for line in
                res_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    missing = rows_missing_semantics(results)
+    if missing:
+        out["verdict"] = "INVALID"
+        out["reasons"].append(
+            "第 %s 条结果缺少语义身份字段（decode_status / choice_semantic_id / "
+            "correct_semantic_id）：V0.2 及更早产物不得按 V0.3 语义口径判定"
+            % "、".join(str(i) for i in missing[:10]))
+        return out
 
     q = contract["questions"]
     for key in ("item_seed", "n_scene", "variants"):
@@ -245,6 +321,8 @@ def judge(run_dir: Path, contract: dict, allow_partial: bool = False,
             c["metric"] for c in out["checks"] if not c["pass"]))
     out["disclaimer"] = ("阈值为先导筛选门槛，不代表统计意义上的产品验收；"
                           "未取得专业摄影师盲测，不得宣布专业摄影水平通过。")
+    if out["selftest_fixture"]:
+        out["disclaimer"] += "本判定使用自检夹具合同，不得作为任何实验的准入依据。"
     return out
 
 
@@ -284,13 +362,17 @@ def _write_synthetic_run(run_dir: Path, n_calls: int = 72, flip: int = 0,
                 else:
                     ok = flipped >= flip
                     flipped += 1
-                content = 0 if ok else 1
                 if idx < parse_fail:
-                    content = -1
+                    choice_sid, status, parse = None, "invalid", "unparsed"
+                else:
+                    choice_sid = FIXTURE_CORRECT[kind] if ok else FIXTURE_WRONG[kind]
+                    status, parse = "ok", "json"
                 row = {
                     "item_id": item_id, "variant": v, "kind": kind,
-                    "choice_content": content, "correct_content": 0,
-                    "confidence": confidence, "parse": "json" if content >= 0 else "unparsed",
+                    "decode_status": status,
+                    "choice_semantic_id": choice_sid,
+                    "correct_semantic_id": FIXTURE_CORRECT[kind],
+                    "confidence": confidence, "parse": parse,
                 }
                 if evidence:
                     rid = "%s-%s-v%d" % (run_dir.name, item_id, v)
@@ -338,8 +420,20 @@ def selftest() -> int:
             bad += 1
         print("%s %-44s %s" % ("OK " if ok else "BAD", name, detail))
 
-    contract = load_contract()
-    check("冻结对象哈希一致", check_freeze(contract) == [], str(check_freeze(contract)))
+    v01 = load_contract()
+    v03_path = ROOT / "config" / "eval_contract_v0.3.json"
+    if v03_path.exists():
+        probs = check_freeze(load_contract(v03_path))
+        check("V0.3 登记哈希与当前文件一致", probs == [], str(probs))
+    else:
+        check("V0.3 合同已登记", False, "缺少 config/eval_contract_v0.3.json")
+    check("V0.1 冻结哈希已因 V0.3 修复失效（预期）", check_freeze(v01) != [],
+          "V0.1 登记的 eval_kit.py 已变更")
+    if v03_path.exists():
+        check("V0.3 未获批准前判定器拒绝",
+              check_contract_status(load_contract(v03_path)) != [], "REVIEW-PENDING")
+
+    contract = selftest_contract(v01)
 
     def run(tmp, name, **kw):
         d = tmp / name
@@ -420,13 +514,16 @@ def main() -> int:
     ap.add_argument("--run-dir")
     ap.add_argument("--out")
     ap.add_argument("--ledger", default=str(DEFAULT_LEDGER))
+    ap.add_argument("--contract", default=str(CONTRACT),
+                    help="判定所用合同；默认 V0.1 冻结基线。V0.3 未获批准前会被状态闸门拒绝。")
     ap.add_argument("--allow-partial", action="store_true")
     args = ap.parse_args()
     if args.selftest:
         return selftest()
     if not args.run_dir:
         ap.error("需要 --selftest 或 --run-dir")
-    verdict = judge(Path(args.run_dir), load_contract(), allow_partial=args.allow_partial,
+    verdict = judge(Path(args.run_dir), load_contract(Path(args.contract)),
+                    allow_partial=args.allow_partial,
                     ledger_path=Path(args.ledger))
     text = json.dumps(verdict, ensure_ascii=False, indent=2)
     if args.out:

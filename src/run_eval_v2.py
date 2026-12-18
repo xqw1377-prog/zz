@@ -123,7 +123,8 @@ def execute(args) -> int:
         item = by_id[spec["item_id"]]
         img_path = workdir / ("%s_v%d.jpg" % (item.item_id, spec["variant"]))
         K.render(item, spec["slot_of"], spec["label_of"], img_path)
-        options = kit.prompt_options(item, spec["label_of"])
+        entry = K.build_registry_entry(item, spec)
+        options = [o.display_text for o in entry["options"]]
         prompt = build_prompt(item.prompt, options)
         est_tokens = image_tokens(img_path) + max(len(prompt), 100)
         request_id = "%s-%s-v%d" % (args.run_id, item.item_id, spec["variant"])
@@ -143,29 +144,18 @@ def execute(args) -> int:
             stopped_reason = "预算控制器拦截：%s" % exc
             break
         ans = parse_answer(r.get("text", ""), options)
-        choice = str(ans.get("choice", "")).strip()
-        content = spec["label_of"].index(choice) if choice in spec["label_of"] else -1
-        slot = (spec["slot_of"][content]
-                if (content >= 0 and len(spec["slot_of"]) == len(spec["label_of"])) else -1)
-        if content < 0:
+        row = K.decode_row(item, spec, ans)
+        row["prompt"] = prompt
+        row["raw"] = str(r.get("text", ""))
+        row["request_id"] = request_id
+        row["settled"] = r.get("settled")
+        row["cost_cny"] = r.get("cost_cny")
+        row["usage"] = r.get("usage")
+        row["latency_sec"] = r.get("latency_sec")
+        row["error"] = r.get("error")
+        if row["decode_status"] != "ok":
             n_parse_fail += 1
-        results.append({
-            "item_id": item.item_id, "variant": spec["variant"], "kind": item.kind,
-            "prompt": prompt, "options": options,
-            "label_of": spec["label_of"], "slot_of": spec["slot_of"],
-            "choice_label": choice, "choice_content": content,
-            "option_index": options.index(choice) if choice in options else -1,
-            "correct_content": item.correct, "slot": slot,
-            "confidence": float(ans.get("confidence", 0.0) or 0.0),
-            "parse": str(ans.get("parse", "")),
-            "raw": str(r.get("text", "")),
-            "request_id": request_id,
-            "settled": r.get("settled"),
-            "cost_cny": r.get("cost_cny"),
-            "usage": r.get("usage"),
-            "latency_sec": r.get("latency_sec"),
-            "error": r.get("error"),
-        })
+        results.append(row)
         done = idx + 1
         if done >= 10 and (n_parse_fail / done) > args.max_parse_fail_rate:
             stopped_reason = "解析失败率 %.2f 超过阈值 %.2f" % (
@@ -176,12 +166,7 @@ def execute(args) -> int:
         for row in results:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 
-    scored = K.score([{
-        "item_id": r["item_id"], "variant": r["variant"], "kind": r["kind"],
-        "choice_label": r["choice_label"], "choice_content": r["choice_content"],
-        "option_index": r["option_index"], "correct_content": r["correct_content"],
-        "slot": r["slot"], "confidence": r["confidence"], "raw": r["raw"][:200],
-    } for r in results]) if results else {}
+    scored = K.score(results) if results else {}
 
     meta.update({
         "n_calls": len(results),
@@ -310,13 +295,18 @@ def selftest() -> int:
               meta3["guard_status"]["n_outstanding"] == 0,
               "outstanding=%d" % meta3["guard_status"]["n_outstanding"])
 
-        # 5. 冻结对象未被修改
-        import hashlib
-        ok_hash = True
-        for rel, expected_hash in (contract.get("tool_hashes_sha256") or {}).items():
-            actual = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest().upper()
-            ok_hash = ok_hash and actual == expected_hash.upper()
-        check("冻结工具哈希未变", ok_hash)
+        # 5. V0.3 登记哈希与当前文件一致；V0.1 登记的 eval_kit 哈希按预期失效
+        import eval_gate as G
+        v03 = ROOT / "config" / "eval_contract_v0.3.json"
+        if v03.exists():
+            probs = G.check_freeze(G.load_contract(v03))
+            check("V0.3 登记哈希与当前文件一致", probs == [], str(probs))
+        else:
+            check("V0.3 合同已登记", False, "缺少 config/eval_contract_v0.3.json")
+        v01_kit = (contract.get("tool_hashes_sha256") or {}).get("src/eval_kit.py", "")
+        check("V0.1 登记的 eval_kit 哈希已因 V0.3 修复失效（预期）",
+              G.sha256_of(ROOT / "src" / "eval_kit.py") != v01_kit.upper(),
+              "V0.1=%s" % v01_kit[:16])
 
     print("selftest: %s" % ("全部通过" if bad == 0 else "%d 项失败" % bad))
     return 1 if bad else 0

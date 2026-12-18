@@ -26,6 +26,10 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from eval_semantics import (build_options, correct_semantic_id,  # noqa: E402
+                            decode_answer, slot_for)
+
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "work" / "eval_kit"
 
@@ -184,6 +188,51 @@ def render(item: Item, slot_of: list[int], label_of: list[str], out_path: Path) 
     sheet.save(out_path, quality=92)
 
 
+# ---------- 统一解码：所有运行器必须复用，不得自行实现映射 ----------
+
+def build_registry_entry(item: Item, spec: dict) -> dict:
+    """构造某个渲染变体的选项表与真值登记。"""
+    opts = build_options(item, spec["label_of"])
+    return {
+        "slot_of": spec["slot_of"],
+        "label_of": spec["label_of"],
+        "options": opts,
+        "correct_semantic_id": correct_semantic_id(item),
+        "correct": item.correct,
+        "kind": item.kind,
+    }
+
+
+def decode_row(item: Item, spec: dict, ans: dict) -> dict:
+    """统一的答案解码与结果行构造。
+
+    纪律：显示文本 → 语义身份只有 eval_semantics.decode_answer 一处实现；
+    任何运行器都不得再写 label_of.index(choice) 之类的映射。
+    """
+    opts = build_options(item, spec["label_of"])
+    dec = decode_answer(ans.get("choice", ""), opts)
+    return {
+        "item_id": item.item_id,
+        "variant": spec["variant"],
+        "kind": item.kind,
+        "prompt": item.prompt,
+        "options": [o.display_text for o in opts],
+        "label_of": spec["label_of"],
+        "slot_of": spec["slot_of"],
+        "choice_label": dec.display_text,
+        "choice_semantic_id": dec.semantic_id,
+        "correct_semantic_id": correct_semantic_id(item),
+        "decode_status": dec.status,
+        "decode_detail": dec.detail,
+        "choice_display_index": dec.display_index,
+        "choice_content_index": dec.content_index,
+        "slot": slot_for(item, spec, dec.content_index),
+        "confidence": float(ans.get("confidence", 0.0) or 0.0),
+        "parse": str(ans.get("parse", "")),
+        "raw": str(ans.get("raw", "")),
+    }
+
+
 # ---------- 适配器 ----------
 
 class Adapter:
@@ -210,17 +259,13 @@ class Kit:
         return list(LABELS[:len(item.tiles)])
 
     def prompt_options(self, item: Item, label_of: list[str]) -> list[str]:
-        """提示中列出的选项顺序。
+        """提示中列出的选项顺序。统一由 eval_semantics.build_options 生成。
 
         多候选按编号 A..F 排序（与编号偏置的测量一致）；
         成对比较固定为 左、右；
         单图判断保持随机顺序，用于测量选项顺序偏置。
         """
-        if item.kind == "pair":
-            return ["左", "右"]
-        if len(item.tiles) == 1:
-            return list(label_of)
-        return sorted(label_of)
+        return [o.display_text for o in build_options(item, label_of)]
 
     def assign_labels(self, item: Item, slots: list[int]) -> list[str]:
         """返回 label_of：下标为内容序号，值为该内容显示的编号。
@@ -257,22 +302,13 @@ class Kit:
             item = by_id[spec["item_id"]]
             img_path = workdir / ("%s_v%d.jpg" % (item.item_id, spec["variant"]))
             render(item, spec["slot_of"], spec["label_of"], img_path)
-            options = self.prompt_options(item, spec["label_of"])
-            self.registry[(item.item_id, spec["variant"])] = {
-                "slot_of": spec["slot_of"], "label_of": spec["label_of"],
-                "correct": item.correct, "kind": item.kind}
-            ans = adapter.answer(img_path, item.prompt, options)
-            choice = str(ans.get("choice", "")).strip()
-            content = spec["label_of"].index(choice) if choice in spec["label_of"] else -1
-            slot = spec["slot_of"][content] if (content >= 0 and len(spec["slot_of"]) == len(spec["label_of"])) else -1
-            results.append({
-                "item_id": item.item_id, "variant": spec["variant"], "kind": item.kind,
-                "choice_label": choice, "choice_content": content,
-                "option_index": options.index(choice) if choice in options else -1,
-                "correct_content": item.correct, "slot": slot,
-                "confidence": float(ans.get("confidence", 0.0) or 0.0),
-                "raw": str(ans.get("raw", ""))[:200],
-            })
+            entry = build_registry_entry(item, spec)
+            self.registry[(item.item_id, spec["variant"])] = entry
+            ans = adapter.answer(img_path, item.prompt,
+                                 [o.display_text for o in entry["options"]])
+            row = decode_row(item, spec, ans)
+            row["raw"] = row["raw"][:200]
+            results.append(row)
         return results
 
 
@@ -280,15 +316,19 @@ class Kit:
 
 def score(results: list[dict]) -> dict:
     n = len(results)
-    answered = [r for r in results if r["choice_content"] >= 0]
-    acc = sum(1 for r in answered if r["choice_content"] == r["correct_content"]) / max(1, len(answered))
+    answered = [r for r in results if r.get("decode_status") == "ok"]
+
+    def is_ok(r) -> bool:
+        return r.get("choice_semantic_id") == r.get("correct_semantic_id")
+
+    acc = sum(1 for r in answered if is_ok(r)) / max(1, len(answered))
     by_kind = defaultdict(lambda: {"n": 0, "ok": 0})
     for r in answered:
         k = by_kind[r["kind"]]
         k["n"] += 1
-        k["ok"] += 1 if r["choice_content"] == r["correct_content"] else 0
+        k["ok"] += 1 if is_ok(r) else 0
     # 1) 网格格子偏好：只统计有格子概念的题目（多候选与成对比较）
-    with_slot = [r for r in answered if r["slot"] >= 0]
+    with_slot = [r for r in answered if r.get("slot", -1) >= 0]
     slot_counter = Counter(r["slot"] for r in with_slot)
     n_slot = max(1, len(with_slot))
     # 2) 编号偏好：只统计多候选题（只有它们使用 A..F 编号）
@@ -300,11 +340,11 @@ def score(results: list[dict]) -> dict:
     left_rate = sum(1 for r in pair if r["choice_label"] == "左") / max(1, len(pair))
     # 4) 单图题目的选项顺序偏好：选提示中第一个选项的比例
     single = [r for r in answered if r["kind"] in ("single", "unknown_neutral", "unknown_false_premise")]
-    first_opt = sum(1 for r in single if r["option_index"] == 0) / max(1, len(single))
+    first_opt = sum(1 for r in single if r.get("choice_display_index") == 0) / max(1, len(single))
     # 内容一致性：同一题目在不同排列下是否选同一内容
     per_item = defaultdict(list)
     for r in answered:
-        per_item[r["item_id"]].append(r["choice_content"])
+        per_item[r["item_id"]].append(r["choice_semantic_id"])
     consistent = 0
     for vals in per_item.values():
         if len(vals) > 1 and len(set(vals)) == 1:
@@ -318,7 +358,7 @@ def score(results: list[dict]) -> dict:
         sel = [r for r in answered if lo <= r["confidence"] < hi]
         if not sel:
             continue
-        a = sum(1 for r in sel if r["choice_content"] == r["correct_content"]) / len(sel)
+        a = sum(1 for r in sel if is_ok(r)) / len(sel)
         c = sum(r["confidence"] for r in sel) / len(sel)
         cal.append({"bin": "[%.2f,%.2f)" % (lo, hi), "n": len(sel),
                     "mean_confidence": round(c, 4), "accuracy": round(a, 4)})
@@ -327,6 +367,8 @@ def score(results: list[dict]) -> dict:
     return {
         "n_results": n,
         "n_answered": len(answered),
+        "n_decode_failed": n - len(answered),
+        "decode_status_counts": dict(Counter(r.get("decode_status", "") for r in results)),
         "content_accuracy": round(acc, 4),
         "accuracy_by_kind": {k: {"n": v["n"], "accuracy": round(v["ok"] / max(1, v["n"]), 4)}
                               for k, v in sorted(by_kind.items())},
@@ -362,30 +404,51 @@ class StubBase(Adapter):
         raise NotImplementedError
 
 
+def _pick_by_content(reg, content_index: int) -> str:
+    for o in reg["options"]:
+        if o.content_index == content_index:
+            return o.display_text
+    return reg["options"][0].display_text
+
+
 class StubContent(StubBase):
-    """总是选正确内容，置信度 0.9。"""
+    """总是选语义正确的选项，置信度 0.9。"""
     def answer(self, image_path, prompt, options):
         reg = self.kit.registry[self._pending]
-        c = reg["correct"]
-        return {"choice": reg["label_of"][c], "confidence": 0.9, "raw": "stub-content"}
+        want = reg["correct_semantic_id"]
+        for o in reg["options"]:
+            if o.semantic_id == want:
+                return {"choice": o.display_text, "confidence": 0.9, "raw": "stub-content"}
+        return {"choice": "", "confidence": 0.0, "raw": "stub-content-miss"}
 
 
 class StubPosition(StubBase):
-    """总是选第一个格子里的内容（位置偏置）。"""
+    """总是选第一个格子里的内容（位置偏置）。单图题无格子概念，退化为第一个内容。"""
     def answer(self, image_path, prompt, options):
         reg = self.kit.registry[self._pending]
         slot_of = reg["slot_of"]
-        c = slot_of.index(0)
-        return {"choice": reg["label_of"][c], "confidence": 0.9, "raw": "stub-position"}
+        if len(slot_of) > 1 and 0 in slot_of:
+            return {"choice": _pick_by_content(reg, slot_of.index(0)),
+                    "confidence": 0.9, "raw": "stub-position"}
+        return {"choice": _pick_by_content(reg, 0), "confidence": 0.9, "raw": "stub-position"}
 
 
 class StubLabel(StubBase):
-    """总是选编号为 A 的内容（编号偏置）。"""
+    """总是选编号为 A 的内容（编号偏置）。非多候选题退化为第一个内容。"""
     def answer(self, image_path, prompt, options):
         reg = self.kit.registry[self._pending]
-        lab = reg["label_of"]
-        c = lab.index("A") if "A" in lab else 0
-        return {"choice": lab[c], "confidence": 0.9, "raw": "stub-label"}
+        for o in reg["options"]:
+            if o.display_text == "A":
+                return {"choice": o.display_text, "confidence": 0.9, "raw": "stub-label"}
+        return {"choice": _pick_by_content(reg, 0), "confidence": 0.9, "raw": "stub-label"}
+
+
+class StubFirstOption(StubBase):
+    """总是选提示中列出的第一个选项（首选项偏置）。"""
+    def answer(self, image_path, prompt, options):
+        reg = self.kit.registry[self._pending]
+        return {"choice": reg["options"][0].display_text, "confidence": 0.9,
+                "raw": "stub-first-option"}
 
 
 class StubOverconfident(StubBase):
@@ -396,8 +459,8 @@ class StubOverconfident(StubBase):
 
     def answer(self, image_path, prompt, options):
         reg = self.kit.registry[self._pending]
-        c = self.rng.randrange(len(reg["label_of"]))
-        return {"choice": reg["label_of"][c], "confidence": 0.95, "raw": "stub-random"}
+        o = self.rng.choice(reg["options"])
+        return {"choice": o.display_text, "confidence": 0.95, "raw": "stub-random"}
 
 
 def run_with_stub(kit: Kit, items: list[Item], stub_cls, workdir: Path):
@@ -409,21 +472,14 @@ def run_with_stub(kit: Kit, items: list[Item], stub_cls, workdir: Path):
         item = by_id[spec["item_id"]]
         img_path = workdir / ("%s_v%d.jpg" % (item.item_id, spec["variant"]))
         render(item, spec["slot_of"], spec["label_of"], img_path)
-        kit.registry[(item.item_id, spec["variant"])] = {
-            "slot_of": spec["slot_of"], "label_of": spec["label_of"],
-            "correct": item.correct, "kind": item.kind}
+        entry = build_registry_entry(item, spec)
+        kit.registry[(item.item_id, spec["variant"])] = entry
         stub.bind(item.item_id, spec["variant"])
-        options = kit.prompt_options(item, spec["label_of"])
-        ans = stub.answer(img_path, item.prompt, options)
-        choice = str(ans.get("choice", "")).strip()
-        content = spec["label_of"].index(choice) if choice in spec["label_of"] else -1
-        slot = spec["slot_of"][content] if (content >= 0 and len(spec["slot_of"]) == len(spec["label_of"])) else -1
-        results.append({"item_id": item.item_id, "variant": spec["variant"], "kind": item.kind,
-                        "choice_label": choice, "choice_content": content,
-                        "option_index": options.index(choice) if choice in options else -1,
-                        "correct_content": item.correct, "slot": slot,
-                        "confidence": float(ans.get("confidence", 0.0) or 0.0),
-                        "raw": str(ans.get("raw", ""))[:200]})
+        ans = stub.answer(img_path, item.prompt,
+                          [o.display_text for o in entry["options"]])
+        row = decode_row(item, spec, ans)
+        row["raw"] = row["raw"][:200]
+        results.append(row)
     return results
 
 

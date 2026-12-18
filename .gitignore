@@ -6,3 +6,5 @@ models/
 caches/
 logs/*.raw
 results/tmp/
+# 离线假模型渲染图（可由 src/eval_v03_report.py --report 重新生成）
+work/eval_runs/v03/stubs/

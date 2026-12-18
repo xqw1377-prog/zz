@@ -23,7 +23,7 @@ def _make(tmp_path, name, **kw):
 
 
 def _judge(d, ledger):
-    return G.judge(d, G.load_contract(), ledger_path=ledger)
+    return G.judge(d, G.selftest_contract(), ledger_path=ledger)
 
 
 def _rows(d):
@@ -180,7 +180,7 @@ def test_empty_results_rejected(tmp_path):
 
 def test_missing_ledger_rejected(tmp_path):
     d, _ = _make(tmp_path, "noledger")
-    v = G.judge(d, G.load_contract(), ledger_path=d / "missing.jsonl")
+    v = G.judge(d, G.selftest_contract(), ledger_path=d / "missing.jsonl")
     _assert_invalid(v, "预算账本")
 
 
@@ -220,4 +220,62 @@ def test_unknown_settlement_without_reason_rejected(tmp_path):
             x["note"] = ""
     _write_ledger(ledger, lrows)
     _assert_invalid(_judge(d, ledger), "保守结算")
+
+
+# ---------- V0.3 新增反例：语义身份与合同状态 ----------
+
+def test_v02_rows_without_semantics_rejected(tmp_path):
+    """V0.2 产物只有 choice_content / correct_content，不得按 V0.3 语义口径判定。"""
+    d, ledger = _make(tmp_path, "v02rows")
+    rows = _rows(d)
+    for r in rows:
+        r.pop("decode_status", None)
+        r.pop("choice_semantic_id", None)
+        r.pop("correct_semantic_id", None)
+        r["choice_content"] = 0
+        r["correct_content"] = 0
+    _write_rows(d, rows)
+    _assert_invalid(_judge(d, ledger), "语义身份字段")
+
+
+def test_partially_missing_semantics_rejected(tmp_path):
+    d, ledger = _make(tmp_path, "partialsem")
+    rows = _rows(d)
+    rows[3].pop("choice_semantic_id", None)
+    _write_rows(d, rows)
+    _assert_invalid(_judge(d, ledger), "语义身份字段")
+
+
+def test_review_pending_contract_rejected(tmp_path):
+    """V0.3 处于 REVIEW-PENDING 时，判定器必须拒绝，修复方不得自行批准。"""
+    d, ledger = _make(tmp_path, "pending")
+    c = G.selftest_contract()
+    c["status"] = "REVIEW-PENDING"
+    v = G.judge(d, c, ledger_path=ledger)
+    _assert_invalid(v, "未获批准")
+
+
+def test_semantic_scoring_ignores_display_position(tmp_path):
+    """语义正确但显示位置不同的答案必须判对；位置不能进入评分。"""
+    d, ledger = _make(tmp_path, "semantic")
+    rows = _rows(d)
+    for i, r in enumerate(rows):
+        r["choice_semantic_id"] = r["correct_semantic_id"]
+        r["decode_status"] = "ok"
+        r["choice_display_index"] = i % 2
+    _write_rows(d, rows)
+    v = _judge(d, ledger)
+    assert v["metrics"]["content_accuracy"] == 1.0, v["metrics"]
+    assert v["metrics"]["scoring_basis"] == "semantic_id"
+
+
+def test_wrong_semantics_not_rescued_by_position(tmp_path):
+    d, ledger = _make(tmp_path, "wrongsem", flip=36)
+    rows = _rows(d)
+    for r in rows:
+        r["choice_display_index"] = 0
+    _write_rows(d, rows)
+    v = _judge(d, ledger)
+    assert v["metrics"]["content_accuracy"] < 1.0, v["metrics"]
+    assert v["verdict"] == "FAIL", v
 

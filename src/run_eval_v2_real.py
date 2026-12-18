@@ -39,6 +39,7 @@ from budget_guard import BudgetGuard  # noqa: E402
 from remote_executor import GeminiTransport, RemoteExecutor  # noqa: E402
 import run_eval_v2 as V2  # noqa: E402
 from gemini_http import API_KEY_ENV, make_http_post  # noqa: E402
+from eval_semantics import decode_answer  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACT = ROOT / "config" / "eval_contract_frozen.json"
@@ -109,7 +110,8 @@ def run_checkpoint(args) -> int:
     item = {i.item_id: i for i in items}[spec["item_id"]]
     img_path = workdir / ("%s_v%d.jpg" % (item.item_id, spec["variant"]))
     K.render(item, spec["slot_of"], spec["label_of"], img_path)
-    options = kit.prompt_options(item, spec["label_of"])
+    entry = K.build_registry_entry(item, spec)
+    options = [o.display_text for o in entry["options"]]
     prompt = build_prompt(item.prompt, options)
     est_tokens = V2.image_tokens(img_path) + max(len(prompt), 100)
     request_id = "checkpoint-a%d-%s" % (args.attempt, time.strftime("%Y%m%d-%H%M%S"))
@@ -168,6 +170,7 @@ def run_checkpoint(args) -> int:
     usage = r.get("usage") or {}
     ans = parse_answer(text, options)
     choice = str(ans.get("choice", "")).strip()
+    dec = decode_answer(choice, entry["options"])
     status = guard.status()
 
     check("请求成功发出并返回", r.get("ok") is True, r.get("error"))
@@ -180,7 +183,8 @@ def run_checkpoint(args) -> int:
     check("响应含 finishReason", bool(finish_reason), finish_reason)
     check("finishReason 为正常结束", str(finish_reason) == "STOP", finish_reason)
     check("返回文本非空", bool(text.strip()), len(text))
-    check("输出可解析为合法选项", choice in options, choice)
+    check("输出可解码为唯一语义选项", dec.status == "ok",
+          "%s / %s" % (dec.status, dec.detail or dec.display_text))
     check("结算费用为正且在硬上限内",
           0 < float(r.get("cost_cny") or 0) <= float(status["hard_limit_cny"]),
           r.get("cost_cny"))
@@ -201,6 +205,9 @@ def run_checkpoint(args) -> int:
         "options": options,
         "raw_text": text,
         "parsed": ans,
+        "decode_status": dec.status,
+        "decode_detail": dec.detail,
+        "choice_semantic_id": dec.semantic_id,
         "usage": usage,
         "usage_metadata_raw": resp.get("usageMetadata"),
         "http_status": (raw or {}).get("http_status"),
@@ -273,23 +280,28 @@ def selftest() -> int:
             bad += 1
         print("%s %-46s %s" % ("OK " if ok else "BAD", name, detail))
 
-    # 1. 冻结对象哈希未变
-    import hashlib
+    # 1. V0.3 登记哈希与当前文件一致；V0.1/V0.2 登记哈希按预期失效
+    import eval_gate as G
     contract = json.loads(CONTRACT.read_text(encoding="utf-8-sig"))
-    ok_hash = True
-    for rel, expected in (contract.get("tool_hashes_sha256") or {}).items():
-        actual = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest().upper()
-        ok_hash = ok_hash and actual == expected.upper()
-    check("V0.1 冻结工具哈希未变", ok_hash)
+    v03 = ROOT / "config" / "eval_contract_v0.3.json"
+    if v03.exists():
+        probs = G.check_freeze(G.load_contract(v03))
+        check("V0.3 登记哈希与当前文件一致", probs == [], str(probs))
+    else:
+        check("V0.3 合同已登记", False, "缺少 config/eval_contract_v0.3.json")
+
+    v01_kit = (contract.get("tool_hashes_sha256") or {}).get("src/eval_kit.py", "")
+    check("V0.1 登记的 eval_kit 哈希已因 V0.3 修复失效（预期）",
+          G.sha256_of(ROOT / "src" / "eval_kit.py") != v01_kit.upper(),
+          "V0.1=%s" % v01_kit[:16])
 
     v02 = ROOT / "config" / "eval_contract_v0.2.json"
     if v02.exists():
         c2 = json.loads(v02.read_text(encoding="utf-8-sig"))
-        ok2 = True
-        for rel, expected in (c2.get("tool_hashes_sha256") or {}).items():
-            actual = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest().upper()
-            ok2 = ok2 and actual == expected.upper()
-        check("C3 登记的执行链路哈希未变", ok2)
+        superseded = [rel for rel, exp in (c2.get("tool_hashes_sha256") or {}).items()
+                      if G.sha256_of(ROOT / rel) != exp.upper()]
+        check("V0.2 登记哈希已因 V0.3 修复失效（预期）", len(superseded) > 0,
+              "失效项：%s" % ", ".join(superseded))
 
     base = build_parser().parse_args([])
     with tempfile.TemporaryDirectory() as tmpdir:

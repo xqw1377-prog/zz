@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from vlm_client import VLMClient, extract_json  # noqa: E402
+from eval_semantics import decode_display  # noqa: E402
 
 PROMPT_TEMPLATE = ("你将看到一张图片和若干选项。请只输出一个 JSON 对象：\n"
                    "{\"choice\": \"选项原文\", \"confidence\": 0 到 1 的小数}\n"
@@ -33,24 +34,33 @@ def build_prompt(question: str, options: list[str]) -> str:
 
 
 def parse_answer(text: str, options: list[str]) -> dict:
-    """解析模型输出。解析失败时降级为文本匹配，并如实标记。"""
+    """把模型原始输出解析为一个合法选项显示文本。
+
+    本函数只负责「原始输出 → 显示文本」，不负责显示文本 → 语义身份；
+    后者统一由 eval_semantics.decode_answer 完成（经 eval_kit.decode_row）。
+    合法性判定复用 eval_semantics.decode_display，禁止在此另写匹配规则。
+    """
     parsed, err = extract_json(text or "")
     if parsed:
-        choice = str(parsed.get("choice", "")).strip()
-        if choice in options:
+        candidate = str(parsed.get("choice", "")).strip()
+        dec = decode_display(candidate, options)
+        if dec.status == "ok":
             try:
                 conf = float(parsed.get("confidence", 0.0))
             except Exception:
                 conf = 0.0
-            return {"choice": choice, "confidence": max(0.0, min(1.0, conf)),
-                    "raw": text, "parse": "json"}
+            return {"choice": dec.display_text, "confidence": max(0.0, min(1.0, conf)),
+                    "raw": text, "parse": "json", "decode_status": dec.status}
         return {"choice": "", "confidence": 0.0, "raw": text,
-                "parse": "json-invalid-choice", "parse_error": err}
-    hits = [o for o in options if o and o in (text or "")]
-    if len(hits) == 1:
-        return {"choice": hits[0], "confidence": 0.0, "raw": text, "parse": "text-match"}
+                "parse": "json-invalid-choice", "parse_error": err,
+                "decode_status": dec.status, "decode_detail": dec.detail}
+    dec = decode_display(text or "", options, allow_substring=True)
+    if dec.status == "ok":
+        return {"choice": dec.display_text, "confidence": 0.0, "raw": text,
+                "parse": "text-match", "decode_status": dec.status}
     return {"choice": "", "confidence": 0.0, "raw": text,
-            "parse": "unparsed", "parse_error": err}
+            "parse": "unparsed", "parse_error": err,
+            "decode_status": dec.status, "decode_detail": dec.detail}
 
 
 class BaseVisionAdapter:
@@ -173,15 +183,9 @@ def selftest() -> int:
         K.render(item, spec["slot_of"], spec["label_of"], img)
         options = kit.prompt_options(item, spec["label_of"])
         ans = stub.answer(img, item.prompt, options)
-        choice = str(ans.get("choice", "")).strip()
-        content = spec["label_of"].index(choice) if choice in spec["label_of"] else -1
-        results.append({"item_id": item.item_id, "variant": spec["variant"], "kind": item.kind,
-                        "choice_label": choice, "choice_content": content,
-                        "option_index": options.index(choice) if choice in options else -1,
-                        "correct_content": item.correct,
-                        "slot": spec["slot_of"][content] if (content >= 0 and len(spec["slot_of"]) == len(spec["label_of"])) else -1,
-                        "confidence": float(ans.get("confidence", 0.0) or 0.0),
-                        "raw": str(ans.get("raw", ""))[:120]})
+        row = K.decode_row(item, spec, ans)
+        row["raw"] = row["raw"][:120]
+        results.append(row)
     s = K.score(results)
     print(json.dumps({"adapter": stub.describe(), "n": s["n_answered"],
                       "content_accuracy": s["content_accuracy"],

@@ -1,6 +1,10 @@
 {
   "n_results": 10,
   "n_answered": 0,
+  "n_decode_failed": 10,
+  "decode_status_counts": {
+    "missing": 10
+  },
   "content_accuracy": 0.0,
   "accuracy_by_kind": {},
   "n_with_grid_slot": 0,

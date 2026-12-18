@@ -133,7 +133,8 @@ def main() -> int:
         item = by_id[spec["item_id"]]
         img_path = workdir / ("%s_v%d.jpg" % (item.item_id, spec["variant"]))
         K.render(item, spec["slot_of"], spec["label_of"], img_path)
-        options = kit.prompt_options(item, spec["label_of"])
+        entry = K.build_registry_entry(item, spec)
+        options = [o.display_text for o in entry["options"]]
         t0 = time.time()
         try:
             ans = adapter.answer(img_path, item.prompt, options)
@@ -143,33 +144,13 @@ def main() -> int:
             err = repr(exc)
             n_error += 1
         latency = round(time.time() - t0, 3)
-        choice = str(ans.get("choice", "")).strip()
-        content = spec["label_of"].index(choice) if choice in spec["label_of"] else -1
-        slot = (spec["slot_of"][content]
-                if (content >= 0 and len(spec["slot_of"]) == len(spec["label_of"])) else -1)
-        parse = str(ans.get("parse", ""))
-        if content < 0:
+        row = K.decode_row(item, spec, ans)
+        if row["decode_status"] != "ok":
             n_parse_fail += 1
-        results.append({
-            "item_id": item.item_id,
-            "variant": spec["variant"],
-            "kind": item.kind,
-            "prompt": item.prompt,
-            "options": options,
-            "label_of": spec["label_of"],
-            "slot_of": spec["slot_of"],
-            "choice_label": choice,
-            "choice_content": content,
-            "option_index": options.index(choice) if choice in options else -1,
-            "correct_content": item.correct,
-            "slot": slot,
-            "confidence": float(ans.get("confidence", 0.0) or 0.0),
-            "parse": parse,
-            "raw": str(ans.get("raw", "")),
-            "error": err,
-            "latency_sec": latency,
-            "adapter": ans.get("adapter"),
-        })
+        row["error"] = err
+        row["latency_sec"] = latency
+        row["adapter"] = ans.get("adapter")
+        results.append(row)
         done = idx + 1
         if done >= 10 and (n_parse_fail / done) > args.max_parse_fail_rate:
             stopped_reason = "解析失败率 %.2f 超过阈值 %.2f" % (
@@ -180,12 +161,7 @@ def main() -> int:
         for r in results:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-    scored = K.score([{
-        "item_id": r["item_id"], "variant": r["variant"], "kind": r["kind"],
-        "choice_label": r["choice_label"], "choice_content": r["choice_content"],
-        "option_index": r["option_index"], "correct_content": r["correct_content"],
-        "slot": r["slot"], "confidence": r["confidence"], "raw": r["raw"][:200],
-    } for r in results]) if results else {}
+    scored = K.score(results) if results else {}
 
     meta.update({
         "n_calls": len(results),

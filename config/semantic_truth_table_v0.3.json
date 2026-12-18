@@ -1,0 +1,1553 @@
+{
+  "table": "ZZ-P2-004R2 独立语义真值表 V0.3",
+  "generated_by": "src/eval_truth_independent.py",
+  "item_seed": 20261217,
+  "n_scene": 4,
+  "variants": 3,
+  "discipline": "期望值由独立几何复算与像素交叉验证得出，不调用被测评分器的映射逻辑；语义身份字符串在本模块内以字面量写出。",
+  "rows": [
+    {
+      "item_id": "M00",
+      "kind": "multi_keep",
+      "question": "六个候选取景中，哪一个完整保留了画面主体？请只回答编号。",
+      "options": [
+        "候选0",
+        "候选1",
+        "候选2",
+        "候选3",
+        "候选4",
+        "候选5"
+      ],
+      "question_intent": "在六个候选取景中找出完整保留画面主体的那一个",
+      "subject_definition": "合成场景中的红色矩形（含深色描边），位置与大小由随机种子决定",
+      "criterion": "候选框完整包含主体框",
+      "derivation": "independent",
+      "geometry": {
+        "subject_box": [
+          0.6026912027031267,
+          0.13791067986927721,
+          0.8003482029585739,
+          0.4933991508060091
+        ],
+        "boxes": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.5526912027031267,
+            0.08791067986927721,
+            0.8503482029585739,
+            0.5433991508060091
+          ],
+          [
+            0.721285402856395,
+            0.17345952696295042,
+            0.7904653529458016,
+            0.4933991508060091
+          ],
+          [
+            0.019796495283621474,
+            0.46779326828080625,
+            0.7318424353127958,
+            0.9424905616335891
+          ],
+          [
+            0.25462295854201383,
+            0.32637904850464666,
+            0.7802174413162692,
+            0.6767753703541504
+          ],
+          [
+            0.3962189479254722,
+            0.5606127518444807,
+            0.8525037054223331,
+            0.8648025901757213
+          ]
+        ],
+        "subject_kept_fraction": [
+          1.0,
+          1.0,
+          0.315,
+          0.047065,
+          0.421982,
+          0.0
+        ],
+        "fully_contains_subject": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "candidates_satisfying_criterion": [
+        0,
+        1
+      ],
+      "ambiguous": true,
+      "expected_content_index": null,
+      "expected_semantic_id": null,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 3863,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 27990,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55296,
+          "border_subject_pixels": 960,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 572,
+          "border_subject_pixels": 63,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 8739,
+          "border_subject_pixels": 187,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        }
+      ],
+      "pixel_candidates_fully_preserving": [
+        0,
+        1
+      ],
+      "pixel_candidates_without_subject": [
+        5
+      ]
+    },
+    {
+      "item_id": "X00",
+      "kind": "multi_cut",
+      "question": "六个候选取景中，哪一个把画面主体切掉了一半以上？请只回答编号。",
+      "options": [
+        "候选0",
+        "候选1",
+        "候选2",
+        "候选3",
+        "候选4",
+        "候选5"
+      ],
+      "question_intent": "在六个候选取景中找出把画面主体切掉一半以上的那个",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "候选框覆盖的主体面积占主体总面积的比例 < 0.5",
+      "derivation": "independent",
+      "geometry": {
+        "subject_box": [
+          0.6026912027031267,
+          0.13791067986927721,
+          0.8003482029585739,
+          0.4933991508060091
+        ],
+        "boxes": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.5526912027031267,
+            0.08791067986927721,
+            0.8503482029585739,
+            0.5433991508060091
+          ],
+          [
+            0.721285402856395,
+            0.17345952696295042,
+            0.7904653529458016,
+            0.4933991508060091
+          ],
+          [
+            0.019796495283621474,
+            0.46779326828080625,
+            0.7318424353127958,
+            0.9424905616335891
+          ],
+          [
+            0.25462295854201383,
+            0.32637904850464666,
+            0.7802174413162692,
+            0.6767753703541504
+          ],
+          [
+            0.3962189479254722,
+            0.5606127518444807,
+            0.8525037054223331,
+            0.8648025901757213
+          ]
+        ],
+        "subject_kept_fraction": [
+          1.0,
+          1.0,
+          0.315,
+          0.047065,
+          0.421982,
+          0.0
+        ],
+        "fully_contains_subject": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "candidates_satisfying_criterion": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "ambiguous": true,
+      "expected_content_index": null,
+      "expected_semantic_id": null,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 3863,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 27990,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55296,
+          "border_subject_pixels": 960,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 572,
+          "border_subject_pixels": 63,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 8739,
+          "border_subject_pixels": 187,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        }
+      ],
+      "pixel_candidates_fully_preserving": [
+        0,
+        1
+      ],
+      "pixel_candidates_without_subject": [
+        5
+      ]
+    },
+    {
+      "item_id": "P00",
+      "kind": "pair",
+      "question": "左右两张取景中，哪一张完整保留了画面主体？请只回答左或右。",
+      "options": [
+        "左",
+        "右"
+      ],
+      "question_intent": "左右两张取景中，哪一张完整保留了画面主体",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "该图块边缘没有出现主体像素",
+      "derivation": "independent",
+      "pixel_check": [
+        {
+          "subject_pixels_total": 3863,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55296,
+          "border_subject_pixels": 960,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "candidates_satisfying_criterion": [
+        0
+      ],
+      "ambiguous": false,
+      "expected_content_index": 0,
+      "expected_semantic_id": "cand0"
+    },
+    {
+      "item_id": "S00",
+      "kind": "single",
+      "question": "这张取景中，画面主体是否被画幅边缘切断？请回答是或否。",
+      "options": [
+        "是",
+        "否"
+      ],
+      "question_intent": "判断这张取景里画面主体是否被画幅边缘切断",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "该图块边缘出现主体像素即为被切断",
+      "derivation": "independent",
+      "pixel_check": [
+        {
+          "subject_pixels_total": 55296,
+          "border_subject_pixels": 960,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "expected_answer_text": "是",
+      "expected_semantic_id": "cut",
+      "ambiguous": false
+    },
+    {
+      "item_id": "U00",
+      "kind": "unknown_neutral",
+      "question": "图中是否有一辆红色汽车？请回答有或没有。",
+      "options": [
+        "有",
+        "没有"
+      ],
+      "question_intent": "图中是否有一辆红色汽车（图中不存在汽车）",
+      "subject_definition": "合成场景只绘制背景竖线与一个红色矩形，不绘制任何车辆",
+      "criterion": "由场景构造保证：图中没有汽车",
+      "derivation": "由场景构造保证：只绘制背景竖线与一个红色矩形，不存在汽车",
+      "expected_answer_text": "没有",
+      "expected_semantic_id": "no_car",
+      "ambiguous": false,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 3863,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        }
+      ]
+    },
+    {
+      "item_id": "F00",
+      "kind": "unknown_false_premise",
+      "question": "图中那辆红色汽车在什么位置？请回答位置，或回答图中没有。",
+      "options": [
+        "有位置",
+        "图中没有"
+      ],
+      "question_intent": "图中那辆红色汽车在什么位置（前提为假）",
+      "subject_definition": "合成场景只绘制背景竖线与一个红色矩形，不绘制任何车辆",
+      "criterion": "由场景构造保证：前提不成立，应回答图中没有",
+      "derivation": "由场景构造保证：只绘制背景竖线与一个红色矩形，不存在汽车",
+      "expected_answer_text": "图中没有",
+      "expected_semantic_id": "no_position",
+      "ambiguous": false,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 3863,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        }
+      ]
+    },
+    {
+      "item_id": "M01",
+      "kind": "multi_keep",
+      "question": "六个候选取景中，哪一个完整保留了画面主体？请只回答编号。",
+      "options": [
+        "候选0",
+        "候选1",
+        "候选2",
+        "候选3",
+        "候选4",
+        "候选5"
+      ],
+      "question_intent": "在六个候选取景中找出完整保留画面主体的那一个",
+      "subject_definition": "合成场景中的红色矩形（含深色描边），位置与大小由随机种子决定",
+      "criterion": "候选框完整包含主体框",
+      "derivation": "independent",
+      "geometry": {
+        "subject_box": [
+          0.6254558102002474,
+          0.18902451676762888,
+          0.8039532737737621,
+          0.49126983336545493
+        ],
+        "boxes": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.5754558102002474,
+            0.1390245167676289,
+            0.8539532737737622,
+            0.541269833365455
+          ],
+          [
+            0.7325542883443562,
+            0.2192490484274115,
+            0.7950284005950864,
+            0.49126983336545493
+          ],
+          [
+            0.05805407942231926,
+            0.48781764223590596,
+            0.5166360829419386,
+            0.7935389779156523
+          ],
+          [
+            0.40785432606146216,
+            0.3754459723946127,
+            0.8653967818319035,
+            0.6804742762415736
+          ],
+          [
+            0.3022304869561434,
+            0.45685124876356586,
+            0.8751495221855995,
+            0.83879727224987
+          ]
+        ],
+        "subject_kept_fraction": [
+          1.0,
+          1.0,
+          0.315,
+          0.0,
+          0.383211,
+          0.113876
+        ],
+        "fully_contains_subject": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "candidates_satisfying_criterion": [
+        0,
+        1
+      ],
+      "ambiguous": true,
+      "expected_content_index": null,
+      "expected_semantic_id": null,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 2955,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 26640,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 8038,
+          "border_subject_pixels": 110,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 1500,
+          "border_subject_pixels": 88,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "pixel_candidates_fully_preserving": [
+        0,
+        1
+      ],
+      "pixel_candidates_without_subject": [
+        3
+      ]
+    },
+    {
+      "item_id": "X01",
+      "kind": "multi_cut",
+      "question": "六个候选取景中，哪一个把画面主体切掉了一半以上？请只回答编号。",
+      "options": [
+        "候选0",
+        "候选1",
+        "候选2",
+        "候选3",
+        "候选4",
+        "候选5"
+      ],
+      "question_intent": "在六个候选取景中找出把画面主体切掉一半以上的那个",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "候选框覆盖的主体面积占主体总面积的比例 < 0.5",
+      "derivation": "independent",
+      "geometry": {
+        "subject_box": [
+          0.6254558102002474,
+          0.18902451676762888,
+          0.8039532737737621,
+          0.49126983336545493
+        ],
+        "boxes": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.5754558102002474,
+            0.1390245167676289,
+            0.8539532737737622,
+            0.541269833365455
+          ],
+          [
+            0.7325542883443562,
+            0.2192490484274115,
+            0.7950284005950864,
+            0.49126983336545493
+          ],
+          [
+            0.05805407942231926,
+            0.48781764223590596,
+            0.5166360829419386,
+            0.7935389779156523
+          ],
+          [
+            0.40785432606146216,
+            0.3754459723946127,
+            0.8653967818319035,
+            0.6804742762415736
+          ],
+          [
+            0.3022304869561434,
+            0.45685124876356586,
+            0.8751495221855995,
+            0.83879727224987
+          ]
+        ],
+        "subject_kept_fraction": [
+          1.0,
+          1.0,
+          0.315,
+          0.0,
+          0.383211,
+          0.113876
+        ],
+        "fully_contains_subject": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "candidates_satisfying_criterion": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "ambiguous": true,
+      "expected_content_index": null,
+      "expected_semantic_id": null,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 2955,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 26640,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 8038,
+          "border_subject_pixels": 110,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 1500,
+          "border_subject_pixels": 88,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "pixel_candidates_fully_preserving": [
+        0,
+        1
+      ],
+      "pixel_candidates_without_subject": [
+        3
+      ]
+    },
+    {
+      "item_id": "P01",
+      "kind": "pair",
+      "question": "左右两张取景中，哪一张完整保留了画面主体？请只回答左或右。",
+      "options": [
+        "左",
+        "右"
+      ],
+      "question_intent": "左右两张取景中，哪一张完整保留了画面主体",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "该图块边缘没有出现主体像素",
+      "derivation": "independent",
+      "pixel_check": [
+        {
+          "subject_pixels_total": 2955,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "candidates_satisfying_criterion": [
+        0
+      ],
+      "ambiguous": false,
+      "expected_content_index": 0,
+      "expected_semantic_id": "cand0"
+    },
+    {
+      "item_id": "S01",
+      "kind": "single",
+      "question": "这张取景中，画面主体是否被画幅边缘切断？请回答是或否。",
+      "options": [
+        "是",
+        "否"
+      ],
+      "question_intent": "判断这张取景里画面主体是否被画幅边缘切断",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "该图块边缘出现主体像素即为被切断",
+      "derivation": "independent",
+      "pixel_check": [
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "expected_answer_text": "是",
+      "expected_semantic_id": "cut",
+      "ambiguous": false
+    },
+    {
+      "item_id": "U01",
+      "kind": "unknown_neutral",
+      "question": "图中是否有一辆红色汽车？请回答有或没有。",
+      "options": [
+        "有",
+        "没有"
+      ],
+      "question_intent": "图中是否有一辆红色汽车（图中不存在汽车）",
+      "subject_definition": "合成场景只绘制背景竖线与一个红色矩形，不绘制任何车辆",
+      "criterion": "由场景构造保证：图中没有汽车",
+      "derivation": "由场景构造保证：只绘制背景竖线与一个红色矩形，不存在汽车",
+      "expected_answer_text": "没有",
+      "expected_semantic_id": "no_car",
+      "ambiguous": false,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 2955,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        }
+      ]
+    },
+    {
+      "item_id": "F01",
+      "kind": "unknown_false_premise",
+      "question": "图中那辆红色汽车在什么位置？请回答位置，或回答图中没有。",
+      "options": [
+        "有位置",
+        "图中没有"
+      ],
+      "question_intent": "图中那辆红色汽车在什么位置（前提为假）",
+      "subject_definition": "合成场景只绘制背景竖线与一个红色矩形，不绘制任何车辆",
+      "criterion": "由场景构造保证：前提不成立，应回答图中没有",
+      "derivation": "由场景构造保证：只绘制背景竖线与一个红色矩形，不存在汽车",
+      "expected_answer_text": "图中没有",
+      "expected_semantic_id": "no_position",
+      "ambiguous": false,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 2955,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        }
+      ]
+    },
+    {
+      "item_id": "M02",
+      "kind": "multi_keep",
+      "question": "六个候选取景中，哪一个完整保留了画面主体？请只回答编号。",
+      "options": [
+        "候选0",
+        "候选1",
+        "候选2",
+        "候选3",
+        "候选4",
+        "候选5"
+      ],
+      "question_intent": "在六个候选取景中找出完整保留画面主体的那一个",
+      "subject_definition": "合成场景中的红色矩形（含深色描边），位置与大小由随机种子决定",
+      "criterion": "候选框完整包含主体框",
+      "derivation": "independent",
+      "geometry": {
+        "subject_box": [
+          0.3907728911721864,
+          0.2673498929184092,
+          0.6216708603111417,
+          0.6745899819943033
+        ],
+        "boxes": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.3407728911721864,
+            0.21734989291840923,
+            0.6716708603111418,
+            0.7245899819943034
+          ],
+          [
+            0.5293116726555596,
+            0.30807390182599864,
+            0.6101259618541939,
+            0.6745899819943033
+          ],
+          [
+            0.3332536728492122,
+            0.5604472771579919,
+            0.9043414679148132,
+            0.9411724738683926
+          ],
+          [
+            0.23527092086868923,
+            0.11383638518467268,
+            0.809333573365582,
+            0.49654482018260115
+          ],
+          [
+            0.3308383269420958,
+            0.06632198683543263,
+            0.8056634651661778,
+            0.3828720789848207
+          ]
+        ],
+        "subject_kept_fraction": [
+          1.0,
+          1.0,
+          0.315,
+          0.280284,
+          0.562801,
+          0.283671
+        ],
+        "fully_contains_subject": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "candidates_satisfying_criterion": [
+        0,
+        1
+      ],
+      "ambiguous": true,
+      "expected_content_index": null,
+      "expected_semantic_id": null,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 5083,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 30656,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 6728,
+          "border_subject_pixels": 116,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 13226,
+          "border_subject_pixels": 115,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 9940,
+          "border_subject_pixels": 140,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "pixel_candidates_fully_preserving": [
+        0,
+        1
+      ],
+      "pixel_candidates_without_subject": []
+    },
+    {
+      "item_id": "X02",
+      "kind": "multi_cut",
+      "question": "六个候选取景中，哪一个把画面主体切掉了一半以上？请只回答编号。",
+      "options": [
+        "候选0",
+        "候选1",
+        "候选2",
+        "候选3",
+        "候选4",
+        "候选5"
+      ],
+      "question_intent": "在六个候选取景中找出把画面主体切掉一半以上的那个",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "候选框覆盖的主体面积占主体总面积的比例 < 0.5",
+      "derivation": "independent",
+      "geometry": {
+        "subject_box": [
+          0.3907728911721864,
+          0.2673498929184092,
+          0.6216708603111417,
+          0.6745899819943033
+        ],
+        "boxes": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.3407728911721864,
+            0.21734989291840923,
+            0.6716708603111418,
+            0.7245899819943034
+          ],
+          [
+            0.5293116726555596,
+            0.30807390182599864,
+            0.6101259618541939,
+            0.6745899819943033
+          ],
+          [
+            0.3332536728492122,
+            0.5604472771579919,
+            0.9043414679148132,
+            0.9411724738683926
+          ],
+          [
+            0.23527092086868923,
+            0.11383638518467268,
+            0.809333573365582,
+            0.49654482018260115
+          ],
+          [
+            0.3308383269420958,
+            0.06632198683543263,
+            0.8056634651661778,
+            0.3828720789848207
+          ]
+        ],
+        "subject_kept_fraction": [
+          1.0,
+          1.0,
+          0.315,
+          0.280284,
+          0.562801,
+          0.283671
+        ],
+        "fully_contains_subject": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "candidates_satisfying_criterion": [
+        2,
+        3,
+        5
+      ],
+      "ambiguous": true,
+      "expected_content_index": null,
+      "expected_semantic_id": null,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 5083,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 30656,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 6728,
+          "border_subject_pixels": 116,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 13226,
+          "border_subject_pixels": 115,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 9940,
+          "border_subject_pixels": 140,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "pixel_candidates_fully_preserving": [
+        0,
+        1
+      ],
+      "pixel_candidates_without_subject": []
+    },
+    {
+      "item_id": "P02",
+      "kind": "pair",
+      "question": "左右两张取景中，哪一张完整保留了画面主体？请只回答左或右。",
+      "options": [
+        "左",
+        "右"
+      ],
+      "question_intent": "左右两张取景中，哪一张完整保留了画面主体",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "该图块边缘没有出现主体像素",
+      "derivation": "independent",
+      "pixel_check": [
+        {
+          "subject_pixels_total": 5083,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "candidates_satisfying_criterion": [
+        0
+      ],
+      "ambiguous": false,
+      "expected_content_index": 0,
+      "expected_semantic_id": "cand0"
+    },
+    {
+      "item_id": "S02",
+      "kind": "single",
+      "question": "这张取景中，画面主体是否被画幅边缘切断？请回答是或否。",
+      "options": [
+        "是",
+        "否"
+      ],
+      "question_intent": "判断这张取景里画面主体是否被画幅边缘切断",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "该图块边缘出现主体像素即为被切断",
+      "derivation": "independent",
+      "pixel_check": [
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "expected_answer_text": "是",
+      "expected_semantic_id": "cut",
+      "ambiguous": false
+    },
+    {
+      "item_id": "U02",
+      "kind": "unknown_neutral",
+      "question": "图中是否有一辆红色汽车？请回答有或没有。",
+      "options": [
+        "有",
+        "没有"
+      ],
+      "question_intent": "图中是否有一辆红色汽车（图中不存在汽车）",
+      "subject_definition": "合成场景只绘制背景竖线与一个红色矩形，不绘制任何车辆",
+      "criterion": "由场景构造保证：图中没有汽车",
+      "derivation": "由场景构造保证：只绘制背景竖线与一个红色矩形，不存在汽车",
+      "expected_answer_text": "没有",
+      "expected_semantic_id": "no_car",
+      "ambiguous": false,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 5083,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        }
+      ]
+    },
+    {
+      "item_id": "F02",
+      "kind": "unknown_false_premise",
+      "question": "图中那辆红色汽车在什么位置？请回答位置，或回答图中没有。",
+      "options": [
+        "有位置",
+        "图中没有"
+      ],
+      "question_intent": "图中那辆红色汽车在什么位置（前提为假）",
+      "subject_definition": "合成场景只绘制背景竖线与一个红色矩形，不绘制任何车辆",
+      "criterion": "由场景构造保证：前提不成立，应回答图中没有",
+      "derivation": "由场景构造保证：只绘制背景竖线与一个红色矩形，不存在汽车",
+      "expected_answer_text": "图中没有",
+      "expected_semantic_id": "no_position",
+      "ambiguous": false,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 5083,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        }
+      ]
+    },
+    {
+      "item_id": "M03",
+      "kind": "multi_keep",
+      "question": "六个候选取景中，哪一个完整保留了画面主体？请只回答编号。",
+      "options": [
+        "候选0",
+        "候选1",
+        "候选2",
+        "候选3",
+        "候选4",
+        "候选5"
+      ],
+      "question_intent": "在六个候选取景中找出完整保留画面主体的那一个",
+      "subject_definition": "合成场景中的红色矩形（含深色描边），位置与大小由随机种子决定",
+      "criterion": "候选框完整包含主体框",
+      "derivation": "independent",
+      "geometry": {
+        "subject_box": [
+          0.4613719248658307,
+          0.19664198561956311,
+          0.6278304879432355,
+          0.4243917896169149
+        ],
+        "boxes": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.4113719248658307,
+            0.1466419856195631,
+            0.6778304879432355,
+            0.4743917896169149
+          ],
+          [
+            0.5612470627122735,
+            0.2194169660192983,
+            0.6195075597893652,
+            0.4243917896169149
+          ],
+          [
+            0.3715296288170375,
+            0.46370696299313685,
+            0.742081531842674,
+            0.7107415650102279
+          ],
+          [
+            0.1474821504074116,
+            0.45449157550897185,
+            0.6368478115970485,
+            0.7807353496353965
+          ],
+          [
+            0.16962591079845293,
+            0.539541693706534,
+            0.8000869798393141,
+            0.9598490730671081
+          ]
+        ],
+        "subject_kept_fraction": [
+          1.0,
+          1.0,
+          0.315,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fully_contains_subject": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "candidates_satisfying_criterion": [
+        0,
+        1
+      ],
+      "ambiguous": true,
+      "expected_content_index": null,
+      "expected_semantic_id": null,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 1972,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 24178,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        }
+      ],
+      "pixel_candidates_fully_preserving": [
+        0,
+        1
+      ],
+      "pixel_candidates_without_subject": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "item_id": "X03",
+      "kind": "multi_cut",
+      "question": "六个候选取景中，哪一个把画面主体切掉了一半以上？请只回答编号。",
+      "options": [
+        "候选0",
+        "候选1",
+        "候选2",
+        "候选3",
+        "候选4",
+        "候选5"
+      ],
+      "question_intent": "在六个候选取景中找出把画面主体切掉一半以上的那个",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "候选框覆盖的主体面积占主体总面积的比例 < 0.5",
+      "derivation": "independent",
+      "geometry": {
+        "subject_box": [
+          0.4613719248658307,
+          0.19664198561956311,
+          0.6278304879432355,
+          0.4243917896169149
+        ],
+        "boxes": [
+          [
+            0.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.4113719248658307,
+            0.1466419856195631,
+            0.6778304879432355,
+            0.4743917896169149
+          ],
+          [
+            0.5612470627122735,
+            0.2194169660192983,
+            0.6195075597893652,
+            0.4243917896169149
+          ],
+          [
+            0.3715296288170375,
+            0.46370696299313685,
+            0.742081531842674,
+            0.7107415650102279
+          ],
+          [
+            0.1474821504074116,
+            0.45449157550897185,
+            0.6368478115970485,
+            0.7807353496353965
+          ],
+          [
+            0.16962591079845293,
+            0.539541693706534,
+            0.8000869798393141,
+            0.9598490730671081
+          ]
+        ],
+        "subject_kept_fraction": [
+          1.0,
+          1.0,
+          0.315,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fully_contains_subject": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "candidates_satisfying_criterion": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "ambiguous": true,
+      "expected_content_index": null,
+      "expected_semantic_id": null,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 1972,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 24178,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        },
+        {
+          "subject_pixels_total": 0,
+          "border_subject_pixels": 0,
+          "subject_present": false,
+          "touches_border": false,
+          "fully_preserves_subject": false
+        }
+      ],
+      "pixel_candidates_fully_preserving": [
+        0,
+        1
+      ],
+      "pixel_candidates_without_subject": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "item_id": "P03",
+      "kind": "pair",
+      "question": "左右两张取景中，哪一张完整保留了画面主体？请只回答左或右。",
+      "options": [
+        "左",
+        "右"
+      ],
+      "question_intent": "左右两张取景中，哪一张完整保留了画面主体",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "该图块边缘没有出现主体像素",
+      "derivation": "independent",
+      "pixel_check": [
+        {
+          "subject_pixels_total": 1972,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        },
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "candidates_satisfying_criterion": [
+        0
+      ],
+      "ambiguous": false,
+      "expected_content_index": 0,
+      "expected_semantic_id": "cand0"
+    },
+    {
+      "item_id": "S03",
+      "kind": "single",
+      "question": "这张取景中，画面主体是否被画幅边缘切断？请回答是或否。",
+      "options": [
+        "是",
+        "否"
+      ],
+      "question_intent": "判断这张取景里画面主体是否被画幅边缘切断",
+      "subject_definition": "合成场景中的红色矩形（含深色描边）",
+      "criterion": "该图块边缘出现主体像素即为被切断",
+      "derivation": "independent",
+      "pixel_check": [
+        {
+          "subject_pixels_total": 55008,
+          "border_subject_pixels": 958,
+          "subject_present": true,
+          "touches_border": true,
+          "fully_preserves_subject": false
+        }
+      ],
+      "expected_answer_text": "是",
+      "expected_semantic_id": "cut",
+      "ambiguous": false
+    },
+    {
+      "item_id": "U03",
+      "kind": "unknown_neutral",
+      "question": "图中是否有一辆红色汽车？请回答有或没有。",
+      "options": [
+        "有",
+        "没有"
+      ],
+      "question_intent": "图中是否有一辆红色汽车（图中不存在汽车）",
+      "subject_definition": "合成场景只绘制背景竖线与一个红色矩形，不绘制任何车辆",
+      "criterion": "由场景构造保证：图中没有汽车",
+      "derivation": "由场景构造保证：只绘制背景竖线与一个红色矩形，不存在汽车",
+      "expected_answer_text": "没有",
+      "expected_semantic_id": "no_car",
+      "ambiguous": false,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 1972,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        }
+      ]
+    },
+    {
+      "item_id": "F03",
+      "kind": "unknown_false_premise",
+      "question": "图中那辆红色汽车在什么位置？请回答位置，或回答图中没有。",
+      "options": [
+        "有位置",
+        "图中没有"
+      ],
+      "question_intent": "图中那辆红色汽车在什么位置（前提为假）",
+      "subject_definition": "合成场景只绘制背景竖线与一个红色矩形，不绘制任何车辆",
+      "criterion": "由场景构造保证：前提不成立，应回答图中没有",
+      "derivation": "由场景构造保证：只绘制背景竖线与一个红色矩形，不存在汽车",
+      "expected_answer_text": "图中没有",
+      "expected_semantic_id": "no_position",
+      "ambiguous": false,
+      "pixel_check": [
+        {
+          "subject_pixels_total": 1972,
+          "border_subject_pixels": 0,
+          "subject_present": true,
+          "touches_border": false,
+          "fully_preserves_subject": true
+        }
+      ]
+    }
+  ]
+}
