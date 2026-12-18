@@ -199,7 +199,7 @@ def main() -> int:
     }
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "baselines.json"
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    path.write_bytes(json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"))
     print("已写入 %s" % path)
     print("是否有无视觉策略通过全部门槛：%s" % ("是" if blocked else "否"))
     return 1 if blocked else 0

@@ -290,6 +290,26 @@ def test_label_font_renders_real_cjk_glyphs():
     assert glyph("左") != glyph("右")
 
 
+def test_load_font_refuses_silent_fallback(monkeypatch):
+    """没有任何可用中文字体时必须显式报错，禁止静默回退生成无效题目。"""
+    import pytest
+    monkeypatch.delenv(B.FONT_ENV, raising=False)
+    monkeypatch.setattr(B, "FONT_CANDIDATES", ("arialbd.ttf",))
+    with pytest.raises(RuntimeError):
+        B.load_font(20)
+
+
+def test_font_env_override_is_honoured(monkeypatch):
+    monkeypatch.setenv(B.FONT_ENV, "msyhbd.ttc")
+    assert B._has_cjk(B.load_font(20))
+
+
+def test_font_candidates_cover_linux_noto():
+    joined = " ".join(B.FONT_CANDIDATES)
+    assert "NotoSansCJK" in joined
+    assert "/usr/share/fonts" in joined
+
+
 def test_filenames_are_opaque():
     items, specs = bank()
     names = set()
@@ -413,13 +433,19 @@ def test_metrics_use_frozen_truth_not_self_reported():
     assert m["content_accuracy"] == 0.0
 
 
-def test_v04_contract_is_review_pending_and_rejected_by_gate():
-    path = ROOT / "config" / "eval_contract_v0.4.json"
-    assert path.exists(), "缺少 config/eval_contract_v0.4.json"
+def test_v041_contract_is_review_pending_and_rejected_by_gate():
+    path = ROOT / "config" / "eval_contract_v0.4.1.json"
+    assert path.exists(), "缺少 config/eval_contract_v0.4.1.json"
     c = G.load_contract(path)
     assert c["status"] == "REVIEW-PENDING"
     assert G.check_contract_status(c) != []
     assert G.check_freeze(c) == []
+    assert G.files_with_crlf(c) == []
+    assert c["eol_policy"]["line_ending"] == "LF"
+    assert c["questions"] == G.load_contract(
+        ROOT / "config" / "eval_contract_v0.4.json")["questions"]
+    assert c["thresholds"] == G.load_contract(
+        ROOT / "config" / "eval_contract_v0.4.json")["thresholds"]
     assert c["questions"]["n_items"] == 24
     assert c["questions"]["expected_formal_calls_per_model"] == 72
     assert c["thresholds"]["content_accuracy_min"] == 0.85

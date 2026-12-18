@@ -221,7 +221,7 @@ def build_review_pack() -> Path:
     sheet.save(sheet_path, quality=90)
     lines += ["## 复核用拼图", "", "- `%s`" % sheet_path.relative_to(ROOT).as_posix(), ""]
     REVIEW_DOC.parent.mkdir(parents=True, exist_ok=True)
-    REVIEW_DOC.write_text("\n".join(lines), encoding="utf-8")
+    REVIEW_DOC.write_bytes("\n".join(lines).encode("utf-8"))
     return REVIEW_DOC
 
 
@@ -292,7 +292,7 @@ def main() -> int:
     if args.report:
         rep = build_report()
         path = OUT / "report.json"
-        path.write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+        path.write_bytes(json.dumps(rep, ensure_ascii=False, indent=2).encode("utf-8"))
         vc = rep["variant_checks"]
         print("已写入 %s" % path)
         print("变体 %d；显示文本唯一=%s；唯一正确选项=%s；解码往返=%s；文件名不透明=%s"
@@ -310,11 +310,11 @@ def main() -> int:
     if args.property:
         results = [property_checks(s) for s in PROPERTY_SEEDS]
         path = OUT / "property_report.json"
-        path.write_text(json.dumps({"generated_by": "src/eval_v04_report.py",
-                                    "seeds": PROPERTY_SEEDS,
-                                    "formal_seed": SEED,
-                                    "results": results}, ensure_ascii=False, indent=2),
-                         encoding="utf-8")
+        path.write_bytes(json.dumps({"generated_by": "src/eval_v04_report.py",
+                                     "seeds": PROPERTY_SEEDS,
+                                     "formal_seed": SEED,
+                                     "results": results},
+                                    ensure_ascii=False, indent=2).encode("utf-8"))
         print("已写入 %s" % path)
         for r in results:
             print("seed=%d 问题=%d 无唯一答案=%d"

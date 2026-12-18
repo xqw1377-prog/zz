@@ -201,8 +201,12 @@ def build() -> dict:
 
 
 def main() -> int:
+    if OUT.exists():
+        print("保留历史合同原件，不覆盖：%s" % OUT)
+        print("V0.4 已被 V0.4.1 取代；如需新合同请运行 src/make_contract_v04_1.py")
+        return 0
     payload = build()
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT.write_bytes(json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8"))
     print("已写入 %s（status=%s，登记 %d 个工具哈希 + %d 个证据哈希）"
           % (OUT, payload["status"], len(payload["tool_hashes_sha256"]),
              len(payload["evidence_hashes_sha256"])))

@@ -1,0 +1,12 @@
+# ZZ-P2-004R3.1（D-008）：冻结范围文件统一使用 LF。
+
+# 冻结依据是 Git 可复现字节：工作区字节必须与 Git blob 字节一致，
+# 任何平台检出后合同登记的 SHA-256 都必须相同。
+# 历史合同原件（V0.1 / V0.2 / V0.3 / V0.4）不在此列，保持原样不改写。
+/.gitattributes text eol=lf
+/src/*.py text eol=lf
+/tests/*.py text eol=lf
+/config/semantic_truth_table_v0.3.json text eol=lf
+/config/semantic_truth_table_v0.4.json text eol=lf
+/config/eval_contract_v0.4.1.json text eol=lf
+/work/eval_runs/v04/*.json text eol=lf

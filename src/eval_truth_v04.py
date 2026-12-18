@@ -427,8 +427,9 @@ def main() -> int:
                           "语义身份字符串在本模块内以字面量写出。",
             "rows": rows,
         }
-        TABLE_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2),
-                              encoding="utf-8")
+        # 统一写 LF：冻结依据是 Git 可复现字节，换行格式不得依赖平台
+        TABLE_PATH.write_bytes(json.dumps(payload, ensure_ascii=False, indent=2)
+                               .encode("utf-8"))
         print("已写入 %s：%d 行" % (TABLE_PATH, len(rows)))
         for p in problems:
             print("BAD  %s" % p)

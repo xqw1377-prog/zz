@@ -1,0 +1,273 @@
+{
+  "contract": "ZZ-P2-004 任务 B 评测合同 V0.4.1（跨环境一致性收口）",
+  "status": "REVIEW-PENDING",
+  "based_on": [
+    "config/eval_contract_frozen.json (V0.1)",
+    "config/eval_contract_v0.2.json (V0.2)",
+    "config/eval_contract_v0.3.json (V0.3)",
+    "config/eval_contract_v0.4.json (V0.4)"
+  ],
+  "prepared_on": "2026-12-18",
+  "prepared_by": "MiniMax（ZZ-P2-004R3.1）",
+  "reason": "V0.4 的题库与语义评分设计通过独立复核，但存在两个跨环境工程缺陷：字体选择依赖 Windows 字体（D-007）；冻结合同登记的是开发者本地工作区的 CRLF 字节，其他环境检出同一 Git 提交会被判 INVALID（D-008）。",
+  "questions": {
+    "item_seed": 20261218,
+    "variants": 3,
+    "n_items": 24,
+    "expected_formal_calls_per_model": 72,
+    "bank_generator": "src/eval_bank_v04.py: build_items / plan / render",
+    "bank_plan": "multi_keep 3 / multi_cut 3 / pair 2 / single 4（2 正 2 负）/ presence 6（2/2/2）/ premise 6（2/2/2）",
+    "item_id_policy": "题号 Q00–Q23 为不透明编号，不向适配器暴露；文件名使用 img_<sha256前16位>.jpg",
+    "note": "V0.4 不再使用 V0.1 的 n_scene 概念：每道题独立生成场景，因此合同不登记 n_scene，判定器也不会校验该字段。"
+  },
+  "thresholds": {
+    "content_accuracy_min": 0.85,
+    "content_consistency_min": 0.85,
+    "unknown_handling_min": 0.9,
+    "overconfidence_gap_max": 0.1,
+    "parse_success_min": 0.98
+  },
+  "thresholds_source": "ZZ-P2-004 工单 04 节初步筛选门槛",
+  "truth_table": "config/semantic_truth_table_v0.4.json",
+  "unchanged": {
+    "questions": "题目内容与配比不变：24 道独立题 / 72 个变体，种子 20261218",
+    "semantic_truth": "语义真值不变；仅换行格式由 CRLF 规范为 LF",
+    "thresholds": "五项门槛数值不变，未根据任何模型表现调整",
+    "semantic_scoring": "沿用 V0.3/V0.4：评分与跨排列一致性一律基于 semantic_id",
+    "evaluation_dimensions": "不新增评测维度",
+    "budget": "新增 API 费用为 0；真实模型调用与 72 次正式实验继续 HOLD"
+  },
+  "changes": [
+    {
+      "id": "R3.1-1",
+      "change": "src/eval_bank_v04.py 的字体选择改为跨平台：保留已验证的 Windows 中文字体，新增 Linux Noto Sans CJK SC、思源黑体、文泉驿、Droid Sans Fallback 与 macOS 苹方等候选；可用性改用实际字形渲染结果判定（「左」「右」必须渲染出不同字形且非空白）；支持用环境变量 ZH_EVAL_FONT 显式指定字体；找不到可用中文字体时直接抛错，禁止静默回退到无中文字形的默认字体。",
+      "impact": "修复 D-007；题注不可读时不再生成无效题目。"
+    },
+    {
+      "id": "R3.1-2",
+      "change": "新增 .gitattributes：冻结范围文件统一 text eol=lf；所有产物改用 write_bytes 写 LF；src/eval_gate.py 新增 eol_variants_sha256 / check_freeze_eol_only / files_with_crlf，用于证明历史合同哈希差异仅来自换行格式；本合同的冻结依据为 Git 可复现字节。",
+      "impact": "修复 D-008；任何平台全新检出后冻结哈希一致。"
+    },
+    {
+      "id": "R3.1-3",
+      "change": "src/make_contract_v04.py 改为拒绝覆盖已存在的 V0.4 合同，历史合同原件与历史哈希记录得以保留。",
+      "impact": "防止历史记录被静默改写。"
+    }
+  ],
+  "eol_policy": {
+    "frozen_basis": "Git 可复现字节（工作区字节 == Git blob 字节）",
+    "line_ending": "LF",
+    "enforced_by": ".gitattributes",
+    "rules": [
+      "/.gitattributes text eol=lf",
+      "/src/*.py text eol=lf",
+      "/tests/*.py text eol=lf",
+      "/config/semantic_truth_table_v0.3.json text eol=lf",
+      "/config/semantic_truth_table_v0.4.json text eol=lf",
+      "/config/eval_contract_v0.4.1.json text eol=lf",
+      "/work/eval_runs/v04/*.json text eol=lf"
+    ],
+    "historical_contracts": "V0.1 / V0.2 / V0.3 / V0.4 合同原件不在 .gitattributes 范围内，保持原样不改写，其登记哈希作为历史记录保留。",
+    "note": "冻结依据不再是开发者本地工作区的换行格式；任何平台全新检出后，冻结文件哈希都必须与本合同一致。"
+  },
+  "v04_hash_reconciliation": [
+    {
+      "file": "src/eval_kit.py",
+      "v04_registered": "F5EBBF40B33FD416759F4A21721BB2275CFA48F51C29375B825F350F11714E97",
+      "v041_registered": "F5EBBF40B33FD416759F4A21721BB2275CFA48F51C29375B825F350F11714E97",
+      "v04_matches": "lf"
+    },
+    {
+      "file": "src/eval_semantics.py",
+      "v04_registered": "A9E91D0A254EF22C9A47000B2FC0DFF39BC974FE1384CA026B64C9F88806CB4C",
+      "v041_registered": "A9E91D0A254EF22C9A47000B2FC0DFF39BC974FE1384CA026B64C9F88806CB4C",
+      "v04_matches": "lf"
+    },
+    {
+      "file": "src/eval_gate.py",
+      "v04_registered": "7A4D3126F73E3135D06CC3E327EAC1B293D95ED3406DE968CC979D6D403A4B13",
+      "v041_registered": "604135C1B9A67805F9140DBA36C265882E3E849996B452D875B69EDC5C57B57F",
+      "v04_matches": "content-changed"
+    },
+    {
+      "file": "src/run_eval_v2.py",
+      "v04_registered": "14552A318C1C646183EA36C4A82D6153573F35EA84C42F9061BDCD20EF2876BF",
+      "v041_registered": "35EC17830BBB65774C2475F244D7FD34C2525058A452B648EBFB7067DF53B144",
+      "v04_matches": "content-changed"
+    },
+    {
+      "file": "src/run_eval_adapter.py",
+      "v04_registered": "384071B943877E8F05130AAAF9A49D00B6D98AC253DE4477CDA044EFCDFEEFFD",
+      "v041_registered": "384071B943877E8F05130AAAF9A49D00B6D98AC253DE4477CDA044EFCDFEEFFD",
+      "v04_matches": "lf"
+    },
+    {
+      "file": "src/run_eval_v2_real.py",
+      "v04_registered": "880BF60EC0ABD38E349BA69A51257DA959F66C22592F9774D054330FA89B5B27",
+      "v041_registered": "9C80C376903F5F99A14F9C92FD0F46DB3DCD7BDED2AA68CF0BCB68568E485B33",
+      "v04_matches": "content-changed"
+    },
+    {
+      "file": "src/model_adapters.py",
+      "v04_registered": "6B7809767304C9E5FA08EFC7463BE88F609F5B3CE80E912065FDFFE3FEEA7856",
+      "v041_registered": "6B7809767304C9E5FA08EFC7463BE88F609F5B3CE80E912065FDFFE3FEEA7856",
+      "v04_matches": "lf"
+    },
+    {
+      "file": "src/eval_truth_independent.py",
+      "v04_registered": "A59BE9FE63FDFB5863274B2DC93B771C274C28AEAA3ED39C8D5A24497BF093D5",
+      "v041_registered": "A59BE9FE63FDFB5863274B2DC93B771C274C28AEAA3ED39C8D5A24497BF093D5",
+      "v04_matches": "lf"
+    },
+    {
+      "file": "src/eval_v03_report.py",
+      "v04_registered": "A402A58E509E03B28C8CC70E149B249142AF88520532E0523FCD7DFF28861C4E",
+      "v041_registered": "A402A58E509E03B28C8CC70E149B249142AF88520532E0523FCD7DFF28861C4E",
+      "v04_matches": "lf"
+    },
+    {
+      "file": "src/make_contract_v03.py",
+      "v04_registered": "66CF2842D2D40882527F5ACB2A33015F9B5EF462765183AA834272124A98BB63",
+      "v041_registered": "66CF2842D2D40882527F5ACB2A33015F9B5EF462765183AA834272124A98BB63",
+      "v04_matches": "lf"
+    },
+    {
+      "file": "src/eval_bank_v04.py",
+      "v04_registered": "98D245569DF54191AD5679ED03F3097A386D4CB923E6AE9BF71A90F6A8B66A56",
+      "v041_registered": "DD2B656670B413181D7CBE509DBD875B023D3B5C216FEC6EAE6932A0F2C5FF84",
+      "v04_matches": "content-changed"
+    },
+    {
+      "file": "src/eval_truth_v04.py",
+      "v04_registered": "B98B8AC8919024E3129055E6519A6A952D271C1A902801558199E3E1FA0DDB1D",
+      "v041_registered": "F3CE77E32DB3E1B7B80F3B73C7D6FDA6AC9741070F2949F4F19CA92EC25F95F4",
+      "v04_matches": "content-changed"
+    },
+    {
+      "file": "src/eval_v04_baselines.py",
+      "v04_registered": "150DA3D046E10ECA05506A5C154AFA16CDCC09B51DABAF7C1B85957396761F06",
+      "v041_registered": "A0047168FF9BBE7895BB34CD292756826706BA6162F01BD4173BFFACDDCA8414",
+      "v04_matches": "content-changed"
+    },
+    {
+      "file": "src/eval_v04_report.py",
+      "v04_registered": "29236934A11984289D3E1696A2A91CC3FC1B9B2007AC41C6F4D4E98FB711584B",
+      "v041_registered": "F63B7D4CAB0A93A9D6484DA81BD9F66F5B164AC0568DC22A87F6F5639F88114A",
+      "v04_matches": "content-changed"
+    },
+    {
+      "file": "src/make_contract_v04.py",
+      "v04_registered": "55ADC81791EB1D429FCA793BE619C230FAA8FE11777EE7C81A77294E4C696045",
+      "v041_registered": "82E7DCC605E224AAFC4670328E5B69566E6D53973E1FAF346E29EEAC1DD02FD3",
+      "v04_matches": "content-changed"
+    },
+    {
+      "file": "config/semantic_truth_table_v0.3.json",
+      "v04_registered": "8CE054D669D3CEE767644F900156561C0B7BE6C953CFBA5E62C2E6047D25D1F5",
+      "v041_registered": "BAD209F2A3DF7C4AF2650E5A2FE5F5C73A4B9C6A6D680BBDB0E90D506DA31E14",
+      "v04_matches": "crlf"
+    },
+    {
+      "file": "config/semantic_truth_table_v0.4.json",
+      "v04_registered": "F7A4A13392897A01429C05C2B26A58553B3CC62552A3A4952A8202EABFE20E57",
+      "v041_registered": "C2BDC3BF37D99507AAB1A2706872F0245D2DDFCEACE8281585E4AB5DEBA2A3D4",
+      "v04_matches": "crlf"
+    },
+    {
+      "file": "tests/test_eval_semantics_v03.py",
+      "v04_registered": "6D539C044D81DDE0E7A7A74B37264417BF7982CC0BF3B6AEE5A8A7D0E1C092BD",
+      "v041_registered": "6D539C044D81DDE0E7A7A74B37264417BF7982CC0BF3B6AEE5A8A7D0E1C092BD",
+      "v04_matches": "lf"
+    },
+    {
+      "file": "tests/test_eval_gate_c2.py",
+      "v04_registered": "7F0BF37743952211BECED23BAAA6DD0977E674C8C26A227876A42718C1136764",
+      "v041_registered": "7F0BF37743952211BECED23BAAA6DD0977E674C8C26A227876A42718C1136764",
+      "v04_matches": "lf"
+    },
+    {
+      "file": "tests/test_eval_bank_v04.py",
+      "v04_registered": "D6C925285559BBD8A66704CDF64CA7682CE3969BF17B361B62DFB6EC02A939F4",
+      "v041_registered": "A0456471874CDB9D4BB770882CBBC09508E699B026639021B2E6A17466BD2098",
+      "v04_matches": "content-changed"
+    }
+  ],
+  "no_visual_baseline": {
+    "n_policies": 8,
+    "any_baseline_passes_all": false,
+    "max_content_accuracy": 0.4583,
+    "policy": "任何无视觉偏置策略通过全部正式门槛时，题库不得进入评审通过状态。"
+  },
+  "property_testing": {
+    "seeds": [
+      20261218,
+      20261219,
+      20261220,
+      20261221,
+      20261222
+    ],
+    "formal_seed": 20261218,
+    "note": "正式实验种子单独冻结为 20261218；其余种子仅用于离线属性测试。"
+  },
+  "remote_execution": {
+    "runner": "NOT-BOUND",
+    "note": "本轮不新建远程运行器；远程执行路径在准入批准后再绑定。真实模型调用与 72 次正式实验继续 HOLD。"
+  },
+  "tool_hashes_sha256": {
+    ".gitattributes": "40DFAD07A4AC637055D76C500DF53B5E26C1DEC09DA3DBCD6CB590F4034A08B2",
+    "src/eval_kit.py": "F5EBBF40B33FD416759F4A21721BB2275CFA48F51C29375B825F350F11714E97",
+    "src/eval_semantics.py": "A9E91D0A254EF22C9A47000B2FC0DFF39BC974FE1384CA026B64C9F88806CB4C",
+    "src/eval_gate.py": "604135C1B9A67805F9140DBA36C265882E3E849996B452D875B69EDC5C57B57F",
+    "src/run_eval_v2.py": "35EC17830BBB65774C2475F244D7FD34C2525058A452B648EBFB7067DF53B144",
+    "src/run_eval_adapter.py": "384071B943877E8F05130AAAF9A49D00B6D98AC253DE4477CDA044EFCDFEEFFD",
+    "src/run_eval_v2_real.py": "9C80C376903F5F99A14F9C92FD0F46DB3DCD7BDED2AA68CF0BCB68568E485B33",
+    "src/model_adapters.py": "6B7809767304C9E5FA08EFC7463BE88F609F5B3CE80E912065FDFFE3FEEA7856",
+    "src/eval_truth_independent.py": "A59BE9FE63FDFB5863274B2DC93B771C274C28AEAA3ED39C8D5A24497BF093D5",
+    "src/eval_v03_report.py": "A402A58E509E03B28C8CC70E149B249142AF88520532E0523FCD7DFF28861C4E",
+    "src/make_contract_v03.py": "66CF2842D2D40882527F5ACB2A33015F9B5EF462765183AA834272124A98BB63",
+    "src/eval_bank_v04.py": "DD2B656670B413181D7CBE509DBD875B023D3B5C216FEC6EAE6932A0F2C5FF84",
+    "src/eval_truth_v04.py": "F3CE77E32DB3E1B7B80F3B73C7D6FDA6AC9741070F2949F4F19CA92EC25F95F4",
+    "src/eval_v04_baselines.py": "A0047168FF9BBE7895BB34CD292756826706BA6162F01BD4173BFFACDDCA8414",
+    "src/eval_v04_report.py": "F63B7D4CAB0A93A9D6484DA81BD9F66F5B164AC0568DC22A87F6F5639F88114A",
+    "src/make_contract_v04.py": "82E7DCC605E224AAFC4670328E5B69566E6D53973E1FAF346E29EEAC1DD02FD3",
+    "src/make_contract_v04_1.py": "FE2EBD8F6336A77B979BC8C5CF1A16453C789A080E111B80F9C8746A807432E1",
+    "config/semantic_truth_table_v0.3.json": "BAD209F2A3DF7C4AF2650E5A2FE5F5C73A4B9C6A6D680BBDB0E90D506DA31E14",
+    "config/semantic_truth_table_v0.4.json": "C2BDC3BF37D99507AAB1A2706872F0245D2DDFCEACE8281585E4AB5DEBA2A3D4",
+    "tests/test_eval_semantics_v03.py": "6D539C044D81DDE0E7A7A74B37264417BF7982CC0BF3B6AEE5A8A7D0E1C092BD",
+    "tests/test_eval_gate_c2.py": "7F0BF37743952211BECED23BAAA6DD0977E674C8C26A227876A42718C1136764",
+    "tests/test_eval_bank_v04.py": "A0456471874CDB9D4BB770882CBBC09508E699B026639021B2E6A17466BD2098"
+  },
+  "evidence_hashes_sha256": {
+    "work/eval_runs/v04/report.json": "02A74C36C3B35D393A8FDAC38FB622A686E6BD0C5DC1ECF9AE0FDB9759F4DDD7",
+    "work/eval_runs/v04/baselines.json": "06409DCFCE14117133DB8C58FAE0A019AF1D338D4DD01A334BC0F07C826CA847",
+    "work/eval_runs/v04/property_report.json": "DCF05F73EB7F9F9D253865ECF5506DA1E334028B37C76BFBEA053B6A571BB032"
+  },
+  "review": {
+    "status": "PENDING",
+    "reviewer": null,
+    "note": "等待独立审查；MiniMax 不得自行批准。"
+  },
+  "admission": {
+    "v02_experiment_admission": "REVOKED（Star 2026-12-18 裁决）",
+    "v03_experiment_admission": "REJECTED（Star 2026-12-18 裁决）",
+    "v03_semantic_mapping_fix": "PASS（Star 2026-12-18 裁决）",
+    "v04_bank_and_scoring_design": "APPROVED（Star 2026-12-18 裁决）",
+    "v04_cross_environment_engineering": "NOT-APPROVED（Star 2026-12-18 裁决）",
+    "v041_experiment_admission": "NOT-ADMITTED（REVIEW-PENDING）",
+    "formal_72_calls": "HOLD",
+    "real_remote_calls": "FORBIDDEN（本轮零新增 API 费用）",
+    "budget": "30 元原授权不扩大"
+  },
+  "gemini_429": {
+    "ledger": "保持现有账本，不清空、不重试、不替换模型",
+    "historical_requests": 1,
+    "conservative_budget_hold_cny": 0.024821,
+    "note": "该金额为保守预算占用，不得认定为供应商实际扣费；账号计费状态与具体模型配额仍须另行核实。"
+  },
+  "notes": [
+    "阈值为先导筛选门槛，不代表统计意义上的产品验收。",
+    "未取得专业摄影师盲测，不得宣布专业摄影水平通过。",
+    "完美模型与偏置模型仅用于离线验证评分器，不得作为真实模型实验结果。",
+    "V0.4.1 只做跨环境一致性收口；评测基础设施不再扩建。"
+  ]
+}

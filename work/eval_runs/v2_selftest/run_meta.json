@@ -11,7 +11,7 @@
   "transport": "simulated",
   "simulated": true,
   "dry_run": false,
-  "started_at": "2026-12-18T17:07:16",
+  "started_at": "2026-12-18T17:28:01",
   "note": "真值来自合成场景几何；适配器不读取 kit.registry；模拟传输的运行结果不得作为模型能力证据。",
   "adapter_info": {
     "adapter": "simulated",
@@ -48,5 +48,5 @@
       "gemini-3.1-pro-preview": 1.39176
     }
   },
-  "finished_at": "2026-12-18T17:07:17"
+  "finished_at": "2026-12-18T17:28:02"
 }

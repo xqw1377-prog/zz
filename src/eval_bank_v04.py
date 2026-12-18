@@ -24,6 +24,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import random
 import sys
 from pathlib import Path
@@ -59,29 +60,81 @@ SUBJECT_NAME = "红色矩形"
 MARKER_NAME = "蓝色圆形"
 
 
-def _has_cjk(font) -> bool:
-    """字体是否真的带中文字形。
+# 候选字体：先 Windows（已验证），再 Linux（Noto Sans CJK SC 等），再 macOS。
+# 每一项都必须通过「实际字形渲染可区分」检查才会被采用。
+FONT_CANDIDATES = (
+    # Windows
+    "msyhbd.ttc", "msyh.ttc", "simhei.ttf", "simsun.ttc", "deng.ttf", "msjhbd.ttc",
+    # Linux：Noto Sans CJK SC
+    "NotoSansCJK-Bold.ttc", "NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "NotoSansSC-Regular.otf", "NotoSansSC-Bold.otf",
+    "/usr/share/fonts/truetype/noto/NotoSansSC-Regular.otf",
+    # Linux：其他常见中文字体
+    "SourceHanSansSC-Regular.otf",
+    "/usr/share/fonts/opentype/adobe-source-han-sans/SourceHanSansSC-Regular.otf",
+    "wqy-zenhei.ttc", "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "wqy-microhei.ttc", "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+    "DroidSansFallbackFull.ttf",
+    "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+    # macOS
+    "/System/Library/Fonts/PingFang.ttc",
+    "/System/Library/Fonts/STHeiti Medium.ttc",
+    "/Library/Fonts/Arial Unicode.ttf",
+)
 
-    arial 系列没有 CJK 字形，「左」「右」会被渲染成同一个缺字方框；
-    两个不同汉字的包围盒相同即说明命中的是 .notdef。
+# 允许用环境变量显式指定字体文件，便于在任意环境固定同一字体
+FONT_ENV = "ZH_EVAL_FONT"
+
+
+def _glyph_bytes(font, ch: str) -> bytes:
+    im = Image.new("L", (48, 48), 0)
+    ImageDraw.Draw(im).text((6, 6), ch, fill=255, font=font)
+    return im.tobytes()
+
+
+def _has_cjk(font) -> bool:
+    """用实际字形渲染结果判定字体是否真的带中文，且「左」「右」可区分。
+
+    arial / DejaVu 等字体没有 CJK 字形，「左」「右」会被渲染成同一个缺字方框
+    （或什么都不画），两种情况都必须判为不可用。
     """
     try:
-        return font.getbbox("左") != font.getbbox("右")
+        a = _glyph_bytes(font, "左")
+        b = _glyph_bytes(font, "右")
     except Exception:  # noqa: BLE001
         return False
+    if not any(a) or not any(b):
+        return False
+    return a != b
 
 
 def load_font(size: int):
-    """题注含中文（左/右），必须选用真正带 CJK 字形的字体。"""
-    for name in ("msyhbd.ttc", "msyh.ttc", "simhei.ttf", "simsun.ttc",
-                 "arialbd.ttf", "arial.ttf"):
+    """题注含中文（左/右），必须选用真正带 CJK 字形的字体。
+
+    找不到可用字体时明确报错：禁止静默回退到无中文字形的默认字体，
+    否则会生成题注不可读的无效题目。
+    """
+    override = os.environ.get(FONT_ENV, "").strip()
+    candidates = ((override,) if override else ()) + FONT_CANDIDATES
+    tried = []
+    for name in candidates:
         try:
             font = ImageFont.truetype(name, size)
         except Exception:  # noqa: BLE001
+            tried.append(name)
             continue
         if _has_cjk(font):
             return font
-    return ImageFont.load_default()
+        tried.append("%s（无中文字形）" % name)
+    raise RuntimeError(
+        "找不到可用的中文字体，题注无法渲染。"
+        "请安装 Noto Sans CJK SC / 文泉驿 / 微软雅黑 等中文字体，"
+        "或用环境变量 %s 指定字体文件路径。已尝试：%s"
+        % (FONT_ENV, "、".join(tried)))
 
 
 # ---------- 独立几何（像素坐标） ----------

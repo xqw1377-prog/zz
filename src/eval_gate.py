@@ -53,6 +53,41 @@ def check_freeze(contract: dict) -> list:
     return problems
 
 
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest().upper()
+
+
+def eol_variants_sha256(path: Path) -> dict:
+    """同一个文件在 LF 与 CRLF 两种换行格式下的 SHA-256。
+
+    用于证明历史合同登记的哈希只是换行格式不同，没有内容篡改。
+    """
+    data = Path(path).read_bytes()
+    lf = data.replace(b"\r\n", b"\n")
+    crlf = lf.replace(b"\n", b"\r\n")
+    return {"lf": sha256_bytes(lf), "crlf": sha256_bytes(crlf)}
+
+
+def check_freeze_eol_only(contract: dict, rel: str) -> bool:
+    """合同登记的 rel 哈希是否等于该文件 LF 或 CRLF 变体的哈希。"""
+    expected = (contract.get("tool_hashes_sha256") or {}).get(rel)
+    p = ROOT / rel
+    if not expected or not p.exists():
+        return False
+    v = eol_variants_sha256(p)
+    return expected.upper() in (v["lf"], v["crlf"])
+
+
+def files_with_crlf(contract: dict) -> list:
+    """冻结对象中仍然含有 CRLF 的文件（换行规范未落实）。"""
+    bad = []
+    for rel in (contract.get("tool_hashes_sha256") or {}):
+        p = ROOT / rel
+        if p.exists() and b"\r\n" in p.read_bytes():
+            bad.append(rel)
+    return bad
+
+
 SEMANTIC_FIELDS = ("decode_status", "choice_semantic_id", "correct_semantic_id")
 
 # 自检夹具使用的语义身份（仅用于验证闸门逻辑，不是任何题目的真值）
@@ -482,9 +517,21 @@ def selftest() -> int:
     v01 = load_contract()
     v03_path = ROOT / "config" / "eval_contract_v0.3.json"
     v04_path = ROOT / "config" / "eval_contract_v0.4.json"
+    v041_path = ROOT / "config" / "eval_contract_v0.4.1.json"
+    if v041_path.exists():
+        c041 = load_contract(v041_path)
+        probs = check_freeze(c041)
+        check("V0.4.1 登记哈希与当前文件一致", probs == [], str(probs))
+        check("V0.4.1 未获批准前判定器拒绝",
+              check_contract_status(c041) != [], "REVIEW-PENDING")
+        crlf = files_with_crlf(c041)
+        check("V0.4.1 冻结对象全部为 LF 换行", crlf == [], str(crlf))
+    else:
+        check("V0.4.1 合同已登记", False, "缺少 config/eval_contract_v0.4.1.json")
     if v04_path.exists():
-        probs = check_freeze(load_contract(v04_path))
-        check("V0.4 登记哈希与当前文件一致", probs == [], str(probs))
+        check("V0.4 登记哈希已因 V0.4.1 收口失效（预期）",
+              check_freeze(load_contract(v04_path)) != [],
+              "V0.4.1 已变更字体选择与换行规范")
         check("V0.4 未获批准前判定器拒绝",
               check_contract_status(load_contract(v04_path)) != [], "REVIEW-PENDING")
     else:
@@ -497,6 +544,18 @@ def selftest() -> int:
               "V0.3 登记的 eval_semantics.py / eval_gate.py 已变更")
         check("V0.3 未获批准前判定器拒绝",
               check_contract_status(load_contract(v03_path)) != [], "REVIEW-PENDING")
+
+    # D-008：历史合同登记的哈希只应因换行格式不同而失效，不得是内容篡改
+    for label, path, rel in (
+        ("V0.3", v03_path, "config/semantic_truth_table_v0.3.json"),
+        ("V0.4", v04_path, "config/semantic_truth_table_v0.4.json"),
+    ):
+        if not path.exists():
+            continue
+        v = eol_variants_sha256(ROOT / rel)
+        check("%s 登记的 %s 哈希仅因换行符不同" % (label, rel),
+              check_freeze_eol_only(load_contract(path), rel),
+              "LF=%s CRLF=%s" % (v["lf"][:8], v["crlf"][:8]))
 
     contract = selftest_contract(v01)
 
