@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!--
+      CameraX 的 ImageProxy.getImage() 是实验性 API，但它是把相机帧交给
+      随包 ML Kit 的官方途径。本工程已保证每帧成功/失败/异常都关闭 ImageProxy，
+      因此在工程内统一 opt-in；不使用任何网络或第三方服务。
+    -->
+    <issue id="UnsafeOptInUsageError">
+        <option name="opt-in" value="androidx.camera.core.ExperimentalGetImage" />
+    </issue>
+</lint>

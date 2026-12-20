@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">真真相机原型</string>
+
+    <string name="guidance_waiting">等待人物进入画面</string>
+    <string name="guidance_turn_left">镜头向左转</string>
+    <string name="guidance_turn_right">镜头向右转</string>
+    <string name="guidance_centered">已居中</string>
+    <string name="guidance_paused">暂停单人指导</string>
+
+    <string name="arrow_left">←</string>
+    <string name="arrow_right">→</string>
+
+    <string name="shutter">拍摄</string>
+
+    <string name="status_permission_denied">相机权限被拒绝，无法取景</string>
+    <string name="status_camera_ready">相机已就绪</string>
+    <string name="status_camera_released">相机已释放</string>
+    <string name="status_camera_error">相机启动失败</string>
+    <string name="status_capture_ok">已拍摄（原图仅内存复核）</string>
+    <string name="status_capture_failed">拍摄失败</string>
+    <string name="status_camera_ready_with_fps">相机已就绪 · 分析 %1$.1f fps</string>
+</resources>
