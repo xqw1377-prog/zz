@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * 指引引擎纯逻辑测试：方向、滞回、连续性、丢失与恢复、多脸、旧帧、会话隔离与箭头文字一致。
+ * 指引引擎纯逻辑测试：方向、滞回、连续性、中断重置、丢失与恢复、多脸、旧帧、会话隔离与箭头文字一致。
  */
 class GuidanceEngineTest {
 
@@ -124,6 +124,43 @@ class GuidanceEngineTest {
         assertSame(GuidanceState.Centering, e.onObservation(single(3, 1000, 0.5), 1000))
         assertSame(GuidanceState.Centering, e.onObservation(single(4, 1400, 0.5), 1400))
         assertSame(GuidanceState.Centered, e.onObservation(single(5, 1800, 0.5), 1800))
+    }
+
+    @Test
+    fun 检测中断后偏差百分之七不得沿用退出容差() {
+        // 复审缺陷：中断后若保留中心带状态，7% 偏差会沿用 8% 退出容差被当作仍在中心带。
+        val e = engine()
+        e.onObservation(single(1, 0, 0.5), 0)
+        e.onObservation(single(2, 400, 0.5), 400)
+        assertSame(GuidanceState.Centered, e.onObservation(single(3, 800, 0.5), 800))
+
+        // 中断 700ms 后重新出现，偏差 7%：必须按 5% 进入阈值重新判断。
+        assertSame(GuidanceState.TurnRight, e.onObservation(single(4, 1500, 0.57), 1500))
+        assertFalse(e.isInCenterBand)
+        assertFalse(e.current.isReady)
+    }
+
+    @Test
+    fun 检测中断后偏差在百分之五以内可重新进入并重新累计() {
+        val e = engine()
+        e.onObservation(single(1, 0, 0.5), 0)
+        e.onObservation(single(2, 400, 0.5), 400)
+        assertSame(GuidanceState.Centered, e.onObservation(single(3, 800, 0.5), 800))
+
+        // 中断后偏差 4%：可以重新进入中心带，但稳定窗口必须从 1500ms 重新累计。
+        assertSame(GuidanceState.Centering, e.onObservation(single(4, 1500, 0.54), 1500))
+        assertTrue(e.isInCenterBand)
+        assertSame(GuidanceState.Centering, e.onObservation(single(5, 1900, 0.54), 1900))
+        assertSame(GuidanceState.Centered, e.onObservation(single(6, 2300, 0.54), 2300))
+    }
+
+    @Test
+    fun 未中断时偏差百分之七仍保留在中心带() {
+        // 对照：链路连续时不重置，8% 退出容差仍然生效。
+        val e = engine()
+        e.onObservation(single(1, 0, 0.5), 0)
+        assertSame(GuidanceState.Centering, e.onObservation(single(2, 400, 0.57), 400))
+        assertTrue(e.isInCenterBand)
     }
 
     @Test

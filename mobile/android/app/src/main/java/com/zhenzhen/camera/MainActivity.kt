@@ -41,6 +41,7 @@ import java.util.concurrent.Executors
  *
  * 会话隔离：每次相机绑定、停止、销毁都会开启新会话（[beginSession]），
  * 旧会话的分析成功/失败、相机绑定与拍摄回调一律丢弃，并释放其图片与 Bitmap。
+ * 进入后台时同步清除拍摄预览与 Bitmap，回到前台不会看到上一会话的照片。
  */
 class MainActivity : AppCompatActivity() {
 
@@ -142,6 +143,8 @@ class MainActivity : AppCompatActivity() {
         analyzer?.release()
         analyzer = null
         isCapturing = false
+        // 后台同时清除拍摄预览并释放 Bitmap，避免回到前台时出现上一会话的照片。
+        dismissCapturedPreview()
         render()
         statusText.text = getString(R.string.status_camera_released)
     }
@@ -155,9 +158,7 @@ class MainActivity : AppCompatActivity() {
         analyzer = null
         cameraExecutor?.shutdown()
         cameraExecutor = null
-        capturedBitmap?.recycle()
-        capturedBitmap = null
-        capturedImage.setImageDrawable(null)
+        dismissCapturedPreview()
     }
 
     private fun hasCameraPermission(): Boolean {

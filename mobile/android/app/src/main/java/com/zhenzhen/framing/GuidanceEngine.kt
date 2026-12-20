@@ -10,7 +10,8 @@ import kotlin.math.abs
  * - 方向：脸在画面左侧 → 镜头向左转；右侧 → 镜头向右转。每次只给一个动作。
  * - 滞回：偏差 ≤ [enterThreshold] 才进入中心带；偏差 > [exitThreshold] 才退出中心带。
  * - 稳定：连续处于中心带 ≥ [stableWindowMillis] 才提示「已居中」；只表示水平位置。
- * - 连续性：**相邻两次有效观测的间隔超过 [analysisTimeoutMillis] 时，稳定窗口必须重新累计**，
+ * - 连续性：**相邻两次有效观测的间隔超过 [analysisTimeoutMillis] 时，视为检测链路中断，
+ *   中心带状态完整重置、稳定窗口重新累计**，重新出现时必须再满足进入阈值；
  *   不能仅依赖界面巡检来发现卡顿。
  * - 清空：无脸、多脸、本帧自身过期或异常，立即清空方向与就绪。
  * - 守卫顺序：**先判会话、再判旧序号与旧时间戳、最后才判超时**，
@@ -90,6 +91,15 @@ class GuidanceEngine(
             return state
         }
 
+        // 4) 检测链路中断：中心带完整重置，重新出现时必须再满足进入阈值，
+        //    不得沿用退出容差把中断前的「已在中心带」带入新的一段。
+        if (previousTimestampMillis != NO_TIMESTAMP &&
+            observation.timestampMillis - previousTimestampMillis > analysisTimeoutMillis
+        ) {
+            inCenterBand = false
+            bandSinceMillis = null
+        }
+
         return when {
             observation.faceCount <= 0 -> {
                 clearGuidance()
@@ -113,7 +123,6 @@ class GuidanceEngine(
                 state = evaluateSingleFace(
                     previewCenterX = centerX,
                     timestampMillis = observation.timestampMillis,
-                    previousTimestampMillis = previousTimestampMillis,
                 )
                 state
             }
@@ -153,7 +162,6 @@ class GuidanceEngine(
     private fun evaluateSingleFace(
         previewCenterX: Double,
         timestampMillis: Long,
-        previousTimestampMillis: Long,
     ): GuidanceState {
         val offset = previewCenterX - 0.5
         val deviation = abs(offset)
@@ -171,13 +179,7 @@ class GuidanceEngine(
             return if (offset < 0) GuidanceState.TurnLeft else GuidanceState.TurnRight
         }
 
-        // 相邻有效观测间隔超过分析超时：链路不连续，稳定窗口重新累计。
-        val gapTooLarge = previousTimestampMillis != Long.MIN_VALUE &&
-            (timestampMillis - previousTimestampMillis) > analysisTimeoutMillis
-        val since = bandSinceMillis
-        if (since == null || gapTooLarge) {
-            bandSinceMillis = timestampMillis
-        }
+        // 链路连续性已在 onObservation 中判断：进入本函数时中心带必然是本段连续观测的结果。
         val bandStart = bandSinceMillis ?: timestampMillis
         val stableFor = timestampMillis - bandStart
         return if (stableFor >= stableWindowMillis) GuidanceState.Centered else GuidanceState.Centering
@@ -191,6 +193,7 @@ class GuidanceEngine(
 
     companion object {
         const val NO_SESSION: Long = Long.MIN_VALUE
+        const val NO_TIMESTAMP: Long = Long.MIN_VALUE
         const val DEFAULT_ENTER_THRESHOLD: Double = 0.05
         const val DEFAULT_EXIT_THRESHOLD: Double = 0.08
         const val DEFAULT_STABLE_WINDOW_MILLIS: Long = 800L
