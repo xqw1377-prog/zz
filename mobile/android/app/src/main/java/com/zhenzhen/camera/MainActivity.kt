@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -24,6 +25,7 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.zhenzhen.framing.CaptureRotation
 import com.zhenzhen.framing.GuidanceArrow
 import com.zhenzhen.framing.GuidanceEngine
 import com.zhenzhen.framing.GuidanceMessage
@@ -36,6 +38,9 @@ import java.util.concurrent.Executors
  * 竖屏、后置主摄、默认 1×。只做「单人水平居中」引导：
  * 不做自动快门、语音、景点评分或机位推断。
  * 所有分析在手机本地完成；不保存帧、不入相册、不上传。
+ *
+ * 会话隔离：每次相机绑定、停止、销毁都会开启新会话（[beginSession]），
+ * 旧会话的分析成功/失败、相机绑定与拍摄回调一律丢弃，并释放其图片与 Bitmap。
  */
 class MainActivity : AppCompatActivity() {
 
@@ -53,6 +58,9 @@ class MainActivity : AppCompatActivity() {
     private var cameraExecutor: ExecutorService? = null
     private var capturedBitmap: Bitmap? = null
     private var isCapturing: Boolean = false
+
+    /** 当前相机会话；任何绑定、停止、销毁都会递增，使旧回调失效。 */
+    private var sessionId: Long = 0L
 
     private val tickHandler = Handler(Looper.getMainLooper())
     private val tickRunnable = object : Runnable {
@@ -108,7 +116,7 @@ class MainActivity : AppCompatActivity() {
             startCamera()
         } else {
             // 相机拒权：状态栏明确显示，指引清空，不进入取景。
-            engine.reset()
+            beginSession()
             render()
             statusText.text = getString(R.string.status_permission_denied)
         }
@@ -128,10 +136,12 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         stopTicking()
-        // 后台释放：解绑全部相机用例，指引清空，状态栏可验证。
+        // 后台释放：使旧会话失效，解绑全部相机用例，指引清空，状态栏可验证。
+        beginSession()
         cameraProvider?.unbindAll()
+        analyzer?.release()
+        analyzer = null
         isCapturing = false
-        engine.reset()
         render()
         statusText.text = getString(R.string.status_camera_released)
     }
@@ -139,6 +149,7 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         stopTicking()
+        beginSession()
         cameraProvider?.unbindAll()
         analyzer?.release()
         analyzer = null
@@ -154,13 +165,25 @@ class MainActivity : AppCompatActivity() {
             PackageManager.PERMISSION_GRANTED
     }
 
+    /** 开启新会话：旧会话的回调从此失效，方向与就绪清空。 */
+    private fun beginSession(): Long {
+        sessionId += 1
+        engine.startSession(sessionId)
+        return sessionId
+    }
+
+    private fun isCurrentSession(session: Long): Boolean = session == sessionId
+
     private fun startCamera() {
+        val session = beginSession()
         val future = ProcessCameraProvider.getInstance(this)
         future.addListener({
+            // 异步绑定返回时会话可能已失效：不得绑定，也不得更新界面。
+            if (!isCurrentSession(session)) return@addListener
             val provider = try {
                 future.get()
             } catch (t: Throwable) {
-                engine.reset()
+                engine.onFailure(session)
                 render()
                 statusText.text = getString(R.string.status_camera_error)
                 return@addListener
@@ -180,16 +203,19 @@ class MainActivity : AppCompatActivity() {
 
             val executor = cameraExecutor ?: return@addListener
             val newAnalyzer = FaceAnalyzer(
+                sessionId = session,
                 previewSizeProvider = { previewView.width to previewView.height },
                 onObservation = { observation ->
                     runOnUiThread {
+                        if (!isCurrentSession(session)) return@runOnUiThread
                         engine.onObservation(observation, SystemClock.elapsedRealtime())
                         render()
                     }
                 },
-                onFailure = {
+                onFailure = { failedSession ->
                     runOnUiThread {
-                        engine.onError()
+                        if (!isCurrentSession(failedSession)) return@runOnUiThread
+                        engine.onFailure(failedSession)
                         render()
                     }
                 },
@@ -216,7 +242,7 @@ class MainActivity : AppCompatActivity() {
                 statusText.text = getString(R.string.status_camera_ready)
                 startTicking()
             } catch (t: Throwable) {
-                engine.reset()
+                engine.onFailure(session)
                 render()
                 statusText.text = getString(R.string.status_camera_error)
             }
@@ -229,14 +255,24 @@ class MainActivity : AppCompatActivity() {
         val executor = cameraExecutor ?: return
         // 连续点击保护：上一次拍摄未结束前不再发起新的拍摄。
         if (isCapturing) return
+        val session = sessionId
         isCapturing = true
         capture.takePicture(
             executor,
             object : ImageCapture.OnImageCapturedCallback() {
                 override fun onCaptureSuccess(image: ImageProxy) {
+                    // 过期会话：只释放图片，不解码、不更新界面与拍摄状态。
+                    if (!isCurrentSession(session)) {
+                        image.close()
+                        return
+                    }
                     val bitmap = decodeInMemory(image)
                     image.close()
                     runOnUiThread {
+                        if (!isCurrentSession(session)) {
+                            bitmap?.recycle()
+                            return@runOnUiThread
+                        }
                         isCapturing = false
                         if (bitmap == null) {
                             statusText.text = getString(R.string.status_capture_failed)
@@ -248,6 +284,7 @@ class MainActivity : AppCompatActivity() {
 
                 override fun onError(exception: ImageCaptureException) {
                     runOnUiThread {
+                        if (!isCurrentSession(session)) return@runOnUiThread
                         isCapturing = false
                         statusText.text = getString(R.string.status_capture_failed)
                     }
@@ -256,12 +293,24 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    /**
+     * 在内存中解码拍摄结果。
+     *
+     * 方向：只按 CameraX 的 [ImageProxy.getImageInfo] 旋转角度旋转一次，
+     * 不解析 EXIF，避免重复旋转；旋转只做整像素换位，不裁切、不缩放、不改色。
+     */
     private fun decodeInMemory(image: ImageProxy): Bitmap? {
         return try {
             val buffer = image.planes[0].buffer
             val bytes = ByteArray(buffer.remaining())
             buffer.get(bytes)
-            BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+            val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
+            val degrees = CaptureRotation.normalizedDegrees(image.imageInfo.rotationDegrees)
+            if (!CaptureRotation.requiresRotation(degrees)) return decoded
+            val matrix = Matrix().apply { postRotate(degrees.toFloat()) }
+            val rotated = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, false)
+            if (rotated !== decoded) decoded.recycle()
+            rotated
         } catch (t: Throwable) {
             null
         }

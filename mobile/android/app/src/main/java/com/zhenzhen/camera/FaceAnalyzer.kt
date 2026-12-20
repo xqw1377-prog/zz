@@ -23,9 +23,10 @@ import java.util.concurrent.atomic.AtomicLong
  *   由此「分析超时」表示「从拿到帧到结果产出」的耗时。
  */
 class FaceAnalyzer(
+    private val sessionId: Long,
     private val previewSizeProvider: () -> Pair<Int, Int>,
     private val onObservation: (GuidanceEngine.Observation) -> Unit,
-    private val onFailure: () -> Unit,
+    private val onFailure: (Long) -> Unit,
 ) : ImageAnalysis.Analyzer {
 
     private val detector: FaceDetector = FaceDetection.getClient(
@@ -50,7 +51,7 @@ class FaceAnalyzer(
         val mediaImage = image.image
         if (mediaImage == null) {
             image.close()
-            onFailure()
+            onFailure(sessionId)
             return
         }
 
@@ -84,10 +85,11 @@ class FaceAnalyzer(
                             ),
                         )
                         if (normalizedX == null) {
-                            onFailure()
+                            onFailure(sessionId)
                         } else {
                             onObservation(
                                 GuidanceEngine.Observation(
+                                    sessionId = sessionId,
                                     sequence = frameSequence,
                                     timestampMillis = frameMillis,
                                     faceCount = 1,
@@ -98,6 +100,7 @@ class FaceAnalyzer(
                     } else {
                         onObservation(
                             GuidanceEngine.Observation(
+                                sessionId = sessionId,
                                 sequence = frameSequence,
                                 timestampMillis = frameMillis,
                                 faceCount = faces.size,
@@ -106,11 +109,11 @@ class FaceAnalyzer(
                         )
                     }
                 }
-                .addOnFailureListener { onFailure() }
+                .addOnFailureListener { onFailure(sessionId) }
                 .addOnCompleteListener { image.close() }
         } catch (t: Throwable) {
             image.close()
-            onFailure()
+            onFailure(sessionId)
         }
     }
 
